@@ -17,7 +17,29 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/cloud/architecture'>🪄 architecture</a>
 </li>
 <li>
+<details>
+  <summary><b><a href='./module/infrastructure/cloud/core-services'>📁 core-services</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/cloud/core-services/compute'>🪄 compute</a>
+</li>
+<li>
+  <a href='./module/infrastructure/cloud/core-services/networking'>🪄 networking</a>
+</li>
+<li>
+  <a href='./module/infrastructure/cloud/core-services/storage'>🪄 storage</a>
+</li>
+</ul>
+</details>
+</li>
+<li>
+  <a href='./module/infrastructure/cloud/cost-management'>🪄 cost-management</a>
+</li>
+<li>
   <a href='./module/infrastructure/cloud/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
+  <a href='./module/infrastructure/cloud/operations'>🪄 operations</a>
 </li>
 <li>
 <details>
@@ -43,6 +65,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </li>
 </ul>
 </details>
+</li>
+<li>
+  <a href='./module/infrastructure/cloud/security-governance'>🪄 security-governance</a>
 </li>
 <li>
   <a href='./module/infrastructure/cloud/serverless'>🪄 serverless</a>
@@ -153,6 +178,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </li>
 </ul>
 </details>
+</li>
+<li>
+  <a href='./module/infrastructure/devops/delivery-automation/release-management'>🪄 release-management</a>
 </li>
 <li>
   <a href='./module/infrastructure/devops/delivery-automation/delivery-performance'>🪄 delivery-performance</a>
@@ -291,16 +319,13 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/devops/reliability-operations/incident-management'>🪄 incident-management</a>
 </li>
 <li>
-  <a href='./module/infrastructure/devops/reliability-operations/postmortem'>🪄 postmortem</a>
-</li>
-<li>
   <a href='./module/infrastructure/devops/reliability-operations/capacity-planning'>🪄 capacity-planning</a>
 </li>
 <li>
   <a href='./module/infrastructure/devops/reliability-operations/disaster-recovery'>🪄 disaster-recovery</a>
 </li>
 <li>
-  <a href='./module/infrastructure/devops/reliability-operations/operation-readiness'>🪄 operation-readiness</a>
+  <a href='./module/infrastructure/devops/reliability-operations/operational-readiness'>🪄 operational-readiness</a>
 </li>
 </ul>
 </details>
@@ -347,13 +372,14 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/devops/platform-engineering/internal-developer-platform'>🪄 internal-developer-platform</a>
 </li>
 <li>
-  <a href='./module/infrastructure/devops/platform-engineering/self-service'>🪄 self-service</a>
-</li>
+<details>
+  <summary><b><a href='./module/infrastructure/devops/platform-engineering/tool'>📁 tool</a></b></summary>
+<ul>
 <li>
-  <a href='./module/infrastructure/devops/platform-engineering/golden-path'>🪄 golden-path</a>
+  <a href='./module/infrastructure/devops/platform-engineering/tool/backstage'>🪄 backstage</a>
 </li>
-<li>
-  <a href='./module/infrastructure/devops/platform-engineering/backstage'>🪄 backstage</a>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -404,14 +430,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/infrastructure/system/database/engine/document'>📁 document</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/database/engine/document/mongodb'>📁 mongodb</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/database/engine/document/mongodb/aggregation'>🪄 aggregation</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/database/engine/document/mongodb'>🪄 mongodb</a>
 </li>
 </ul>
 </details>
@@ -431,14 +450,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/infrastructure/system/database/engine/key-value'>📁 key-value</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/database/engine/key-value/redis'>📁 redis</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/database/engine/key-value/redis/lua-scripting'>🪄 lua-scripting</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/database/engine/key-value/redis'>🪄 redis</a>
 </li>
 </ul>
 </details>
@@ -486,61 +498,13 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/system/database/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/database/operations'>📁 operations</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/database/operations/backup-recovery'>🪄 backup-recovery</a>
+  <a href='./module/infrastructure/system/database/operations'>🪄 operations</a>
 </li>
 <li>
-  <a href='./module/infrastructure/system/database/operations/database-security'>🪄 database-security</a>
+  <a href='./module/infrastructure/system/database/performance'>🪄 performance</a>
 </li>
 <li>
-  <a href='./module/infrastructure/system/database/operations/maintenance-upgrade'>🪄 maintenance-upgrade</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/operations/monitoring-troubleshooting'>🪄 monitoring-troubleshooting</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/database/performance'>📁 performance</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/database/performance/execution-plan'>🪄 execution-plan</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/performance/indexing'>🪄 indexing</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/performance/partitioning'>🪄 partitioning</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/performance/query-optimization'>🪄 query-optimization</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/performance/statistics'>🪄 statistics</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/database/replication-distribution'>📁 replication-distribution</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/database/replication-distribution/high-availability'>🪄 high-availability</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/replication-distribution/replication'>🪄 replication</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/replication-distribution/sharding'>🪄 sharding</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/database/replication-distribution'>🪄 replication-distribution</a>
 </li>
 <li>
 <details>
@@ -562,23 +526,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/system/database/sql'>🪄 sql</a>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/database/transaction-concurrency'>📁 transaction-concurrency</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/database/transaction-concurrency/conflict-retry'>🪄 conflict-retry</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/transaction-concurrency/fundamentals'>🪄 fundamentals</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/transaction-concurrency/isolation-mvcc'>🪄 isolation-mvcc</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/database/transaction-concurrency/locking'>🪄 locking</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/database/transaction-concurrency'>🪄 transaction-concurrency</a>
 </li>
 </ul>
 </details>
@@ -592,15 +540,27 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/infrastructure/system/network/api-gateway'>📁 api-gateway</a></b></summary>
 <ul>
 <li>
+  <a href='./module/infrastructure/system/network/api-gateway/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
   <a href='./module/infrastructure/system/network/api-gateway/kong'>🪄 kong</a>
 </li>
 </ul>
 </details>
 </li>
 <li>
+  <a href='./module/infrastructure/system/network/connectivity'>🪄 connectivity</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/network/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
 <details>
   <summary><b><a href='./module/infrastructure/system/network/protocol'>📁 protocol</a></b></summary>
 <ul>
+<li>
+  <a href='./module/infrastructure/system/network/protocol/dns'>🪄 dns</a>
+</li>
 <li>
   <a href='./module/infrastructure/system/network/protocol/http'>🪄 http</a>
 </li>
@@ -618,6 +578,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/infrastructure/system/network/proxy'>📁 proxy</a></b></summary>
 <ul>
 <li>
+  <a href='./module/infrastructure/system/network/proxy/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
   <a href='./module/infrastructure/system/network/proxy/haproxy'>🪄 haproxy</a>
 </li>
 <li>
@@ -627,9 +590,15 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </details>
 </li>
 <li>
+  <a href='./module/infrastructure/system/network/service-discovery'>🪄 service-discovery</a>
+</li>
+<li>
 <details>
   <summary><b><a href='./module/infrastructure/system/network/service-mesh'>📁 service-mesh</a></b></summary>
 <ul>
+<li>
+  <a href='./module/infrastructure/system/network/service-mesh/fundamentals'>🪄 fundamentals</a>
+</li>
 <li>
   <a href='./module/infrastructure/system/network/service-mesh/istio'>🪄 istio</a>
 </li>
@@ -640,14 +609,10 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </details>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/network/traffic-management'>📁 traffic-management</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/network/traffic-management/rate-limiting'>🪄 rate-limiting</a>
+  <a href='./module/infrastructure/system/network/traffic-management'>🪄 traffic-management</a>
 </li>
-</ul>
-</details>
+<li>
+  <a href='./module/infrastructure/system/network/troubleshooting'>🪄 troubleshooting</a>
 </li>
 </ul>
 </details>
@@ -667,6 +632,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/system/observability/instrumentation/opentelemetry'>🪄 opentelemetry</a>
 </li>
 <li>
+  <a href='./module/infrastructure/system/observability/instrumentation/context-propagation'>🪄 context-propagation</a>
+</li>
+<li>
   <a href='./module/infrastructure/system/observability/instrumentation/micrometer'>🪄 micrometer</a>
 </li>
 </ul>
@@ -677,66 +645,17 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/infrastructure/system/observability/logging'>📁 logging</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/logging/event-log'>📁 event-log</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/event-log/audit-log'>🪄 audit-log</a>
+  <a href='./module/infrastructure/system/observability/logging/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
-  <a href='./module/infrastructure/system/observability/logging/event-log/business-log'>🪄 business-log</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/event-log/compliance'>🪄 compliance</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/event-log/security-event'>🪄 security-event</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/logging/log-pipeline'>📁 log-pipeline</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/log-pipeline/fluentd'>🪄 fluentd</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/log-pipeline/logstash'>🪄 logstash</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/log-pipeline/promtail'>🪄 promtail</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/logging/sanitization'>📁 sanitization</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/sanitization/masking'>🪄 masking</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/sanitization/redaction'>🪄 redaction</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/observability/logging/log-types'>🪄 log-types</a>
 </li>
 <li>
 <details>
   <summary><b><a href='./module/infrastructure/system/observability/logging/storage-analysis'>📁 storage-analysis</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/logging/storage-analysis/elk-stack'>📁 elk-stack</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/logging/storage-analysis/elk-stack/kibana'>🪄 kibana</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/observability/logging/storage-analysis/elk-stack'>🪄 elk-stack</a>
 </li>
 <li>
   <a href='./module/infrastructure/system/observability/logging/storage-analysis/loki-stack'>🪄 loki-stack</a>
@@ -752,27 +671,10 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/infrastructure/system/observability/metrics'>📁 metrics</a></b></summary>
 <ul>
 <li>
-  <a href='./module/infrastructure/system/observability/metrics/aggregation'>🪄 aggregation</a>
+  <a href='./module/infrastructure/system/observability/metrics/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/metrics/time-series'>📁 time-series</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/metrics/time-series/prometheus'>🪄 prometheus</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/metrics/visualization'>📁 visualization</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/metrics/visualization/grafana'>🪄 grafana</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/observability/metrics/prometheus'>🪄 prometheus</a>
 </li>
 </ul>
 </details>
@@ -782,15 +684,12 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/infrastructure/system/observability/tracing'>📁 tracing</a></b></summary>
 <ul>
 <li>
-  <a href='./module/infrastructure/system/observability/tracing/concept'>🪄 concept</a>
+  <a href='./module/infrastructure/system/observability/tracing/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
 <details>
   <summary><b><a href='./module/infrastructure/system/observability/tracing/tooling'>📁 tooling</a></b></summary>
 <ul>
-<li>
-  <a href='./module/infrastructure/system/observability/tracing/tooling/datadog'>🪄 datadog</a>
-</li>
 <li>
   <a href='./module/infrastructure/system/observability/tracing/tooling/jaeger'>🪄 jaeger</a>
 </li>
@@ -816,61 +715,14 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 <li>
   <a href='./module/infrastructure/system/observability/alerting/alertmanager'>🪄 alertmanager</a>
 </li>
-</ul>
-</details>
-</li>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/diagnostic'>📁 diagnostic</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/diagnostic/profiling'>📁 profiling</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/diagnostic/profiling/jmc'>🪄 jmc</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/observability/diagnostic/profiling/jprofiler'>🪄 jprofiler</a>
-</li>
-<li>
-  <a href='./module/infrastructure/system/observability/diagnostic/profiling/visualvm'>🪄 visualvm</a>
+  <a href='./module/infrastructure/system/observability/alerting/prometheus-rules'>🪄 prometheus-rules</a>
 </li>
 </ul>
 </details>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/diagnostic/runtime-analysis'>📁 runtime-analysis</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/diagnostic/runtime-analysis/arthas'>🪄 arthas</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/diagnostic/runtime-monitoring'>📁 runtime-monitoring</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/diagnostic/runtime-monitoring/jconsole'>🪄 jconsole</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/infrastructure/system/observability/diagnostic/thread-dump'>📁 thread-dump</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/system/observability/diagnostic/thread-dump/jstack'>🪄 jstack</a>
-</li>
-</ul>
-</details>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/system/observability/diagnostic'>🪄 diagnostic</a>
 </li>
 <li>
 <details>
@@ -883,22 +735,168 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </details>
 </li>
 <li>
-  <a href='./module/infrastructure/system/observability/micrometer'>🪄 micrometer</a>
+<details>
+  <summary><b><a href='./module/infrastructure/system/observability/platforms'>📁 platforms</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/observability/platforms/datadog'>🪄 datadog</a>
 </li>
 </ul>
 </details>
 </li>
 <li>
-  <a href='./module/infrastructure/system/operating-system'>🪄 operating-system</a>
+<details>
+  <summary><b><a href='./module/infrastructure/system/observability/telemetry-governance'>📁 telemetry-governance</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/access-control'>🪄 access-control</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/compliance'>🪄 compliance</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/data-classification'>🪄 data-classification</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/data-minimization'>🪄 data-minimization</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/retention'>🪄 retention</a>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/infrastructure/system/observability/telemetry-governance/sanitization'>📁 sanitization</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/sanitization/filtering'>🪄 filtering</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/sanitization/masking'>🪄 masking</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-governance/sanitization/redaction'>🪄 redaction</a>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/infrastructure/system/observability/telemetry-pipeline'>📁 telemetry-pipeline</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-pipeline/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/infrastructure/system/observability/telemetry-pipeline/tool'>📁 tool</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-pipeline/tool/fluentd'>🪄 fluentd</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-pipeline/tool/grafana-alloy'>🪄 grafana-alloy</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-pipeline/tool/logstash'>🪄 logstash</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/observability/telemetry-pipeline/tool/opentelemetry-collector'>🪄 opentelemetry-collector</a>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/infrastructure/system/observability/visualization'>📁 visualization</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/observability/visualization/grafana'>🪄 grafana</a>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/infrastructure/system/operating-system'>📁 operating-system</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/operating-system/file-system'>🪄 file-system</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/operating-system/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/operating-system/memory-and-io'>🪄 memory-and-io</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/operating-system/process-and-thread'>🪄 process-and-thread</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/operating-system/service-management'>🪄 service-management</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/operating-system/shell-and-environment'>🪄 shell-and-environment</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/operating-system/troubleshooting'>🪄 troubleshooting</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/operating-system/users-and-permissions'>🪄 users-and-permissions</a>
+</li>
+</ul>
+</details>
 </li>
 <li>
 <details>
   <summary><b><a href='./module/infrastructure/system/runtime'>📁 runtime</a></b></summary>
 <ul>
 <li>
+  <a href='./module/infrastructure/system/runtime/application-server'>🪄 application-server</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/runtime/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/runtime/jvm-runtime'>🪄 jvm-runtime</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/runtime/native-image'>🪄 native-image</a>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/infrastructure/system/runtime/network-engine'>📁 network-engine</a></b></summary>
+<ul>
+<li>
+  <a href='./module/infrastructure/system/runtime/network-engine/netty'>🪄 netty</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/runtime/network-engine/reactor-netty'>🪄 reactor-netty</a>
+</li>
+</ul>
+</details>
+</li>
+<li>
+  <a href='./module/infrastructure/system/runtime/packaging-and-lauching'>🪄 packaging-and-lauching</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/runtime/resource-management'>🪄 resource-management</a>
+</li>
+<li>
 <details>
   <summary><b><a href='./module/infrastructure/system/runtime/servlet-container'>📁 servlet-container</a></b></summary>
 <ul>
+<li>
+  <a href='./module/infrastructure/system/runtime/servlet-container/fundamentals'>🪄 fundamentals</a>
+</li>
 <li>
   <a href='./module/infrastructure/system/runtime/servlet-container/jetty'>🪄 jetty</a>
 </li>
@@ -938,7 +936,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/system/security/application-security/input-output-security'>🪄 input-output-security</a>
 </li>
 <li>
-  <a href='./module/infrastructure/system/security/application-security/server-request-security'>🪄 server-request-security</a>
+  <a href='./module/infrastructure/system/security/application-security/outbound-request-security'>🪄 outbound-request-security</a>
 </li>
 </ul>
 </details>
@@ -951,7 +949,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/infrastructure/system/security/authentication/account-recovery'>🪄 account-recovery</a>
 </li>
 <li>
-  <a href='./module/infrastructure/system/security/authentication/api-key-hmac-authentication'>🪄 api-key-hmac-authentication</a>
+  <a href='./module/infrastructure/system/security/authentication/api-key-authentication'>🪄 api-key-authentication</a>
 </li>
 <li>
   <a href='./module/infrastructure/system/security/authentication/authentication-abuse-prevention'>🪄 authentication-abuse-prevention</a>
@@ -961,6 +959,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </li>
 <li>
   <a href='./module/infrastructure/system/security/authentication/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
+  <a href='./module/infrastructure/system/security/authentication/hmac-request-authentication'>🪄 hmac-request-authentication</a>
 </li>
 <li>
   <a href='./module/infrastructure/system/security/authentication/multi-factor-authentication'>🪄 multi-factor-authentication</a>
@@ -1056,9 +1057,6 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 <details>
   <summary><b><a href='./module/infrastructure/system/security/identity-access-management'>📁 identity-access-management</a></b></summary>
 <ul>
-<li>
-  <a href='./module/infrastructure/system/security/identity-access-management/application-default-credentials'>🪄 application-default-credentials</a>
-</li>
 <li>
   <a href='./module/infrastructure/system/security/identity-access-management/fundamentals'>🪄 fundamentals</a>
 </li>
@@ -1204,6 +1202,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/integration/api/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
+  <a href='./module/integration/api/graphql'>🪄 graphql</a>
+</li>
+<li>
   <a href='./module/integration/api/rest'>🪄 rest</a>
 </li>
 <li>
@@ -1211,6 +1212,15 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </li>
 </ul>
 </details>
+</li>
+<li>
+  <a href='./module/integration/contracts'>🪄 contracts</a>
+</li>
+<li>
+  <a href='./module/integration/data-integration'>🪄 data-integration</a>
+</li>
+<li>
+  <a href='./module/integration/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
 <details>
@@ -1221,50 +1231,10 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/integration/http/request-response'>📁 request-response</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/integration/http/request-response/client'>📁 client</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/integration/http/request-response/client/java'>📁 java</a></b></summary>
-<ul>
-<li>
-  <a href='./module/integration/http/request-response/client/java/http-client'>🪄 http-client</a>
+  <a href='./module/integration/http/request-response/client'>🪄 client</a>
 </li>
 <li>
-  <a href='./module/integration/http/request-response/client/java/http-url-connection'>🪄 http-url-connection</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/integration/http/request-response/client/spring-cloud'>📁 spring-cloud</a></b></summary>
-<ul>
-<li>
-  <a href='./module/integration/http/request-response/client/spring-cloud/feign-client'>🪄 feign-client</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/integration/http/request-response/client/spring-framework'>📁 spring-framework</a></b></summary>
-<ul>
-<li>
-  <a href='./module/integration/http/request-response/client/spring-framework/rest-client'>🪄 rest-client</a>
-</li>
-<li>
-  <a href='./module/integration/http/request-response/client/spring-framework/rest-template'>🪄 rest-template</a>
-</li>
-<li>
-  <a href='./module/integration/http/request-response/client/spring-framework/web-client'>🪄 web-client</a>
-</li>
-</ul>
-</details>
-</li>
-</ul>
-</details>
+  <a href='./module/integration/http/request-response/fundamentals'>🪄 fundamentals</a>
 </li>
 </ul>
 </details>
@@ -1287,47 +1257,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/integration/messaging/event-streaming'>📁 event-streaming</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/integration/messaging/event-streaming/kafka'>📁 kafka</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/integration/messaging/event-streaming/kafka/service'>📁 service</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/integration/messaging/event-streaming/kafka/service/consumer'>📁 consumer</a></b></summary>
-<ul>
-<li>
-  <a href='./module/integration/messaging/event-streaming/kafka/service/consumer/accountant'>🪄 accountant</a>
-</li>
-<li>
-  <a href='./module/integration/messaging/event-streaming/kafka/service/consumer/notification'>🪄 notification</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-  <a href='./module/integration/messaging/event-streaming/kafka/service/control'>🪄 control</a>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/integration/messaging/event-streaming/kafka/service/producer'>📁 producer</a></b></summary>
-<ul>
-<li>
-  <a href='./module/integration/messaging/event-streaming/kafka/service/producer/bank'>🪄 bank</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-  <a href='./module/integration/messaging/event-streaming/kafka/service/server'>🪄 server</a>
-</li>
-</ul>
-</details>
-</li>
-</ul>
-</details>
+  <a href='./module/integration/messaging/event-streaming/kafka'>🪄 kafka</a>
 </li>
 </ul>
 </details>
@@ -1347,6 +1277,12 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </li>
 </ul>
 </details>
+</li>
+<li>
+  <a href='./module/integration/messaging/patterns'>🪄 patterns</a>
+</li>
+<li>
+  <a href='./module/integration/messaging/reliability'>🪄 reliability</a>
 </li>
 </ul>
 </details>
@@ -1502,9 +1438,15 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/platform/code-quality'>📁 code-quality</a></b></summary>
 <ul>
 <li>
+  <a href='./module/platform/code-quality/coding-standards'>🪄 coding-standards</a>
+</li>
+<li>
 <details>
   <summary><b><a href='./module/platform/code-quality/continuous-inspection'>📁 continuous-inspection</a></b></summary>
 <ul>
+<li>
+  <a href='./module/platform/code-quality/continuous-inspection/fundamentals'>🪄 fundamentals</a>
+</li>
 <li>
   <a href='./module/platform/code-quality/continuous-inspection/sonarqube'>🪄 sonarqube</a>
 </li>
@@ -1516,26 +1458,51 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/platform/code-quality/formatting'>📁 formatting</a></b></summary>
 <ul>
 <li>
+  <a href='./module/platform/code-quality/formatting/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
   <a href='./module/platform/code-quality/formatting/spotless'>🪄 spotless</a>
 </li>
 </ul>
 </details>
 </li>
 <li>
+  <a href='./module/platform/code-quality/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
 <details>
   <summary><b><a href='./module/platform/code-quality/static-analysis'>📁 static-analysis</a></b></summary>
 <ul>
 <li>
-  <a href='./module/platform/code-quality/static-analysis/checkstyle'>🪄 checkstyle</a>
+  <a href='./module/platform/code-quality/static-analysis/architecture-rules'>🪄 architecture-rules</a>
 </li>
 <li>
-  <a href='./module/platform/code-quality/static-analysis/error-prone'>🪄 error-prone</a>
+  <a href='./module/platform/code-quality/static-analysis/bug-patterns'>🪄 bug-patterns</a>
 </li>
 <li>
-  <a href='./module/platform/code-quality/static-analysis/pmd'>🪄 pmd</a>
+  <a href='./module/platform/code-quality/static-analysis/dependency-analysis'>🪄 dependency-analysis</a>
 </li>
 <li>
-  <a href='./module/platform/code-quality/static-analysis/spotbugs'>🪄 spotbugs</a>
+  <a href='./module/platform/code-quality/static-analysis/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/platform/code-quality/static-analysis/tool'>📁 tool</a></b></summary>
+<ul>
+<li>
+  <a href='./module/platform/code-quality/static-analysis/tool/checkstyle'>🪄 checkstyle</a>
+</li>
+<li>
+  <a href='./module/platform/code-quality/static-analysis/tool/error-prone'>🪄 error-prone</a>
+</li>
+<li>
+  <a href='./module/platform/code-quality/static-analysis/tool/pmd'>🪄 pmd</a>
+</li>
+<li>
+  <a href='./module/platform/code-quality/static-analysis/tool/spotbugs'>🪄 spotbugs</a>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1552,7 +1519,31 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/platform/development/computer-science'>📁 computer-science</a></b></summary>
 <ul>
 <li>
+  <a href='./module/platform/development/computer-science/algorithm-analysis'>🪄 algorithm-analysis</a>
+</li>
+<li>
+  <a href='./module/platform/development/computer-science/algorithms'>🪄 algorithms</a>
+</li>
+<li>
+  <a href='./module/platform/development/computer-science/concurrency-fundamentals'>🪄 concurrency-fundamentals</a>
+</li>
+<li>
+  <a href='./module/platform/development/computer-science/data-structures'>🪄 data-structures</a>
+</li>
+<li>
   <a href='./module/platform/development/computer-science/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
+  <a href='./module/platform/development/computer-science/mathematical-foundations'>🪄 mathematical-foundations</a>
+</li>
+<li>
+  <a href='./module/platform/development/computer-science/programming-language-concepts'>🪄 programming-language-concepts</a>
+</li>
+<li>
+  <a href='./module/platform/development/computer-science/system-foundations'>🪄 system-foundations</a>
+</li>
+<li>
+  <a href='./module/platform/development/computer-science/theory-of-computation'>🪄 theory-of-computation</a>
 </li>
 </ul>
 </details>
@@ -1562,31 +1553,45 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/platform/development/data'>📁 data</a></b></summary>
 <ul>
 <li>
+  <a href='./module/platform/development/data/caching'>🪄 caching</a>
+</li>
+<li>
+  <a href='./module/platform/development/data/contracts-and-validation'>🪄 contracts-and-validation</a>
+</li>
+<li>
+  <a href='./module/platform/development/data/data-quality'>🪄 data-quality</a>
+</li>
+<li>
+  <a href='./module/platform/development/data/data-semantics'>🪄 data-semantics</a>
+</li>
+<li>
+  <a href='./module/platform/development/data/import-export'>🪄 import-export</a>
+</li>
+<li>
 <details>
-  <summary><b><a href='./module/platform/development/data/data-mapping'>📁 data-mapping</a></b></summary>
+  <summary><b><a href='./module/platform/development/data/mapping'>📁 mapping</a></b></summary>
 <ul>
 <li>
-  <a href='./module/platform/development/data/data-mapping/object-mapping'>🪄 object-mapping</a>
+  <a href='./module/platform/development/data/mapping/object-mapping'>🪄 object-mapping</a>
 </li>
 </ul>
 </details>
+</li>
+<li>
+  <a href='./module/platform/development/data/modeling'>🪄 modeling</a>
 </li>
 <li>
 <details>
   <summary><b><a href='./module/platform/development/data/persistence'>📁 persistence</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/platform/development/data/persistence/orm'>📁 orm</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/data/persistence/orm/hibernate'>🪄 hibernate</a>
+  <a href='./module/platform/development/data/persistence/file-persistence'>🪄 file-persistence</a>
 </li>
 <li>
-  <a href='./module/platform/development/data/persistence/orm/jpa'>🪄 jpa</a>
+  <a href='./module/platform/development/data/persistence/fundamentals'>🪄 fundamentals</a>
 </li>
-</ul>
-</details>
+<li>
+  <a href='./module/platform/development/data/persistence/non-relational-access'>🪄 non-relational-access</a>
 </li>
 <li>
 <details>
@@ -1598,6 +1603,19 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 <li>
   <a href='./module/platform/development/data/persistence/relational-access/mybatis'>🪄 mybatis</a>
 </li>
+<li>
+<details>
+  <summary><b><a href='./module/platform/development/data/persistence/relational-access/orm'>📁 orm</a></b></summary>
+<ul>
+<li>
+  <a href='./module/platform/development/data/persistence/relational-access/orm/hibernate'>🪄 hibernate</a>
+</li>
+<li>
+  <a href='./module/platform/development/data/persistence/relational-access/orm/jpa'>🪄 jpa</a>
+</li>
+</ul>
+</details>
+</li>
 </ul>
 </details>
 </li>
@@ -1605,9 +1623,15 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </details>
 </li>
 <li>
+  <a href='./module/platform/development/data/processing'>🪄 processing</a>
+</li>
+<li>
 <details>
   <summary><b><a href='./module/platform/development/data/serialization'>📁 serialization</a></b></summary>
 <ul>
+<li>
+  <a href='./module/platform/development/data/serialization/fundamentals'>🪄 fundamentals</a>
+</li>
 <li>
   <a href='./module/platform/development/data/serialization/jackson'>🪄 jackson</a>
 </li>
@@ -1626,51 +1650,20 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/platform/development/engineering/build-tool'>📁 build-tool</a></b></summary>
 <ul>
 <li>
-  <a href='./module/platform/development/engineering/build-tool/ant'>🪄 ant</a>
+  <a href='./module/platform/development/engineering/build-tool/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
 <details>
-  <summary><b><a href='./module/platform/development/engineering/build-tool/gradle'>📁 gradle</a></b></summary>
+  <summary><b><a href='./module/platform/development/engineering/build-tool/tool'>📁 tool</a></b></summary>
 <ul>
 <li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/cache'>🪄 cache</a>
+  <a href='./module/platform/development/engineering/build-tool/tool/ant'>🪄 ant</a>
 </li>
 <li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/open-rewrite'>🪄 open-rewrite</a>
+  <a href='./module/platform/development/engineering/build-tool/tool/gradle'>🪄 gradle</a>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/build-tool/gradle/plugin'>📁 plugin</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/build-tool/gradle/plugin/development'>📁 development</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/build-tool/gradle/plugin/development/internal-plugin'>📁 internal-plugin</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/plugin/development/internal-plugin/build-src'>🪄 build-src</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/plugin/development/internal-plugin/convention-plugin'>🪄 convention-plugin</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/plugin/development/internal-plugin/included-plugin'>🪄 included-plugin</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/build-tool/gradle/plugin/development/published-plugin'>📁 published-plugin</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/plugin/development/published-plugin/gradle-plugin-portal'>🪄 gradle-plugin-portal</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/plugin/development/published-plugin/maven-repository'>🪄 maven-repository</a>
+  <a href='./module/platform/development/engineering/build-tool/tool/maven'>🪄 maven</a>
 </li>
 </ul>
 </details>
@@ -1679,163 +1672,114 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </details>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/build-tool/gradle/plugin/usage'>📁 usage</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/plugin/usage/core-plugin'>🪄 core-plugin</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/plugin/usage/development-plugin'>🪄 development-plugin</a>
-</li>
-</ul>
-</details>
-</li>
-</ul>
-</details>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/gradle/task'>🪄 task</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/build-tool/maven'>🪄 maven</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/developer-tooling'>📁 developer-tooling</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/developer-tooling/debugging'>🪄 debugging</a>
-</li>
-</ul>
-</details>
+  <a href='./module/platform/development/engineering/developer-tooling'>🪄 developer-tooling</a>
 </li>
 <li>
 <details>
   <summary><b><a href='./module/platform/development/engineering/validation'>📁 validation</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/validation/benchmark'>📁 benchmark</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/validation/benchmark/microbenchmark'>📁 microbenchmark</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/validation/benchmark/microbenchmark/jmh'>🪄 jmh</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/benchmark/system-benchmark'>🪄 system-benchmark</a>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/validation/performance'>📁 performance</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/validation/performance/benchmark'>🪄 benchmark</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/performance/jmeter'>🪄 jmeter</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/performance/load-test'>🪄 load-test</a>
-</li>
-</ul>
-</details>
+  <a href='./module/platform/development/engineering/validation/benchmark'>🪄 benchmark</a>
 </li>
 <li>
 <details>
   <summary><b><a href='./module/platform/development/engineering/validation/testing'>📁 testing</a></b></summary>
 <ul>
 <li>
+  <a href='./module/platform/development/engineering/validation/testing/execution-and-maintenance'>🪄 execution-and-maintenance</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/fundamentals'>🪄 fundamentals</a>
+</li>
+<li>
 <details>
-  <summary><b><a href='./module/platform/development/engineering/validation/testing/functional'>📁 functional</a></b></summary>
+  <summary><b><a href='./module/platform/development/engineering/validation/testing/scope'>📁 scope</a></b></summary>
 <ul>
 <li>
-  <a href='./module/platform/development/engineering/validation/testing/functional/e2e-test'>🪄 e2e-test</a>
+  <a href='./module/platform/development/engineering/validation/testing/scope/e2e-test'>🪄 e2e-test</a>
 </li>
 <li>
-  <a href='./module/platform/development/engineering/validation/testing/functional/integration-test'>🪄 integration-test</a>
+  <a href='./module/platform/development/engineering/validation/testing/scope/integration-test'>🪄 integration-test</a>
 </li>
 <li>
-  <a href='./module/platform/development/engineering/validation/testing/functional/unit-test'>🪄 unit-test</a>
+  <a href='./module/platform/development/engineering/validation/testing/scope/unit-test'>🪄 unit-test</a>
 </li>
 </ul>
 </details>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/validation/testing/non-functional'>📁 non-functional</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test'>📁 performance-test</a></b></summary>
-<ul>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test/concept'>📁 concept</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test/concept/endurance-test'>🪄 endurance-test</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test/concept/load-test'>🪄 load-test</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test/concept/scalability-test'>🪄 scalability-test</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test/concept/spike-test'>🪄 spike-test</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test/concept/stress-test'>🪄 stress-test</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/performance-test/concept/volume-test'>🪄 volume-test</a>
-</li>
-</ul>
-</details>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<details>
-  <summary><b><a href='./module/platform/development/engineering/validation/testing/non-functional/tooling'>📁 tooling</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/tooling/gatling'>🪄 gatling</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/tooling/jmeter'>🪄 jmeter</a>
-</li>
-<li>
-  <a href='./module/platform/development/engineering/validation/testing/non-functional/tooling/k6'>🪄 k6</a>
-</li>
-</ul>
-</details>
-</li>
-</ul>
-</details>
+  <a href='./module/platform/development/engineering/validation/testing/strategy'>🪄 strategy</a>
 </li>
 <li>
   <a href='./module/platform/development/engineering/validation/testing/test-design'>🪄 test-design</a>
 </li>
 <li>
-  <a href='./module/platform/development/engineering/validation/testing/tooling'>🪄 tooling</a>
+<details>
+  <summary><b><a href='./module/platform/development/engineering/validation/testing/testing-type'>📁 testing-type</a></b></summary>
+<ul>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/testing-type/compatibility-test'>🪄 compatibility-test</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/testing-type/contract-test'>🪄 contract-test</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/testing-type/functional-test'>🪄 functional-test</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/testing-type/performance-test'>🪄 performance-test</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/testing-type/reliability-test'>🪄 reliability-test</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/testing-type/security-test'>🪄 security-test</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/testing-type/usability-test'>🪄 usability-test</a>
+</li>
+</ul>
+</details>
+</li>
+<li>
+<details>
+  <summary><b><a href='./module/platform/development/engineering/validation/testing/tool'>📁 tool</a></b></summary>
+<ul>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/assertion'>🪄 assertion</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/code-coverage'>🪄 code-coverage</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/contract-testing'>🪄 contract-testing</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/http-testing'>🪄 http-testing</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/integration-testing'>🪄 integration-testing</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/mocking'>🪄 mocking</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/mutation-testing'>🪄 mutation-testing</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/performance-testing'>🪄 performance-testing</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/service-stubbing'>🪄 service-stubbing</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/test-environment'>🪄 test-environment</a>
+</li>
+<li>
+  <a href='./module/platform/development/engineering/validation/testing/tool/test-framework'>🪄 test-framework</a>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2369,6 +2313,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/platform/development/programming/language/java/core/jdk-tooling'>🪄 jdk-tooling</a>
 </li>
 <li>
+  <a href='./module/platform/development/programming/language/java/core/logging'>🪄 logging</a>
+</li>
+<li>
   <a href='./module/platform/development/programming/language/java/core/module-system'>🪄 module-system</a>
 </li>
 <li>
@@ -2575,25 +2522,10 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/platform/development/software-design/architecture/distributed-system'>📁 distributed-system</a></b></summary>
 <ul>
 <li>
-  <a href='./module/platform/development/software-design/architecture/distributed-system/bulkhead'>🪄 bulkhead</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/architecture/distributed-system/circuit-breaker'>🪄 circuit-breaker</a>
-</li>
-<li>
   <a href='./module/platform/development/software-design/architecture/distributed-system/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
-  <a href='./module/platform/development/software-design/architecture/distributed-system/idempotency'>🪄 idempotency</a>
-</li>
-<li>
   <a href='./module/platform/development/software-design/architecture/distributed-system/saga'>🪄 saga</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/architecture/distributed-system/sidecar'>🪄 sidecar</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/architecture/distributed-system/timeout-retry'>🪄 timeout-retry</a>
 </li>
 <li>
   <a href='./module/platform/development/software-design/architecture/distributed-system/transactional-outbox'>🪄 transactional-outbox</a>
@@ -2725,26 +2657,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <summary><b><a href='./module/platform/development/software-design/design-principle'>📁 design-principle</a></b></summary>
 <ul>
 <li>
-<details>
-  <summary><b><a href='./module/platform/development/software-design/design-principle/solid-principles'>📁 solid-principles</a></b></summary>
-<ul>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/solid-principles/single-responsibility'>🪄 single-responsibility</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/solid-principles/open-closed'>🪄 open-closed</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/solid-principles/liskov-substitution'>🪄 liskov-substitution</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/solid-principles/interface-segregation'>🪄 interface-segregation</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/solid-principles/dependency-inversion'>🪄 dependency-inversion</a>
-</li>
-</ul>
-</details>
+  <a href='./module/platform/development/software-design/design-principle/solid-principles'>🪄 solid-principles</a>
 </li>
 <li>
   <a href='./module/platform/development/software-design/design-principle/separation-of-concerns'>🪄 separation-of-concerns</a>
@@ -2759,16 +2672,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/platform/development/software-design/design-principle/composition-over-inheritance'>🪄 composition-over-inheritance</a>
 </li>
 <li>
-  <a href='./module/platform/development/software-design/design-principle/law-of-demeter'>🪄 law-of-demeter</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/dry'>🪄 dry</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/kiss'>🪄 kiss</a>
-</li>
-<li>
-  <a href='./module/platform/development/software-design/design-principle/yagni'>🪄 yagni</a>
+  <a href='./module/platform/development/software-design/design-principle/fundamentals'>🪄 fundamentals</a>
 </li>
 </ul>
 </details>

@@ -31,7 +31,7 @@
     "SERVICE_NAME_DESCRIBE": {
         "DESCRIPTION": "Describe this module function",
         "TYPE": "string",
-        "VALUE": "Argo CD for GitOps delivery: applications, sync, reconciliation, health, drift, promotion and rollback on Kubernetes"
+        "VALUE": "Argo CD for GitOps delivery: applications, synchronization, reconciliation, health assessment, drift detection, environment promotion and Git-based recovery on Kubernetes"
     },
     "IS_MODULE_DEPEND": {
         "DESCRIPTION": "To define this module added to group list dependency depend or not",

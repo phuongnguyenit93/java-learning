@@ -30,15 +30,6 @@ enum ModuleListEnum {
             []
     ),
 
-    ARTHAS(
-            'module:infrastructure:system:observability:diagnostic:runtime-analysis:arthas',
-            'module/infrastructure/system/observability/diagnostic/runtime-analysis/arthas',
-            'LIBRARY',
-            '',
-            false,
-            []
-    ),
-
     ASPECT(
             'module:platform:development:programming:framework:spring-framework:aspect',
             'module/platform/development/programming/framework/spring-framework/aspect',
@@ -67,8 +58,8 @@ enum ModuleListEnum {
     ),
 
     CHECKSTYLE(
-            'module:platform:code-quality:static-analysis:checkstyle',
-            'module/platform/code-quality/static-analysis/checkstyle',
+            'module:platform:code-quality:static-analysis:tool:checkstyle',
+            'module/platform/code-quality/static-analysis/tool/checkstyle',
             'LIBRARY',
             '',
             false,
@@ -238,8 +229,8 @@ enum ModuleListEnum {
     ),
 
     DEVOPS_BACKSTAGE(
-            'module:infrastructure:devops:platform-engineering:backstage',
-            'module/infrastructure/devops/platform-engineering/backstage',
+            'module:infrastructure:devops:platform-engineering:tool:backstage',
+            'module/infrastructure/devops/platform-engineering/tool/backstage',
             'LIBRARY',
             'Backstage developer portal: software catalog, templates, plugins, ownership metadata, developer workflows and platform integration',
             false,
@@ -363,15 +354,6 @@ enum ModuleListEnum {
             []
     ),
 
-    DEVOPS_GOLDEN_PATH(
-            'module:infrastructure:devops:platform-engineering:golden-path',
-            'module/infrastructure/devops/platform-engineering/golden-path',
-            'LIBRARY',
-            'Golden paths for software delivery: recommended workflows, templates, standards, guardrails, escape hatches and continuous improvement',
-            false,
-            []
-    ),
-
     DEVOPS_HELM(
             'module:infrastructure:devops:runtime-delivery:orchestration:helm',
             'module/infrastructure/devops/runtime-delivery/orchestration/helm',
@@ -440,24 +422,6 @@ enum ModuleListEnum {
             'module/infrastructure/devops/platform-engineering/fundamentals',
             'LIBRARY',
             'Platform engineering fundamentals: internal platforms, product thinking, developer experience, self-service, golden paths and platform ownership',
-            false,
-            []
-    ),
-
-    DEVOPS_PLATFORM_SELF_SERVICE(
-            'module:infrastructure:devops:platform-engineering:self-service',
-            'module/infrastructure/devops/platform-engineering/self-service',
-            'LIBRARY',
-            'Self-service platform workflows: catalog-driven provisioning, standardized actions, guardrails, automation, permissions and developer autonomy',
-            false,
-            []
-    ),
-
-    DEVOPS_POSTMORTEM(
-            'module:infrastructure:devops:reliability-operations:postmortem',
-            'module/infrastructure/devops/reliability-operations/postmortem',
-            'LIBRARY',
-            'Blameless postmortems: timeline, contributing factors, corrective actions, learning loops and follow-through after incidents',
             false,
             []
     ),
@@ -715,8 +679,8 @@ enum ModuleListEnum {
     ),
 
     HIBERNATE(
-            'module:platform:development:data:persistence:orm:hibernate',
-            'module/platform/development/data/persistence/orm/hibernate',
+            'module:platform:development:data:persistence:relational-access:orm:hibernate',
+            'module/platform/development/data/persistence/relational-access/orm/hibernate',
             'LIBRARY',
             'Hibernate ORM implementation, unit-of-work behavior and persistence mechanics',
             false,
@@ -1183,8 +1147,8 @@ enum ModuleListEnum {
     ),
 
     JPA_SPECIFICATION(
-            'module:platform:development:data:persistence:orm:jpa',
-            'module/platform/development/data/persistence/orm/jpa',
+            'module:platform:development:data:persistence:relational-access:orm:jpa',
+            'module/platform/development/data/persistence/relational-access/orm/jpa',
             'LIBRARY',
             'Jakarta Persistence specification, persistence context, entity lifecycle and ORM contracts',
             false,
@@ -1195,51 +1159,6 @@ enum ModuleListEnum {
             'module:integration:messaging:event-streaming:kafka',
             'module/integration/messaging/event-streaming/kafka',
             '',
-            '',
-            false,
-            []
-    ),
-
-    KAFKA_CONSUMER_ACCOUNTANT(
-            'module:integration:messaging:event-streaming:kafka:service:consumer:accountant',
-            'module/integration/messaging/event-streaming/kafka/service/consumer/accountant',
-            '',
-            '',
-            false,
-            []
-    ),
-
-    KAFKA_CONSUMER_NOTIFICATION(
-            'module:integration:messaging:event-streaming:kafka:service:consumer:notification',
-            'module/integration/messaging/event-streaming/kafka/service/consumer/notification',
-            '',
-            '',
-            false,
-            []
-    ),
-
-    KAFKA_CONTROL(
-            'module:integration:messaging:event-streaming:kafka:service:control',
-            'module/integration/messaging/event-streaming/kafka/service/control',
-            '',
-            '',
-            false,
-            []
-    ),
-
-    KAFKA_PRODUCER_BANK(
-            'module:integration:messaging:event-streaming:kafka:service:producer:bank',
-            'module/integration/messaging/event-streaming/kafka/service/producer/bank',
-            'SERVLET',
-            '',
-            false,
-            []
-    ),
-
-    KAFKA_SERVER(
-            'module:integration:messaging:event-streaming:kafka:service:server',
-            'module/integration/messaging/event-streaming/kafka/service/server',
-            'SERVLET',
             '',
             false,
             []
@@ -1300,8 +1219,8 @@ enum ModuleListEnum {
     ),
 
     OBJECT_MAPPING(
-            'module:platform:development:data:data-mapping:object-mapping',
-            'module/platform/development/data/data-mapping/object-mapping',
+            'module:platform:development:data:mapping:object-mapping',
+            'module/platform/development/data/mapping/object-mapping',
             'SERVLET',
             'Object-to-object mapping concepts and implementations including manual mapping, MapStruct and ModelMapper',
             false,
@@ -1313,15 +1232,6 @@ enum ModuleListEnum {
             'module/platform/development/programming/paradigm/object-oriented',
             'SERVLET',
             'Object-Oriented Programming paradigm concepts and object collaboration',
-            false,
-            []
-    ),
-
-    OPEN_REWRITE_GRADLE(
-            'module:platform:development:engineering:build-tool:gradle:open-rewrite',
-            'module/platform/development/engineering/build-tool/gradle/open-rewrite',
-            '',
-            '',
             false,
             []
     ),
@@ -1367,15 +1277,6 @@ enum ModuleListEnum {
             'module/microservice/module/platform/resilience4j',
             'LIBRARY',
             '',
-            false,
-            []
-    ),
-
-    SECURITY_AUTHENTICATION_API_KEY_HMAC_AUTHENTICATION(
-            'module:infrastructure:system:security:authentication:api-key-hmac-authentication',
-            'module/infrastructure/system/security/authentication/api-key-hmac-authentication',
-            'LIBRARY',
-            'Security - API Key and HMAC Authentication',
             false,
             []
     ),
@@ -1475,15 +1376,6 @@ enum ModuleListEnum {
             'module/infrastructure/system/security/fundamentals',
             'LIBRARY',
             'Security - Security Fundamentals',
-            false,
-            []
-    ),
-
-    SECURITY_IDENTITY_ACCESS_MANAGEMENT_APPLICATION_DEFAULT_CREDENTIALS(
-            'module:infrastructure:system:security:identity-access-management:application-default-credentials',
-            'module/infrastructure/system/security/identity-access-management/application-default-credentials',
-            'LIBRARY',
-            'Security - Application Default Credentials (ADC)',
             false,
             []
     ),
@@ -1925,15 +1817,6 @@ enum ModuleListEnum {
             'module/infrastructure/system/observability/fundamentals',
             'LIBRARY',
             'Observability fundamentals: monitoring versus observability, telemetry signals, instrumentation, correlation, context propagation, cardinality and telemetry pipelines',
-            false,
-            []
-    ),
-
-    SYSTEM_OBSERVABILITY_OPENTELEMETRY(
-            'module:infrastructure:system:observability:instrumentation:opentelemetry',
-            'module/infrastructure/system/observability/instrumentation/opentelemetry',
-            'LIBRARY',
-            'OpenTelemetry instrumentation and telemetry pipeline concepts: traces, metrics, logs, context propagation, OTLP, SDKs, auto-instrumentation and Collector',
             false,
             []
     ),
