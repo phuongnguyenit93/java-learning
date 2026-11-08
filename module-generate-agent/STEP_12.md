@@ -1,10 +1,11 @@
 # STEP 12 — PRIME ONLY: canonical module → offline XLSX (VI / EN)
 
-> STEP 12 is the **last required numbered step**. Historical STEP 13/14/15
-> (Sheet snapshot, translation QA and Google Sheets publishing) are retired.
-> This STEP performs **offline XLSX export only**. No Google Sheets API,
-> online tab deletion, online publish or Excel→module importer belongs to
-> STEP 12. STEP_FINAL owns online tab cleanup after its own completion gates.
+> STEP 12 là **STEP được đánh số cuối cùng**. Chỉ xuất XLSX offline bằng `generateModuleExcel`.
+> This STEP performs **offline XLSX export only** via `generateModuleExcel`.
+> **The exporter** does not use Google Sheets API, publish online or delete tabs.
+> **After export QA**, Prime separately checkpoints `master.json.CURRENT_STEP.VALUE="12"`
+> **and Google Sheets online `J3="STEP 12"`** (not the XLSX J3). STEP_FINAL owns
+> online tab cleanup after its own completion gates.
 
 ## 1. Source of truth and contract
 
@@ -25,8 +26,9 @@
   per workbook; the worksheet name comes from SERVICE_NAME (Excel-safe).
   Excel files are ignored by Git by the existing `.gitignore` rule.
 - `B1 = master.json.SERVICE_NAME.VALUE`; `I3` is the canonical root-relative
-  module path. `J3` is **never** a progress marker; only Prime can checkpoint
-  `master.json.CURRENT_STEP.VALUE`. `AB` is reserved and empty; do not revive
+  module path. **Offline XLSX `J3` stays blank** and is not a progress marker;
+  **online Google Sheets `J3` is the required progress mirror** and is written
+  by Prime separately after export QA. `AB` is reserved and empty; do not revive
   `isImportant`. `AC` belongs to Summary.
 - All worksheet rows are fixed at **45 pt (about 60 px)** and all columns
   `A:AC` at **32 Excel character units (about 230 px)**. Both header/body
@@ -137,15 +139,15 @@ require a Sheet URL, gid, credentials or Google API calls. Never run the histori
 Only after all selected-language outputs and **independent Prime VI/EN semantic
 QA** pass may Prime change **only**
 `<module>/master.json.CURRENT_STEP.VALUE` to JSON string `"12"`, exact
-readback and hand over to `STEP_FINAL.md`. A generator exit code alone
-does not prove English translation quality or completion of the module.
-No automatic commit/push/deploy, online publish or Google Sheets deletion.
+readback, then **write/readback text `STEP 12` into `J3` of the verified online
+tab** (URL/gid/`I3` mapped by `module-generate-info.txt`) following
+`rules/PRIME_RULES.md §2`. This is a Prime-only checkpoint call, **outside**
+the offline `generateModuleExcel` task; the generated XLSX still has `J3`
+blank. Both readbacks must PASS before handing over to `STEP_FINAL.md`.
+A generator exit code alone does not prove English translation quality or
+completion of the module. No automatic commit/push/deploy, online publish or
+Google Sheets deletion.
 
 Report: `MODULE,LANGUAGES,CHAPTERS,KNOWLEDGE,INTERVIEW,CASE_STUDY,QUIZ,
 VIDEO_RESERVED,HEADER_QA,ROUNDTRIP_QA,XLSX_PATHS,SHA256,DRY_RUN,APPLY,
-TRANSLATION_QA,RELATED_QA,CURRENT_STEP_READBACK,BLOCKERS`.
-
-**Historical compatibility:** prior `CURRENT_STEP=13/14/15/12A` values may
-exist on previously generated modules. They are not new checkpoints; do not
-blindly rewrite those values or treat them as proof of this STEP 12. Resolve
-their provenance before changing status.
+TRANSLATION_QA,RELATED_QA,CURRENT_STEP_READBACK,CURRENT_STEP_SHEET_READBACK,BLOCKERS`.

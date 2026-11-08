@@ -3,11 +3,11 @@
 **STEP status:** This worker must never read or update progress in Google Sheets/Excel or `master.json`. Prime alone records `CURRENT_STEP.VALUE` after whole-STEP QA.
 
 
-> **CURRENT Summary contract:** Worker fills B filename and C base ID at parent, AC Markdown at children and authored-only YAML at AC parent. Prime fills A child IDs after QA. Summary importer joins AC entries to child A/B by index, materializes full section.yml with derived id/order/title/to. AC parent never contains those technical fields.
+> **CURRENT Summary contract:** Worker fills B filename and C base ID at parent, AC Markdown at children and authored-only YAML at AC parent. Prime fills A child IDs after QA. Derived fields id/order/title/to correspond to A/B child IDs/titles and lesson order. AC parent never contains those technical fields.
 
 > Worker phải đọc toàn văn file này. Prime đã setup SERVLET, bật BUILD_SWAGGER, sync Gradle và provision AC18/19. Handoff bốn dòng gồm tab URL, READ A/B/C cha + B/C:N/O/AC con + AC cha/header/Special Note, WRITE B/C cha + C:N/O/AC con + AC cha, và file worker-only. Không dùng lịch sử chat hoặc tài liệu STEP khác thay contract.
 
-> **STEP 5 ID and AC contract (current):** Worker writes the chapter base ID to C parent (derived from B parent filename: OOPBasic.md -> oop-basic), on top of all existing chapter work. Prime fills A child IDs by code after all workers and filename QA. AC parent must contain authored-only YAML: each roadmap item has only description and transition (description or final null); no id/order/title/to. The Summary importer materializes the full YAML using the A/B child rows. No AI in importers.
+> **STEP 5 ID and AC contract (current):** Worker writes the chapter base ID to C parent (derived from B parent filename: OOPBasic.md -> oop-basic), on top of all existing chapter work. Prime fills A child IDs by code after all workers and filename QA. AC parent must contain authored-only YAML: each roadmap item has only description and transition (description or final null); no id/order/title/to. Derived values come from A/B child rows, not from authored AC parent.
 
 ## W1. Một chương, một lượt, một owner
 
@@ -21,7 +21,7 @@
 
 ### W2.1. Preflight: đọc đầy đủ, không vội viết
 
-1. Đọc toàn văn file worker; xác minh URL/gid và READ/WRITE, `O19=Difficulty`, `AC18=Summary`, `AC19=Summary YAML` hoặc cặp legacy đã được Prime xác minh. Schema khác → BLOCKER: STEP_5_AC_SCHEMA_CONFLICT.
+1. Đọc toàn văn file worker; xác minh URL/gid và READ/WRITE, `O19=Difficulty`, `AC18=Summary`, `AC19=Summary YAML`. Schema khác → BLOCKER: STEP_5_AC_SCHEMA_CONFLICT.
 2. **Đọc TOÀN BỘ bài học của TẤT CẢ mục cấp 2** trong chương được giao, không review chỉ từ tiêu đề, độ dài, vài đoạn đầu/cuối. Nếu nhiều nội dung, đọc theo các lượt/chunk liên tiếp; nối chính xác C:N của từng bài. Có thể đọc lại để giữ context khi chương dài. Không tuyên bố review đầy đủ nếu chưa đọc đủ từng bài.
 3. **Lập bản đồ nội dung nội bộ trước khi sửa:** mục cấp 2 nào là nơi dạy chính của từng khái niệm, ví dụ, thao tác, giới hạn và bài tập; mục nào chỉ cần nhắc lại vắn tắt để dẫn sang kiến thức khác; đâu là nội dung được yêu cầu riêng bởi từng tiêu đề. Không đảo thứ tự Menu, không chuyển toàn bộ trách nhiệm một bài sang bài khác.
 4. Nếu thiếu câu trả lời `C<R>`, có dữ liệu bị đứt đoạn/đè lên ngoài C:N, sai chương, nội dung có dấu hiệu chưa tải hết, hoặc không đọc đủ, **báo blocker** và không tự tạo bài mới để lấp chỗ trống. Không sửa chương một phần rồi báo `COMPLETED` toàn chương.
@@ -117,7 +117,7 @@ version: 1, type: LEARNING_ROADMAP, title, roadmapHeading, roadmap, comparisonMa
 For N lessons, roadmap contains N maps in the exact B-child row order. Each map has exactly TWO keys:
 description (specific to that lesson) and transition. For items 1..N-1, transition has just
 description (the reason to continue); the last item's transition must be null. Do NOT author
-id, order, title or transition.to. The Summary importer produces those technical fields
+id, order, title or transition.to. Those derived fields correspond to A child ID and B child title
 from A child ID, B child title, and list index. A child IDs are filled by Prime after worker QA.
 
 Example of AC parent (two lessons):
@@ -152,7 +152,7 @@ last transition null; one valid N+1-column table; semantic match to final Knowle
 AC-child Summaries; size at most 30,000 characters and exact readback.
 
 Existing full-schema AC parent YAML (with id/order/title/to) is NOT authored-only: stop with
-BLOCKER: LEGACY_AC_SCHEMA rather than overwrite/migrate it without explicit authorization.
+BLOCKER: STEP5_AC_SCHEMA_CONFLICT rather than overwrite/migrate it without explicit authorization.
 The module section.yml output retains full schema, generated deterministically by code.
 
 ## W3. Ghi an toàn Knowledge C:N, Difficulty O, filename B/C cha và Summary AC

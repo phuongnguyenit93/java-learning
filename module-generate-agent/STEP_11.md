@@ -85,11 +85,11 @@ Revision lấy từ SHOW thực tế; 0/1/2 chỉ minh họa. Tên rule và MODU
 | `SKIP_NO_TRANSLATABLE_TEXT` | Chỉ sau REPORT, nguồn EN không đổi so baseline **và** Prime ghi lý do xác minh thực sự không có field cần dịch |
 | `REVIEW` / `BLOCKER` | Đánh dấu job cần xử lý, kèm lý do; không biến thành QA_PASS |
 | `REQUEUE` | Chỉ từ ASSIGNED/REPORTED/REVIEW/BLOCKER, bắt buộc note về **worker cũ đã dừng, scope đã được kiểm và không còn writer**; trả về PENDING để giao lại phần còn thiếu, không ghi đè EN |
-| `COMPLETE` | **Chỉ sau** tất cả job QA_PASS/SKIP hợp lệ, full `validateModuleTranslation` PASS, source/SHA bất biến và `master.json.CURRENT_STEP.VALUE="11"` exact readback; mới xóa file journal |
+| `COMPLETE` | **Chỉ sau** tất cả job QA_PASS/SKIP hợp lệ, full `validateModuleTranslation` PASS, source/SHA bất biến, `master.json.CURRENT_STEP.VALUE="11"` **và Google Sheets online `J3="STEP 11"` đều exact readback PASS**; mới xóa file journal |
 
 Sau compaction/crash, Prime SHOW cùng RUN_ID và kiểm worker còn sống, SHA module/temp. Không PREPARE lại, không ghi đè file temp đang dịch. ASSIGNED phải đối chiếu worker trước khi REPORT hoặc REQUEUE; QA_PASS giữ nguyên. Nếu cần dịch lại file đã publish, Prime REQUEUE có ghi lý do sau khi worker cũ dừng, kiểm file module rồi **tạo lại duy nhất bản temp của file đó từ phiên bản module hiện tại** (không clone lại cả module); ASSIGN ghi hash mới. Không xóa journal trước COMPLETE.
 
-**Quy tắc cleanup khác với file worker contract tạm:** Journal STEP 11 phải **tồn tại cho tới SAU khi Prime ghi/readback checkpoint `"11"`**, vì nếu mất GPT ngay ở gate cuối Prime vẫn cần biết job nào đã QA. Đừng xóa nó theo quy tắc dọn `temp` thông thường trước checkpoint; sau đó `COMPLETE` xóa đúng journal RUN_ID. Lỗi khi xóa → BLOCKER và giữ nguyên bằng chứng, chưa tuyên bố STEP 11 hoàn thành.
+**Quy tắc cleanup khác với file worker contract tạm:** Journal STEP 11 phải **tồn tại cho tới SAU khi Prime ghi/readback checkpoint `"11"` tại cả master.json và Google Sheets online J3**, vì nếu mất GPT ngay ở gate cuối Prime vẫn cần biết job nào đã QA. Đừng xóa nó theo quy tắc dọn `temp` thông thường trước checkpoint; sau đó `COMPLETE` xóa đúng journal RUN_ID. Lỗi khi xóa → BLOCKER và giữ nguyên bằng chứng, chưa tuyên bố STEP 11 hoàn thành.
 
 ### 2B. Worker dịch nguyên file trong temp, sau đó tự publish
 
@@ -140,10 +140,10 @@ Prime chạy:
 
 VALIDATE đọc VI, baseline và file đích `<LANG>` để kiểm cấu trúc/technical identity; `PENDING` chưa đổi từ baseline, `STRUCTURE_PASS_NEEDS_SEMANTIC_QA` chưa chứng minh dịch đúng nghĩa. Prime QA ngữ nghĩa độc lập; báo cáo worker hoặc chỉ hết queue không đồng nghĩa PASS.
 
-Chỉ sau khi **mọi job** có `QA_PASS` hoặc `SKIP_NO_TRANSLATABLE_TEXT` hợp lệ **trong journal**, không còn worker/writer/PENDING/REVIEW/BLOCKER, VI/Sheet/Java/Video bất biến và cấu trúc/YAML/relations/semantics PASS, Prime mới ghi **duy nhất** `master.json.CURRENT_STEP.VALUE="11"` và exact readback. Sau đó bắt buộc chạy:
+Chỉ sau khi **mọi job** có `QA_PASS` hoặc `SKIP_NO_TRANSLATABLE_TEXT` hợp lệ **trong journal**, không còn worker/writer/PENDING/REVIEW/BLOCKER, VI/Sheet **nội dung**/Java/Video bất biến và cấu trúc/YAML/relations/semantics PASS, Prime mới ghi/readback `master.json.CURRENT_STEP.VALUE="11"` **và đồng bộ/readback Google Sheets online `J3="STEP 11"` trên đúng tab/gid/I3**, theo `rules/PRIME_RULES.md §2`. **Chỉ J3 là ngoại lệ được Prime ghi; worker và task dịch không được sửa Sheet.** Sau khi **cả hai** checkpoint PASS mới bắt buộc chạy:
 
 ```powershell
 .\gradlew.bat :<MODULE_GRADLE_PATH>:trackModuleTranslation -PtranslationRunId=<RUN_ID> -PtranslationProgressAction=COMPLETE -PtranslationProgressRevision=<CURRENT_REVISION>
 ```
 
-COMPLETE kiểm manifest, source/target và checkpoint rồi mới xóa journal. Nếu lỗi giữ journal, không tuyên bố hoàn thành. Không tự chạy STEP 12/commit/push/deploy. Báo MODULE_I3,GID,RUN_ID,TARGET_LANGUAGE,MODE,MAX_WORKERS,TOTAL_FILES,TOTAL_JOBS,QA_PASS,PENDING,REVIEW,BLOCKER,STRUCTURE_QA,SEMANTIC_QA,PROGRESS_REVISION,PROGRESS_CLEANUP,CURRENT_STEP_READBACK.
+COMPLETE kiểm manifest, source/target và checkpoint rồi mới xóa journal. Nếu lỗi ghi/readback master hoặc Sheet J3 thì giữ journal, báo BLOCKER và không tuyên bố hoàn thành. Không tự chạy STEP 12/commit/push/deploy. Báo MODULE_I3,GID,RUN_ID,TARGET_LANGUAGE,MODE,MAX_WORKERS,TOTAL_FILES,TOTAL_JOBS,QA_PASS,PENDING,REVIEW,BLOCKER,STRUCTURE_QA,SEMANTIC_QA,PROGRESS_REVISION,PROGRESS_CLEANUP,CURRENT_STEP_READBACK,CURRENT_STEP_SHEET_READBACK.

@@ -12,7 +12,7 @@
 
 - `KNOWLEDGE` phải là toàn bộ các dòng parent/chapter + child có A-child ID, B-child title và C:N-child Markdown, **tất cả chương của đúng module được Prime xác minh**; không chỉ một chương hoặc catalog tên bài. Đọc `A1,B1,I3` để kiểm tra module. Nếu một Knowledge ứng viên chưa đủ thông tin, đọc trọn nội dung thật trước khi quyết định; không suy ID hoặc nội dung.
 - Đọc **toàn bộ YAML trong vùng QUESTIONS của đúng UNIT**; ghép các ô **trái→phải, trên→dưới, không separator**. Parse đủ mọi `groupID`, mọi `questions[]` / `cases[]` và `readmeRelated.anchorList` đã được **Prime điền giữa hai phase**. Không phân chia 5 group; worker là owner **tất cả group** trong loại.
-- **Chỉ đọc vùng QUESTIONS và KNOWLEDGE đã được giao** (ngoài `A1,B1,I3` để xác minh module); không mở rộng sang Phase 1/4 STEP 6. Nếu dữ liệu được cấp không đủ căn cứ thì `REVIEW`, không phỏng đoán. Tuyệt đối không ghi Phase 1/4 của STEP 6, Knowledge, loại khác, `A14:AD15`, file/module, git/Gradle/importer/CURRENT_STEP.
+- **Chỉ đọc vùng QUESTIONS và KNOWLEDGE đã được giao** (ngoài `A1,B1,I3` để xác minh module); không mở rộng sang Phase 1/4 STEP 6. Nếu dữ liệu được cấp không đủ căn cứ thì `REVIEW`, không phỏng đoán. Tuyệt đối không ghi Phase 1/4 của STEP 6, Knowledge, loại khác, `A14:AD15`, file/module, git/Gradle/CURRENT_STEP.
 - Có thể chạy song song ba worker vì `P20:R24`, `S20:U24`, `V20:W24` **không giao nhau**. Nếu có writer khác đang giữ một trong các ô của WRITE, hoặc nguồn bị sửa đồng thời, `BLOCKER: STEP7_CONCURRENT_WRITER`.
 
 ## 2. Recheck từng item: quyền refactor `anchorList` trực tiếp

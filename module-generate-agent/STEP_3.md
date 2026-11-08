@@ -36,7 +36,7 @@ Menu do STEP 3 tạo **bắt đầu đúng hàng 20** (không ghi `A19:B19`). M�
 5. Nếu có Menu đã tồn tại, ghi nhận là dữ liệu phải bảo toàn: không tạo phiên bản thứ hai hoặc làm lại đè lên. Nếu nguồn/header sai, vùng không đủ chỗ, có dữ liệu không thể tránh, hoặc không xác minh được tab: `BLOCKER`, không giao ghi.
 6. Gửi một worker **duy nhất bốn dòng tọa độ và đường dẫn** theo mẫu dưới. Không gửi `C3`, **nội dung/diễn giải/tóm tắt Special Note**, Menu do Prime viết, context/hướng dẫn nội dung, lịch sử trò chuyện hay tóm tắt rules. Worker tự đọc `C3`, **hai ô Special Note**, `A18:B19`, `A20:B<END>` trực tiếp, chỉ đọc hướng dẫn `worker/STEP_3_WORKER.md`.
 7. Khi worker báo xong, Prime **đọc lại toàn bộ vùng Menu**, đối chiếu số lượng và thứ tự nhóm/nhánh với yêu cầu `C3` và Special Note (nếu có), cấu trúc hàng A/B, header và dữ liệu ngoài vùng được bảo toàn. **Không chỉ tin báo cáo worker**; `COMPLETED` cần `READBACK PASS` và `PRIME_QA PASS`. Nếu blocker/failed, xem trạng thái thực và điều phối phần còn thiếu an toàn, không retry mù.
-8. Chỉ sau khi **toàn bộ Menu của tab thực sự hoàn thành**, mọi worker đã báo cáo/release và Prime QA PASS, Prime chạy **đúng module** `generateModuleReadmeFromSheetByLocation` **DRY_RUN** với `-PfileUrl=<URL>` và `-PsheetID=<GID>` theo `GENERAL_AGENT_RULES.md §6`. STEP 3 để B cha trống và Knowledge chưa có, nên trạng thái `SKIPPED_MISSING_FILENAME`/chưa đủ Knowledge phải báo **`MODULE_SYNC=DEFERRED_UNTIL_STEP_5`, `APPLY=NOT_RUN`**, không coi đã đồng bộ. Không APPLY README chưa đầy đủ. Nếu config/task lỗi thì báo BLOCKER. Khi phần Sheet QA PASS và trạng thái DEFERRED được ghi rõ, Prime mới kiểm tra `CURRENT_STEP = Current STEP` và `CURRENT_STEP.VALUE`, cập nhật an toàn **`CURRENT_STEP.VALUE = "3"** và đọc lại exact. Nếu còn worker/blocker, không ghi CURRENT_STEP.VALUE. Worker không chạy task. Hai ô Special Note được giữ nguyên.
+8. Sau khi Menu của tab đã đủ hai cấp theo `C3`, mọi worker release và Prime QA/exact readback PASS, kiểm tra `I3` cùng đúng module rồi cập nhật/readback `master.json.CURRENT_STEP.VALUE="3"` và online `J3="STEP 3"` theo `rules/PRIME_RULES.md §2`. Thiếu Menu, sai ownership, readback lỗi hoặc có writer/blocker → không chốt STEP 3.
 
 ### Tin nhắn Prime gửi một worker — CHỈ bốn dòng
 
@@ -59,11 +59,11 @@ Prime kiểm tra báo cáo worker gồm:
 - `SPECIAL_NOTE`: worker xác nhận **đọc nguyên văn ô tiêu đề và ô giá trị** tại địa chỉ Prime gửi; báo có nội dung/trống và đã áp dụng nếu có, **không cần chuyển nội dung ghi chú vào báo cáo**.
 - `STRUCTURE_QA`: mỗi A là hàng cha riêng (B trống), con ở B hàng tiếp theo (A trống), không hàng trắng xen kẽ, không vượt `<END>`.
 - `READBACK=PASS/FAIL`, `CONTENT_QA`, `PRESERVED`, `BLOCKERS`; Prime tự đọc lại dữ liệu trực tiếp.
-- `CURRENT_STEP`: chỉ Prime báo ghi/readback `CURRENT_STEP.VALUE = "3" khi đủ điều kiện.
-- `MODULE_SYNC`: đúng task `generateModuleReadmeFromSheetByLocation`, module/I3/gid, DRY_RUN status, `APPLY=NOT_RUN`, `DEFERRED_UNTIL_STEP_5` hoặc blocker thật; không dùng ByFiles.
+- `CURRENT_STEP`: chỉ Prime báo ghi/readback `master.json.CURRENT_STEP.VALUE = "3"` **và online `J3="STEP 3"`** tại đúng tab/gid/I3 khi đủ điều kiện, theo `rules/PRIME_RULES.md §2`.
+- `MENU_QA`: đúng tab/gid/I3, Menu hai cấp `A20:B<END>` đầy đủ theo `C3`, readback và bảo toàn vùng khác.
 
 ## 4. Phạm vi và điều kiện hoàn thành
 
-- STEP 3 chỉ tạo **Menu hai cấp** từ đề `C3` **và Special Note do worker tự đọc**, ghi `A20:B<END>` của đúng tab. Giữ nguyên header `A18:B19`, `C3`, `B1`, `CURRENT_STEP.VALUE` (đến khi Prime cập nhật trạng thái), **cả hai ô Special Note**, Roadmap, Knowledge, Video, Template và tab khác.
+- STEP 3 chỉ tạo **Menu hai cấp** từ đề `C3` **và Special Note do worker tự đọc**, ghi `A20:B<END>` của đúng tab. Giữ nguyên header `A18:B19`, `C3`, `B1`, `master.json.CURRENT_STEP.VALUE` và Sheet `J3` (đến khi Prime checkpoint sau QA), **cả hai ô Special Note**, Roadmap, Knowledge, Video, Template và tab khác.
 - Không viết Knowledge Markdown vào cột C trở đi, không tự chạy STEP 4, không sửa source hoặc commit/push.
-- **STEP 3 Sheet COMPLETED** khi Menu đầy đủ/đúng C3, readback chính xác, Prime QA PASS, module-local README DRY_RUN đã được kiểm tra **không có lỗi task/config** và `CURRENT_STEP.VALUE` được cập nhật/readback an toàn. `DEFERRED_UNTIL_STEP_5` **không có nghĩa module đã sync**; STEP 5 chịu trách nhiệm APPLY thực. Nếu còn blocker hoặc thiếu mục, **không cập nhật CURRENT_STEP.VALUE**, phải nêu rõ.
+- **STEP 3 COMPLETED** khi Menu đủ/đúng `C3`, readback và Prime QA PASS, không worker/blocker còn tồn tại, `master.json.CURRENT_STEP.VALUE` cùng online `J3` được cập nhật/readback an toàn.

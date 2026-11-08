@@ -1,15 +1,15 @@
 # STEP 10 — PRIME ONLY: Clone toàn bộ nội dung VI → EN (không dùng worker)
 
-> **Mục tiêu mới:** STEP 10 thay thế nhiệm vụ Quiz legacy trước đây và tiếp nhận chức năng clone VI → EN của STEP 13 cũ. Đây là thao tác sao chép file thuần code, **không gọi AI, không phân công worker, không biên soạn hay dịch nội dung**.
+> **Mục tiêu:** STEP 10 sao chép toàn bộ snapshot VI đã nghiệm thu sang EN. Đây là thao tác file thuần code, **không gọi AI, không phân công worker, không biên soạn hay dịch nội dung**.
 >
-> **Trạng thái triển khai:** Task module-local `cloneModuleViToEn` đã được cập nhật để tự phát hiện các subtree `vi/` thuộc `content/` (trừ `sheet/`) và Swagger, CLEAN → FILL toàn bộ thư mục EN, kiểm tra readback rồi xóa backup/staging tạm. Không sử dụng lại hành vi clone STEP 13 cũ.
+> **Trạng thái triển khai:** Task module-local `cloneModuleViToEn` đã được cập nhật để tự phát hiện các subtree `vi/` thuộc `content/` (trừ `sheet/`) và Swagger, CLEAN → FILL toàn bộ thư mục EN, kiểm tra readback rồi xóa backup/staging tạm.
 
 ## 0. Vị trí trong workflow và quyền sở hữu
 
-- Thực hiện **sau STEP 9** (Swagger VI và các nguồn VI thuộc bước trước đã nghiệm thu), **trước STEP 11** (GPT Worker dịch EN). STEP 10 chỉ tạo bộ file EN ban đầu; STEP 11 dịch nội dung hiển thị, STEP 12 QA kỹ thuật/ngữ nghĩa rồi xuất Excel offline từ module.
-- **Prime-only**: Prime kiểm kê, chạy đúng một Gradle task module-local theo DRY_RUN → APPLY, kiểm tra manifest/readback và **bắt buộc cập nhật `master.json.CURRENT_STEP.VALUE = "10"` sau khi toàn bộ gate PASS**. **Không có worker STEP 10**, không sử dụng worker/STEP_10_WORKER.md.
-- **Không tạo Quiz mới**. Quiz module-wide đã thuộc STEP 6/7 tại content/quiz/vi/quiz.yml. Không gọi normalizeQuizQuestionsFromSheet hay generateModuleQuizFromSheetByLocation của luồng legacy STEP 10.
-- Không gọi Sheets API, không sửa Google Sheets, Excel, Java source/test, master.json ngoài CURRENT_STEP sau QA, tài nguyên Portal đã generate hoặc module khác.
+- Thực hiện **sau STEP 9** (Swagger VI và một lượt đồng bộ tổng Sheet → module đã QA/readback PASS), **trước STEP 11** (GPT Worker dịch EN). STEP 10 chỉ tạo bộ file EN ban đầu; STEP 11 dịch nội dung hiển thị, STEP 12 QA kỹ thuật/ngữ nghĩa rồi xuất Excel offline từ module.
+- **Prime-only**: Prime kiểm kê, chạy đúng một Gradle task module-local theo DRY_RUN → APPLY, kiểm tra manifest/readback và **bắt buộc cập nhật/readback `master.json.CURRENT_STEP.VALUE = "10"` cùng Google Sheets online `J3="STEP 10"` sau khi toàn bộ gate PASS**. **Không có worker STEP 10**, không sử dụng worker/STEP_10_WORKER.md.
+- **Không tạo Quiz mới.** STEP 10 chỉ sao chép snapshot VI, bao gồm Quiz module-wide thuộc `content/quiz/vi/quiz.yml` nếu file có mặt.
+- **Task clone** không gọi Sheets API; Prime **chỉ được ghi/readback online `J3` để checkpoint sau QA** theo `rules/PRIME_RULES.md §2`, không sửa nội dung/các ô khác của Google Sheets, Excel, Java source/test, master.json ngoài CURRENT_STEP sau QA, tài nguyên Portal đã generate hoặc module khác.
 - Tất cả thao tác theo module được xác định bởi **I3 và Gradle path thật**. Nếu không xác minh được module I3 thì BLOCKER; không đoán theo tên tab.
 
 ## 1. Phạm vi clone — lấy toàn bộ VI, chỉ loại trừ content/sheet
@@ -18,8 +18,8 @@
 
 | Nguồn VI | Đích EN | Phạm vi |
 | --- | --- | --- |
-| content/readme/docs/vi/** | content/readme/docs/en/** | BASE, LIST, Knowledge, metadata chương, Summary, Quiz/Interview legacy nếu thực sự tồn tại, Video và file phụ |
-| content/readme/metadata/vi/** | content/readme/metadata/en/** | Metadata cấp module, kể cả cấu trúc cũ |
+| content/readme/docs/vi/** | content/readme/docs/en/** | BASE, LIST, Knowledge, metadata chương, Summary, Video và mọi file phụ trong scope |
+| content/readme/metadata/vi/** | content/readme/metadata/en/** | Metadata cấp module |
 | content/roadmap/vi/** | content/roadmap/en/** | Roadmap và mọi file con |
 | content/reference/vi/** | content/reference/en/** | Reference riêng theo ngôn ngữ |
 | content/interview/vi/** | content/interview/en/** | Interview module-wide theo group của STEP 6 |
@@ -31,11 +31,11 @@
 
 **Nguyên tắc không bỏ sót:**
 
-- Kiểm kê **toàn bộ cây content/** trước, không chỉ bốn vùng OWNED của hàm clone legacy trước đây; các nhánh mới phải được phát hiện và xuất hiện trong manifest.
-- Các đường dẫn không nằm dưới vi/en, ví dụ content/readme/docs/BASE.md hoặc LIST.md cũ, **không thể suy ra bản dịch bằng cách đổi segment**. Prime phải liệt kê chúng là UNLOCALIZED. File dùng chung thật sự được giữ nguyên; file thuộc nội dung cần dịch phải được phân loại/di trú rõ trước APPLY, không âm thầm bỏ qua hay tùy tiện nhân đôi.
+- Kiểm kê **toàn bộ cây content/** trước,  các nhánh mới phải được phát hiện và xuất hiện trong manifest.
+- Các đường dẫn không nằm dưới vi/en, ví dụ content/readme/docs/BASE.md hoặc LIST.md, **không thể suy ra bản dịch bằng cách đổi segment**. Prime phải liệt kê chúng là UNLOCALIZED. File dùng chung thật sự được giữ nguyên; file thuộc nội dung cần dịch phải được phân loại/di trú rõ trước APPLY, không âm thầm bỏ qua hay tùy tiện nhân đôi.
 - Chỉ clone nguồn **canonical**. Không đưa staging như src/main/resources/swagger/temp/, build/, thư mục ẩn/temporary hoặc tài liệu generated ngoài nguồn vào EN. Các file này được giữ nguyên.
 - **Video không bị loại trừ nữa:** nếu VI Video đã tồn tại tại STEP 10 thì clone. Video không bắt buộc có vì vẫn được tạo riêng ở STEP_OPTIONAL_VIDEO sau FINAL; thiếu VI Video không được tự tạo placeholder. **Nếu Video EN cũ nằm trong thư mục docs/en được migrate mà VI không có Video tương ứng, file Video EN cũ cũng bị CLEAN**, đúng quy tắc không giữ file dư; chỉ backup để phục hồi nếu transaction lỗi.
-- Không tạo file giả cho source thiếu. Không gộp ba assessment module-wide vào các Quiz/Interview YAML legacy theo chương; giữ nguyên định dạng group và nội dung từng file.
+- Không tạo file giả cho source thiếu. giữ nguyên định dạng group và nội dung từng file.
 - Bảo toàn **toàn bộ bytes** của file nguồn. Ngoại lệ kỹ thuật duy nhất: content/readme/docs/en/LIST.md có thể thay chính xác các link trỏ đến content/readme/docs/vi/menu/ bằng en/menu/ và nhãn cấu trúc VI → EN theo quy tắc xác định sẵn; không sửa câu chữ bài học. Ghi rõ phép biến đổi này trong manifest.
 - File EN vừa clone **vẫn chứa tiếng Việt**. Đây là bản staging cho STEP 11 Translation, không phải nội dung EN đã dịch và không được đánh dấu TRANSLATED.
 
@@ -79,7 +79,7 @@ Chỉ khi DRY_RUN PASS, cơ chế rollback bằng backup tạm thời đã sẵn
 7. **Bắt buộc dọn dẹp:** sau readback PASS phải xóa **toàn bộ** `build/step10-backups/<RUN_ID>/` và `build/step10-staging/<RUN_ID>/` **trước khi hàm trả về `CLONED`**, xác minh hai đường dẫn không còn tồn tại. Không giữ backup sau thành công, dù có DIFFERENT/EN_ONLY. Nếu cleanup thất bại: báo BLOCKER `STEP10_TEMP_CLEANUP`, không tuyên bố COMPLETED và không cập nhật CURRENT_STEP. Nếu transaction lỗi thì rollback và xóa dữ liệu tạm sau khi rollback đầy đủ; **chỉ giữ bản phục hồi nếu rollback thất bại**, báo rõ đường dẫn và `ROLLBACK_INCOMPLETE` để tránh mất dữ liệu không thể khôi phục.
 8. Chạy lại khi nguồn không đổi và toàn bộ cây EN đã khớp phải **UNCHANGED/idempotent**, không tạo backup mới; nếu EN thay đổi sau clone thì lần rerun được ủy quyền sẽ CLEAN và thay lại, không merge.
 
-**Kiểm tra bắt buộc:** nếu task được chạy từ bản code cũ chỉ clone danh sách `OWNED` của STEP 13, dùng backup `step13-backups`, hoặc giữ lại Video/EN-only thì phải coi là sai contract STEP 10 và dừng APPLY.
+**Kiểm tra bắt buộc:** Task phải tự phát hiện đầy đủ mọi subtree VI hợp lệ, chỉ loại trừ `content/sheet/`, snapshot/CLEAN→FILL toàn bộ EN đích và xử lý Video/EN-only theo contract; thiếu bất kỳ phạm vi nào thì dừng APPLY.
 
 ## 4. Completion gate — Prime-only
 
@@ -91,17 +91,16 @@ Chỉ cập nhật CURRENT_STEP.VALUE = "10" khi **đồng thời** đạt:
 - Danh sách file đích đầy đủ, sha256/readback PASS; LIST chỉ thay đúng những link kỹ thuật cho phép.
 - Không thay đổi content/sheet/, VI, Java/test, nguồn Swagger VI, Swagger staging, dữ liệu Portal, module khác và **mọi file EN nằm ngoài subtree được migrate**. File EN_ONLY **bên trong** subtree được migrate phải bị xóa.
 - Rollback đã được kiểm thử/QA; **không còn thư mục backup hay staging của lần chạy STEP 10** sau `CLONED` hoặc `UNCHANGED`, không còn writer đang hoạt động. Nếu rollback thất bại thì chưa hoàn tất STEP và phải giữ dữ liệu phục hồi để xử lý lỗi.
-- **BẮT BUỘC:** Sau toàn bộ QA/DRY_RUN/APPLY/readback PASS và không còn blocker, **Prime phải cập nhật duy nhất `master.json.CURRENT_STEP.VALUE = "10"`** trên đúng module, rồi exact readback. **Không được báo STEP 10 hoàn tất nếu mới copy xong nhưng chưa ghi/readback "10".** Gradle task không tự ghi tiến độ. Không ghi lùi nếu module đã ở STEP cao hơn.
+- **BẮT BUỘC:** Sau toàn bộ QA/DRY_RUN/APPLY/readback PASS và không còn blocker, **Prime phải cập nhật `master.json.CURRENT_STEP.VALUE = "10"` và online `J3="STEP 10"`** của đúng module/tab/gid, rồi exact readback cả hai nơi. **Không được báo STEP 10 hoàn tất nếu mới copy xong nhưng chưa ghi/readback đủ hai checkpoint.** Gradle task không tự ghi tiến độ. Không ghi lùi nếu module đã ở STEP cao hơn.
 
 Báo cáo tối thiểu: MODULE_I3, GRADLE_PATH, SOURCE_STEP, VI_TOTAL, SCOPES, FILES_BY_SCOPE, UNLOCALIZED, EN_ONLY, MISSING, DIFFERENT, UNCHANGED, CLONED, SOURCE_SHA256, TARGET_SHA256, LIST_REWRITE, DRY_RUN, APPLY, TEMP_BACKUP_CLEANED, TEMP_STAGING_CLEANED, ROLLBACK, READBACK, CURRENT_STEP_VALUE_READBACK, GIT_STATUS, BLOCKERS. `BACKUP_PATH` chỉ báo nếu có lỗi rollback chưa hoàn tất, không phải artifact đầu ra khi thành công.
 
-**Không tự commit, push, deploy hoặc chuyển STEP 11/14 khi chỉ mới DRY_RUN.**
+**Không tự commit, push, deploy hoặc chuyển STEP 11 khi chỉ mới DRY_RUN.**
 
 ## 5. Ranh giới với STEP 11–12 và workflow optional
 
 - **STEP 11:** dịch các field hiển thị của toàn bộ nội dung EN bằng GPT worker theo job và rule chuyên biệt; không dịch ID, group/index, anchorList, đáp án đúng, Java code, URL hoặc Swagger technical fields. **Không gọi lại cloneModuleViToEn sau khi dịch bắt đầu.**
 - **STEP 12:** Prime QA technical relations and VI/EN semantics, then one module-local `generateModuleExcel` task creates offline XLSX from canonical module (Video X:AA reserved blank). No Sheet exporter/publisher.
 - **STEP_OPTIONAL_VIDEO và STEP_OPTIONAL_VIDEO_TRANSLATE:** khi tạo Video VI sau FINAL thì sử dụng workflow optional độc lập để seed EN thiếu và dịch; **không chạy lại clone toàn module** vì cơ chế CLEAN của STEP 10 sẽ xóa mọi bản dịch EN thuộc thư mục được migrate.
-- STEP 13/14/15 documentation was retired; never use their former Sheet snapshot or online EN publishing flows. Export at STEP 12 is module→XLSX only.
 
 **Kết quả STEP 10:** tạo bản EN cấu trúc đầy đủ theo snapshot VI (nếu có), CLEAN những EN-only/bản dịch cũ nằm trong các thư mục đích được chọn, bảo toàn dữ liệu **ngoài scope** và nguồn VI, bàn giao cho STEP 11 Translation. Không dịch, không tạo nội dung mới, không cần worker.
