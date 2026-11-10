@@ -1,23 +1,23 @@
 module
 ├── infrastructure
 │   ├── cloud
-│   │   ├── architecture
+│   │   ├── architecture [CLOUD_ARCHITECTURE]
 │   │   ├── core-services
-│   │   │   ├── compute
-│   │   │   ├── networking
-│   │   │   └── storage
-│   │   ├── cost-management
-│   │   ├── fundamentals
-│   │   ├── operations
+│   │   │   ├── compute [CLOUD_CORE_SERVICES_COMPUTE]
+│   │   │   ├── networking [CLOUD_CORE_SERVICES_NETWORKING]
+│   │   │   └── storage [CLOUD_CORE_SERVICES_STORAGE]
+│   │   ├── cost-management [CLOUD_COST_MANAGEMENT]
+│   │   ├── fundamentals [CLOUD_FUNDAMENTALS]
+│   │   ├── operations [CLOUD_OPERATIONS]
 │   │   ├── providers
-│   │   │   ├── alibaba
-│   │   │   ├── aws
-│   │   │   ├── azure
-│   │   │   ├── gcp
-│   │   │   ├── ibm
-│   │   │   └── oracle
-│   │   ├── security-governance
-│   │   └── serverless
+│   │   │   ├── alibaba [CLOUD_PROVIDERS_ALIBABA]
+│   │   │   ├── aws [CLOUD_PROVIDERS_AWS]
+│   │   │   ├── azure [CLOUD_PROVIDERS_AZURE]
+│   │   │   ├── gcp [CLOUD_PROVIDERS_GCP]
+│   │   │   ├── ibm [CLOUD_PROVIDERS_IBM]
+│   │   │   └── oracle [CLOUD_PROVIDERS_ORACLE]
+│   │   ├── security-governance [CLOUD_SECURITY_GOVERNANCE]
+│   │   └── serverless [CLOUD_SERVERLESS]
 │   ├── devops
 │   │   ├── fundamentals [DEVOPS_FUNDAMENTALS] : DevOps fundamentals: lifecycle, culture, feedback loops, source-to-production flow, automation, delivery, operations and cross-cutting practices
 │   │   ├── source-management
@@ -35,43 +35,41 @@ module
 │   │   ├── delivery-automation
 │   │   │   ├── ci-cd
 │   │   │   │   ├── fundamentals [DEVOPS_CI_CD_FUNDAMENTALS] : CI/CD fundamentals: pipeline stages, triggers, jobs, quality gates, artifacts, environments, promotion and feedback loops
-│   │   │   │   ├── github-actions
-│   │   │   │   ├── gitlab-ci
-│   │   │   │   └── jenkins
+│   │   │   │   ├── github-actions [DEVOPS_DELIVERY_AUTOMATION_CI_CD_GITHUB_ACTIONS]
+│   │   │   │   ├── gitlab-ci [DEVOPS_DELIVERY_AUTOMATION_CI_CD_GITLAB_CI]
+│   │   │   │   └── jenkins [DEVOPS_DELIVERY_AUTOMATION_CI_CD_JENKINS]
 │   │   │   ├── versioning [DEVOPS_VERSIONING] : Software versioning for delivery: semantic versioning, snapshots, prereleases, build metadata, tags and version lifecycle
 │   │   │   ├── artifact-management
 │   │   │   │   ├── fundamentals [DEVOPS_ARTIFACT_MANAGEMENT_FUNDAMENTALS] : Artifact management fundamentals: immutable build outputs, repositories, coordinates, provenance, retention, promotion and consumption
-│   │   │   │   ├── maven-central
-│   │   │   │   ├── nexus
+│   │   │   │   ├── maven-central [DEVOPS_DELIVERY_AUTOMATION_ARTIFACT_MANAGEMENT_MAVEN_CENTRAL]
+│   │   │   │   ├── nexus [DEVOPS_DELIVERY_AUTOMATION_ARTIFACT_MANAGEMENT_NEXUS]
 │   │   │   │   └── container-registry [DEVOPS_CONTAINER_REGISTRY] : Container registry concepts: OCI images, repositories, tags versus digests, immutability, retention, authentication and promotion
-│   │   │   ├── release-management
-│   │   │   └── delivery-performance
+│   │   │   ├── release-management [DEVOPS_DELIVERY_AUTOMATION_RELEASE_MANAGEMENT]
+│   │   │   └── delivery-performance [DEVOPS_DELIVERY_AUTOMATION_DELIVERY_PERFORMANCE]
 │   │   ├── runtime-delivery
 │   │   │   ├── containerization
 │   │   │   │   ├── fundamentals [DEVOPS_CONTAINERIZATION_FUNDAMENTALS] : Containerization fundamentals: images, containers, isolation, layers, registries, runtime lifecycle and portability tradeoffs
-│   │   │   │   ├── docker
+│   │   │   │   ├── docker [DEVOPS_RUNTIME_DELIVERY_CONTAINERIZATION_DOCKER]
 │   │   │   │   └── docker-compose [DEVOPS_DOCKER_COMPOSE] : Docker Compose for multi-container environments: services, networks, volumes, configuration, dependencies and local integration workflows
 │   │   │   ├── orchestration
 │   │   │   │   ├── fundamentals [DEVOPS_ORCHESTRATION_FUNDAMENTALS] : Container orchestration fundamentals: scheduling, desired state, service discovery, scaling, rollout, recovery and control-plane concepts
-│   │   │   │   ├── kubernetes
+│   │   │   │   ├── kubernetes [DEVOPS_RUNTIME_DELIVERY_ORCHESTRATION_KUBERNETES]
 │   │   │   │   └── helm [DEVOPS_HELM] : Helm for Kubernetes packaging: charts, templates, values, releases, dependencies, upgrade and rollback workflows
 │   │   │   └── deployment
 │   │   │       ├── fundamentals [DEVOPS_DEPLOYMENT_FUNDAMENTALS] : Deployment fundamentals: rollout lifecycle, deployment safety, environment promotion, rollback, verification and delivery risk
-│   │   │       ├── deployment-strategy
+│   │   │       ├── deployment-strategy [DEVOPS_RUNTIME_DELIVERY_DEPLOYMENT_DEPLOYMENT_STRATEGY]
 │   │   │       └── gitops
 │   │   │           ├── fundamentals [DEVOPS_GITOPS_FUNDAMENTALS] : GitOps fundamentals: declarative desired state, Git as change source, reconciliation, drift detection, pull-based delivery and auditability
-│   │   │           └── argo-cd [DEVOPS_ARGO_CD] : Argo CD for GitOps delivery: applications, sync, reconciliation, health, drift, promotion and rollback on Kubernetes
+│   │   │           └── argo-cd [DEVOPS_ARGO_CD] : Argo CD for GitOps delivery: applications, synchronization, reconciliation, health assessment, drift detection, environment promotion and Git-based recovery on Kubernetes
 │   │   ├── infrastructure-management
 │   │   │   ├── fundamentals [DEVOPS_INFRASTRUCTURE_MANAGEMENT_FUNDAMENTALS] : Infrastructure management fundamentals: provisioning, configuration, environments, desired state, drift and infrastructure lifecycle automation
 │   │   │   ├── infrastructure-as-code
 │   │   │   │   ├── fundamentals [DEVOPS_IAC_FUNDAMENTALS] : Infrastructure as Code fundamentals: declarative versus imperative models, desired state, idempotency, state, planning and drift
-│   │   │   │   └── terraform
+│   │   │   │   └── terraform [DEVOPS_INFRASTRUCTURE_MANAGEMENT_INFRASTRUCTURE_AS_CODE_TERRAFORM]
 │   │   │   ├── configuration-management
 │   │   │   │   ├── fundamentals [DEVOPS_CONFIGURATION_MANAGEMENT_FUNDAMENTALS] : Configuration management fundamentals: desired configuration, idempotency, inventory, convergence, drift and host configuration automation
-│   │   │   │   └── ansible
-│   │   │   └── environment-management
-│   │   │       ├── fundamentals [DEVOPS_ENVIRONMENT_MANAGEMENT_FUNDAMENTALS] : Environment management fundamentals: local, development, staging and production boundaries, configuration ownership and promotion
-│   │   │       └── environment-strategy [DEVOPS_ENVIRONMENT_STRATEGY] : Environment strategy: environment topology, parity, promotion, ephemeral environments, configuration separation and lifecycle tradeoffs
+│   │   │   │   └── ansible [DEVOPS_INFRASTRUCTURE_MANAGEMENT_CONFIGURATION_MANAGEMENT_ANSIBLE]
+│   │   │   └── environment-management [DEVOPS_INFRASTRUCTURE_MANAGEMENT_ENVIRONMENT_MANAGEMENT]
 │   │   ├── reliability-operations
 │   │   │   ├── fundamentals [DEVOPS_RELIABILITY_OPERATIONS_FUNDAMENTALS] : Reliability and operations fundamentals: service health, operational readiness, feedback, failure handling, recovery and continuous improvement
 │   │   │   ├── sli-slo-sla [DEVOPS_SLI_SLO_SLA] : SLI, SLO and SLA fundamentals: service indicators, objectives, agreements, error budgets and reliability decision making
@@ -79,7 +77,7 @@ module
 │   │   │   ├── incident-management [DEVOPS_INCIDENT_MANAGEMENT] : Incident management: detection, triage, command, communication, mitigation, recovery and operational coordination
 │   │   │   ├── capacity-planning [DEVOPS_CAPACITY_PLANNING] : Capacity planning: demand, saturation, headroom, scaling thresholds, forecasting, bottlenecks and cost-performance tradeoffs
 │   │   │   ├── disaster-recovery [DEVOPS_DISASTER_RECOVERY] : Disaster recovery: failure domains, backups, restore verification, RTO, RPO, failover and recovery planning
-│   │   │   └── operational-readiness
+│   │   │   └── operational-readiness [DEVOPS_RELIABILITY_OPERATIONS_OPERATIONAL_READINESS]
 │   │   ├── devsecops
 │   │   │   ├── fundamentals [DEVSECOPS_FUNDAMENTALS] : DevSecOps fundamentals: integrating security controls, feedback and ownership throughout the software delivery lifecycle
 │   │   │   ├── secret-scanning [DEVSECOPS_SECRET_SCANNING] : Secret scanning in source and delivery workflows: detection, prevention, remediation, rotation and false-positive handling
@@ -97,146 +95,146 @@ module
 │   └── system
 │       ├── database
 │       │   ├── connection-management
-│       │   │   ├── fundamentals
+│       │   │   ├── fundamentals [DATABASE_CONNECTION_MANAGEMENT_FUNDAMENTALS]
 │       │   │   └── hikari-cp [HIKARI_CP]
-│       │   ├── data-modeling
+│       │   ├── data-modeling [DATABASE_DATA_MODELING]
 │       │   ├── engine
 │       │   │   ├── analytical
-│       │   │   │   └── clickhouse
+│       │   │   │   └── clickhouse [DATABASE_ENGINE_ANALYTICAL_CLICKHOUSE]
 │       │   │   ├── document
 │       │   │   │   └── mongodb [DATABASE_MONGODB]
 │       │   │   ├── graph
-│       │   │   │   └── neo4j
+│       │   │   │   └── neo4j [DATABASE_ENGINE_GRAPH_NEO4J]
 │       │   │   ├── key-value
-│       │   │   │   └── redis
+│       │   │   │   └── redis [DATABASE_ENGINE_KEY_VALUE_REDIS]
 │       │   │   ├── relational
 │       │   │   │   ├── mysql [DATABASE_MYSQL]
 │       │   │   │   ├── oracle [DATABASE_ORACLE]
 │       │   │   │   └── postgresql [DATABASE_POSTGRESQL]
 │       │   │   ├── search
-│       │   │   │   └── elasticsearch
+│       │   │   │   └── elasticsearch [DATABASE_ENGINE_SEARCH_ELASTICSEARCH]
 │       │   │   └── time-series
-│       │   │       └── influxdb
-│       │   ├── fundamentals
-│       │   ├── operations
-│       │   ├── performance
-│       │   ├── replication-distribution
+│       │   │       └── influxdb [DATABASE_ENGINE_TIME_SERIES_INFLUXDB]
+│       │   ├── fundamentals [DATABASE_FUNDAMENTALS]
+│       │   ├── operations [DATABASE_OPERATIONS]
+│       │   ├── performance [DATABASE_PERFORMANCE]
+│       │   ├── replication-distribution [DATABASE_REPLICATION_DISTRIBUTION]
 │       │   ├── schema-migration
 │       │   │   ├── flyway [FLYWAY]
-│       │   │   ├── fundamentals
-│       │   │   └── liquibase
-│       │   ├── sql
-│       │   └── transaction-concurrency
+│       │   │   ├── fundamentals [DATABASE_SCHEMA_MIGRATION_FUNDAMENTALS]
+│       │   │   └── liquibase [DATABASE_SCHEMA_MIGRATION_LIQUIBASE]
+│       │   ├── sql [DATABASE_SQL]
+│       │   └── transaction-concurrency [DATABASE_TRANSACTION_CONCURRENCY]
 │       ├── network
 │       │   ├── api-gateway
-│       │   │   ├── fundamentals
-│       │   │   └── kong
-│       │   ├── connectivity
-│       │   ├── fundamentals
+│       │   │   ├── fundamentals [NETWORK_API_GATEWAY_FUNDAMENTALS]
+│       │   │   └── kong [NETWORK_API_GATEWAY_KONG]
+│       │   ├── connectivity [NETWORK_CONNECTIVITY]
+│       │   ├── fundamentals [NETWORK_FUNDAMENTALS]
 │       │   ├── protocol
-│       │   │   ├── dns
-│       │   │   ├── http
-│       │   │   ├── tcp-udp
-│       │   │   └── tls
+│       │   │   ├── dns [NETWORK_PROTOCOL_DNS]
+│       │   │   ├── http [NETWORK_PROTOCOL_HTTP]
+│       │   │   ├── tcp-udp [NETWORK_PROTOCOL_TCP_UDP]
+│       │   │   └── tls [NETWORK_PROTOCOL_TLS]
 │       │   ├── proxy
-│       │   │   ├── fundamentals
-│       │   │   ├── haproxy
-│       │   │   └── nginx
-│       │   ├── service-discovery
+│       │   │   ├── fundamentals [NETWORK_PROXY_FUNDAMENTALS]
+│       │   │   ├── haproxy [NETWORK_PROXY_HAPROXY]
+│       │   │   └── nginx [NETWORK_PROXY_NGINX]
+│       │   ├── service-discovery [NETWORK_SERVICE_DISCOVERY]
 │       │   ├── service-mesh
-│       │   │   ├── fundamentals
-│       │   │   ├── istio
-│       │   │   └── linkerd
-│       │   ├── traffic-management
-│       │   └── troubleshooting
+│       │   │   ├── fundamentals [NETWORK_SERVICE_MESH_FUNDAMENTALS]
+│       │   │   ├── istio [NETWORK_SERVICE_MESH_ISTIO]
+│       │   │   └── linkerd [NETWORK_SERVICE_MESH_LINKERD]
+│       │   ├── traffic-management [NETWORK_TRAFFIC_MANAGEMENT]
+│       │   └── troubleshooting [NETWORK_TROUBLESHOOTING]
 │       ├── observability
 │       │   ├── fundamentals [SYSTEM_OBSERVABILITY_FUNDAMENTALS] : Observability fundamentals: monitoring versus observability, telemetry signals, instrumentation, correlation, context propagation, cardinality and telemetry pipelines
 │       │   ├── instrumentation
-│       │   │   ├── opentelemetry
-│       │   │   ├── context-propagation
-│       │   │   └── micrometer
+│       │   │   ├── opentelemetry [OBSERVABILITY_INSTRUMENTATION_OPENTELEMETRY]
+│       │   │   ├── context-propagation [OBSERVABILITY_INSTRUMENTATION_CONTEXT_PROPAGATION]
+│       │   │   └── micrometer [OBSERVABILITY_INSTRUMENTATION_MICROMETER]
 │       │   ├── logging
-│       │   │   ├── fundamentals
-│       │   │   ├── log-types
+│       │   │   ├── fundamentals [OBSERVABILITY_LOGGING_FUNDAMENTALS]
+│       │   │   ├── log-types [OBSERVABILITY_LOGGING_LOG_TYPES]
 │       │   │   └── storage-analysis
-│       │   │       ├── elk-stack
-│       │   │       └── loki-stack
+│       │   │       ├── elk-stack [OBSERVABILITY_LOGGING_STORAGE_ANALYSIS_ELK_STACK]
+│       │   │       └── loki-stack [OBSERVABILITY_LOGGING_STORAGE_ANALYSIS_LOKI_STACK]
 │       │   ├── metrics
-│       │   │   ├── fundamentals
-│       │   │   └── prometheus
+│       │   │   ├── fundamentals [OBSERVABILITY_METRICS_FUNDAMENTALS]
+│       │   │   └── prometheus [OBSERVABILITY_METRICS_PROMETHEUS]
 │       │   ├── tracing
-│       │   │   ├── fundamentals
+│       │   │   ├── fundamentals [OBSERVABILITY_TRACING_FUNDAMENTALS]
 │       │   │   └── tooling
-│       │   │       ├── jaeger
-│       │   │       ├── tempo
-│       │   │       └── zipkin
+│       │   │       ├── jaeger [OBSERVABILITY_TRACING_TOOLING_JAEGER]
+│       │   │       ├── tempo [OBSERVABILITY_TRACING_TOOLING_TEMPO]
+│       │   │       └── zipkin [OBSERVABILITY_TRACING_TOOLING_ZIPKIN]
 │       │   ├── alerting
 │       │   │   ├── fundamentals [SYSTEM_OBSERVABILITY_ALERTING_FUNDAMENTALS] : Technical alerting fundamentals: rule evaluation, thresholds, grouping, routing, silencing, inhibition, notification delivery and alert lifecycle
 │       │   │   ├── alertmanager [SYSTEM_OBSERVABILITY_ALERTMANAGER] : Prometheus Alertmanager: alert grouping, routing, receivers, inhibition, silences, deduplication and notification delivery
-│       │   │   └── prometheus-rules
-│       │   ├── diagnostic
+│       │   │   └── prometheus-rules [OBSERVABILITY_ALERTING_PROMETHEUS_RULES]
+│       │   ├── diagnostic [OBSERVABILITY_DIAGNOSTIC]
 │       │   ├── management-console
 │       │   │   └── hawtio [HAWTIO]
 │       │   ├── platforms
-│       │   │   └── datadog
+│       │   │   └── datadog [OBSERVABILITY_PLATFORMS_DATADOG]
 │       │   ├── telemetry-governance
-│       │   │   ├── access-control
-│       │   │   ├── compliance
-│       │   │   ├── data-classification
-│       │   │   ├── data-minimization
-│       │   │   ├── retention
+│       │   │   ├── access-control [OBSERVABILITY_TELEMETRY_GOVERNANCE_ACCESS_CONTROL]
+│       │   │   ├── compliance [OBSERVABILITY_TELEMETRY_GOVERNANCE_COMPLIANCE]
+│       │   │   ├── data-classification [OBSERVABILITY_TELEMETRY_GOVERNANCE_DATA_CLASSIFICATION]
+│       │   │   ├── data-minimization [OBSERVABILITY_TELEMETRY_GOVERNANCE_DATA_MINIMIZATION]
+│       │   │   ├── retention [OBSERVABILITY_TELEMETRY_GOVERNANCE_RETENTION]
 │       │   │   └── sanitization
-│       │   │       ├── filtering
-│       │   │       ├── masking
-│       │   │       └── redaction
+│       │   │       ├── filtering [OBSERVABILITY_TELEMETRY_GOVERNANCE_SANITIZATION_FILTERING]
+│       │   │       ├── masking [OBSERVABILITY_TELEMETRY_GOVERNANCE_SANITIZATION_MASKING]
+│       │   │       └── redaction [OBSERVABILITY_TELEMETRY_GOVERNANCE_SANITIZATION_REDACTION]
 │       │   ├── telemetry-pipeline
-│       │   │   ├── fundamentals
+│       │   │   ├── fundamentals [OBSERVABILITY_TELEMETRY_PIPELINE_FUNDAMENTALS]
 │       │   │   └── tool
-│       │   │       ├── fluentd
-│       │   │       ├── grafana-alloy
-│       │   │       ├── logstash
-│       │   │       └── opentelemetry-collector
+│       │   │       ├── fluentd [OBSERVABILITY_TELEMETRY_PIPELINE_TOOL_FLUENTD]
+│       │   │       ├── grafana-alloy [OBSERVABILITY_TELEMETRY_PIPELINE_TOOL_GRAFANA_ALLOY]
+│       │   │       ├── logstash [OBSERVABILITY_TELEMETRY_PIPELINE_TOOL_LOGSTASH]
+│       │   │       └── opentelemetry-collector [OBSERVABILITY_TELEMETRY_PIPELINE_TOOL_OPENTELEMETRY_COLLECTOR]
 │       │   └── visualization
-│       │       └── grafana
+│       │       └── grafana [OBSERVABILITY_VISUALIZATION_GRAFANA]
 │       ├── operating-system
-│       │   ├── file-system
-│       │   ├── fundamentals
-│       │   ├── memory-and-io
-│       │   ├── process-and-thread
-│       │   ├── service-management
-│       │   ├── shell-and-environment
-│       │   ├── troubleshooting
-│       │   └── users-and-permissions
+│       │   ├── file-system [OPERATING_SYSTEM_FILE_SYSTEM]
+│       │   ├── fundamentals [OPERATING_SYSTEM_FUNDAMENTALS]
+│       │   ├── memory-and-io [OPERATING_SYSTEM_MEMORY_AND_IO]
+│       │   ├── process-and-thread [OPERATING_SYSTEM_PROCESS_AND_THREAD]
+│       │   ├── service-management [OPERATING_SYSTEM_SERVICE_MANAGEMENT]
+│       │   ├── shell-and-environment [OPERATING_SYSTEM_SHELL_AND_ENVIRONMENT]
+│       │   ├── troubleshooting [OPERATING_SYSTEM_TROUBLESHOOTING]
+│       │   └── users-and-permissions [OPERATING_SYSTEM_USERS_AND_PERMISSIONS]
 │       ├── runtime
-│       │   ├── application-server
-│       │   ├── fundamentals
-│       │   ├── jvm-runtime
-│       │   ├── native-image
+│       │   ├── application-server [RUNTIME_APPLICATION_SERVER]
+│       │   ├── fundamentals [RUNTIME_FUNDAMENTALS]
+│       │   ├── jvm-runtime [RUNTIME_JVM_RUNTIME]
+│       │   ├── native-image [RUNTIME_NATIVE_IMAGE]
 │       │   ├── network-engine
-│       │   │   ├── netty
-│       │   │   └── reactor-netty
-│       │   ├── packaging-and-lauching
-│       │   ├── resource-management
+│       │   │   ├── netty [RUNTIME_NETWORK_ENGINE_NETTY]
+│       │   │   └── reactor-netty [RUNTIME_NETWORK_ENGINE_REACTOR_NETTY]
+│       │   ├── packaging-and-lauching [RUNTIME_PACKAGING_AND_LAUCHING]
+│       │   ├── resource-management [RUNTIME_RESOURCE_MANAGEMENT]
 │       │   └── servlet-container
-│       │       ├── fundamentals
-│       │       ├── jetty
-│       │       └── tomcat
+│       │       ├── fundamentals [RUNTIME_SERVLET_CONTAINER_FUNDAMENTALS]
+│       │       ├── jetty [RUNTIME_SERVLET_CONTAINER_JETTY]
+│       │       └── tomcat [RUNTIME_SERVLET_CONTAINER_TOMCAT]
 │       └── security
-│           ├── api-security
+│           ├── api-security [SECURITY_API_SECURITY]
 │           ├── application-security
-│           │   ├── browser-security
-│           │   ├── business-logic-security
-│           │   ├── file-parser-security
-│           │   ├── injection-prevention
-│           │   ├── input-output-security
-│           │   └── outbound-request-security
+│           │   ├── browser-security [SECURITY_APPLICATION_SECURITY_BROWSER_SECURITY]
+│           │   ├── business-logic-security [SECURITY_APPLICATION_SECURITY_BUSINESS_LOGIC_SECURITY]
+│           │   ├── file-parser-security [SECURITY_APPLICATION_SECURITY_FILE_PARSER_SECURITY]
+│           │   ├── injection-prevention [SECURITY_APPLICATION_SECURITY_INJECTION_PREVENTION]
+│           │   ├── input-output-security [SECURITY_APPLICATION_SECURITY_INPUT_OUTPUT_SECURITY]
+│           │   └── outbound-request-security [SECURITY_APPLICATION_SECURITY_OUTBOUND_REQUEST_SECURITY]
 │           ├── authentication
-│           │   ├── account-recovery
-│           │   ├── api-key-authentication
-│           │   ├── authentication-abuse-prevention
+│           │   ├── account-recovery [SECURITY_AUTHENTICATION_ACCOUNT_RECOVERY]
+│           │   ├── api-key-authentication [SECURITY_AUTHENTICATION_API_KEY_AUTHENTICATION]
+│           │   ├── authentication-abuse-prevention [SECURITY_AUTHENTICATION_AUTHENTICATION_ABUSE_PREVENTION]
 │           │   ├── certificate-authentication [SECURITY_AUTHENTICATION_CERTIFICATE_AUTHENTICATION] : Security - Certificate Authentication
-│           │   ├── fundamentals
-│           │   ├── hmac-request-authentication
+│           │   ├── fundamentals [SECURITY_AUTHENTICATION_FUNDAMENTALS]
+│           │   ├── hmac-request-authentication [SECURITY_AUTHENTICATION_HMAC_REQUEST_AUTHENTICATION]
 │           │   ├── multi-factor-authentication [SECURITY_AUTHENTICATION_MULTI_FACTOR_AUTHENTICATION] : Security - Multi-Factor Authentication
 │           │   ├── passkeys-webauthn [SECURITY_AUTHENTICATION_PASSKEYS_WEBAUTHN] : Security - Passkeys, WebAuthn and FIDO2
 │           │   ├── password-authentication [SECURITY_AUTHENTICATION_PASSWORD_AUTHENTICATION] : Security - Password Authentication
@@ -244,89 +242,89 @@ module
 │           │   └── token-based-authentication [SECURITY_AUTHENTICATION_TOKEN_BASED_AUTHENTICATION] : Security - Token-Based Authentication
 │           ├── authorization
 │           │   ├── abac [SECURITY_AUTHORIZATION_ABAC] : Security - Attribute-Based Access Control (ABAC)
-│           │   ├── fundamentals
+│           │   ├── fundamentals [SECURITY_AUTHORIZATION_FUNDAMENTALS]
 │           │   ├── object-level-authorization [SECURITY_AUTHORIZATION_OBJECT_LEVEL_AUTHORIZATION] : Security - Object-Level Authorization
 │           │   ├── policy-based-access-control [SECURITY_AUTHORIZATION_POLICY_BASED_ACCESS_CONTROL] : Security - Policy-Based Access Control
 │           │   └── rbac [SECURITY_AUTHORIZATION_RBAC] : Security - Role-Based Access Control (RBAC)
 │           ├── cryptography
-│           │   ├── encryption
-│           │   ├── fundamentals
-│           │   ├── hashing-mac-signatures
-│           │   ├── password-hashing
-│           │   └── secure-randomness
+│           │   ├── encryption [SECURITY_CRYPTOGRAPHY_ENCRYPTION]
+│           │   ├── fundamentals [SECURITY_CRYPTOGRAPHY_FUNDAMENTALS]
+│           │   ├── hashing-mac-signatures [SECURITY_CRYPTOGRAPHY_HASHING_MAC_SIGNATURES]
+│           │   ├── password-hashing [SECURITY_CRYPTOGRAPHY_PASSWORD_HASHING]
+│           │   └── secure-randomness [SECURITY_CRYPTOGRAPHY_SECURE_RANDOMNESS]
 │           ├── data-protection
-│           │   ├── classification-minimization
-│           │   ├── encryption-at-rest
-│           │   ├── masking-redaction
-│           │   ├── privacy
-│           │   └── retention-deletion
+│           │   ├── classification-minimization [SECURITY_DATA_PROTECTION_CLASSIFICATION_MINIMIZATION]
+│           │   ├── encryption-at-rest [SECURITY_DATA_PROTECTION_ENCRYPTION_AT_REST]
+│           │   ├── masking-redaction [SECURITY_DATA_PROTECTION_MASKING_REDACTION]
+│           │   ├── privacy [SECURITY_DATA_PROTECTION_PRIVACY]
+│           │   └── retention-deletion [SECURITY_DATA_PROTECTION_RETENTION_DELETION]
 │           ├── fundamentals [SECURITY_FUNDAMENTALS] : Security - Security Fundamentals
-│           ├── governance-risk
+│           ├── governance-risk [SECURITY_GOVERNANCE_RISK]
 │           ├── identity-access-management
-│           │   ├── fundamentals
-│           │   ├── identity-lifecycle
+│           │   ├── fundamentals [SECURITY_IDENTITY_ACCESS_MANAGEMENT_FUNDAMENTALS]
+│           │   ├── identity-lifecycle [SECURITY_IDENTITY_ACCESS_MANAGEMENT_IDENTITY_LIFECYCLE]
 │           │   ├── keycloak [SECURITY_IDENTITY_ACCESS_MANAGEMENT_KEYCLOAK] : Security - Keycloak
 │           │   ├── oauth2-oidc [SECURITY_IDENTITY_ACCESS_MANAGEMENT_OAUTH2_OIDC] : Security - OAuth 2.0 and OpenID Connect (OIDC)
-│           │   ├── privileged-access-management
+│           │   ├── privileged-access-management [SECURITY_IDENTITY_ACCESS_MANAGEMENT_PRIVILEGED_ACCESS_MANAGEMENT]
 │           │   ├── scim-provisioning [SECURITY_IDENTITY_ACCESS_MANAGEMENT_SCIM_PROVISIONING] : Security - SCIM Provisioning and Identity Lifecycle
 │           │   ├── service-account [SECURITY_IDENTITY_ACCESS_MANAGEMENT_SERVICE_ACCOUNT] : Security - Service Account
 │           │   ├── spiffe-spire [SECURITY_IDENTITY_ACCESS_MANAGEMENT_SPIFFE_SPIRE] : Security - SPIFFE and SPIRE Workload Identity
 │           │   ├── sso-saml [SECURITY_IDENTITY_ACCESS_MANAGEMENT_SSO_SAML] : Security - Single Sign-On (SSO) and SAML 2.0
 │           │   └── workload-identity-federation [SECURITY_IDENTITY_ACCESS_MANAGEMENT_WORKLOAD_IDENTITY_FEDERATION] : Security - Workload Identity Federation
 │           ├── key-management
-│           │   ├── fundamentals
-│           │   ├── key-lifecycle
+│           │   ├── fundamentals [SECURITY_KEY_MANAGEMENT_FUNDAMENTALS]
+│           │   ├── key-lifecycle [SECURITY_KEY_MANAGEMENT_KEY_LIFECYCLE]
 │           │   ├── kms-hsm [SECURITY_KEY_MANAGEMENT_KMS_HSM] : Security - Key Management Service (KMS) and Hardware Security Module (HSM)
 │           │   └── pki-certificate-lifecycle [SECURITY_KEY_MANAGEMENT_PKI_CERTIFICATE_LIFECYCLE] : Security - Public Key Infrastructure (PKI) and Certificate Lifecycle
-│           ├── network-security
-│           ├── platform-security
+│           ├── network-security [SECURITY_NETWORK_SECURITY]
+│           ├── platform-security [SECURITY_PLATFORM_SECURITY]
 │           ├── secrets-management
-│           │   ├── fundamentals
+│           │   ├── fundamentals [SECURITY_SECRETS_MANAGEMENT_FUNDAMENTALS]
 │           │   ├── hashicorp-vault [SECURITY_SECRETS_MANAGEMENT_HASHICORP_VAULT] : Security - HashiCorp Vault
 │           │   ├── secret-lifecycle [SECURITY_SECRETS_MANAGEMENT_SECRET_LIFECYCLE] : Security - Secret Lifecycle
 │           │   └── windows-dpapi [SECURITY_SECRETS_MANAGEMENT_WINDOWS_DPAPI] : Security - Windows Data Protection API (DPAPI)
-│           ├── security-assurance
+│           ├── security-assurance [SECURITY_SECURITY_ASSURANCE]
 │           ├── security-design
-│           │   ├── attack-surface
-│           │   ├── secure-design-principles
-│           │   ├── security-requirements
-│           │   └── threat-modeling
-│           ├── security-operations
+│           │   ├── attack-surface [SECURITY_SECURITY_DESIGN_ATTACK_SURFACE]
+│           │   ├── secure-design-principles [SECURITY_SECURITY_DESIGN_SECURE_DESIGN_PRINCIPLES]
+│           │   ├── security-requirements [SECURITY_SECURITY_DESIGN_SECURITY_REQUIREMENTS]
+│           │   └── threat-modeling [SECURITY_SECURITY_DESIGN_THREAT_MODELING]
+│           ├── security-operations [SECURITY_SECURITY_OPERATIONS]
 │           ├── token-security
-│           │   ├── fundamentals
+│           │   ├── fundamentals [SECURITY_TOKEN_SECURITY_FUNDAMENTALS]
 │           │   ├── jwt [SECURITY_TOKEN_SECURITY_JWT] : Security - JSON Web Token (JWT)
-│           │   ├── opaque-token
+│           │   ├── opaque-token [SECURITY_TOKEN_SECURITY_OPAQUE_TOKEN]
 │           │   └── token-lifecycle
 │           └── zero-trust [SECURITY_ZERO_TRUST] : Security - Zero Trust Security Architecture
 ├── integration
 │   ├── api
-│   │   ├── fundamentals
-│   │   ├── graphql
-│   │   ├── rest
-│   │   └── soap
-│   ├── contracts
-│   ├── data-integration
-│   ├── fundamentals
+│   │   ├── fundamentals [INTEGRATION_API_FUNDAMENTALS]
+│   │   ├── graphql [INTEGRATION_API_GRAPHQL]
+│   │   ├── rest [INTEGRATION_API_REST]
+│   │   └── soap [INTEGRATION_API_SOAP]
+│   ├── contracts [INTEGRATION_CONTRACTS]
+│   ├── data-integration [INTEGRATION_DATA_INTEGRATION]
+│   ├── fundamentals [INTEGRATION_FUNDAMENTALS]
 │   ├── http
 │   │   ├── request-response
-│   │   │   ├── client
-│   │   │   └── fundamentals
-│   │   ├── server-sent-events
-│   │   └── webhook
+│   │   │   ├── client [INTEGRATION_HTTP_REQUEST_RESPONSE_CLIENT]
+│   │   │   └── fundamentals [INTEGRATION_HTTP_REQUEST_RESPONSE_FUNDAMENTALS]
+│   │   ├── server-sent-events [INTEGRATION_HTTP_SERVER_SENT_EVENTS]
+│   │   └── webhook [INTEGRATION_HTTP_WEBHOOK]
 │   ├── messaging
 │   │   ├── event-streaming
 │   │   │   └── kafka [KAFKA]
-│   │   ├── fundamentals
+│   │   ├── fundamentals [INTEGRATION_MESSAGING_FUNDAMENTALS]
 │   │   ├── message-broker
-│   │   │   ├── activemq
-│   │   │   └── rabbitmq
-│   │   ├── patterns
-│   │   └── reliability
+│   │   │   ├── activemq [INTEGRATION_MESSAGING_MESSAGE_BROKER_ACTIVEMQ]
+│   │   │   └── rabbitmq [INTEGRATION_MESSAGING_MESSAGE_BROKER_RABBITMQ]
+│   │   ├── patterns [INTEGRATION_MESSAGING_PATTERNS]
+│   │   └── reliability [INTEGRATION_MESSAGING_RELIABILITY]
 │   ├── realtime
-│   │   ├── rsocket
-│   │   └── websocket
+│   │   ├── rsocket [INTEGRATION_REALTIME_RSOCKET]
+│   │   └── websocket [INTEGRATION_REALTIME_WEBSOCKET]
 │   └── rpc
-│       └── grpc
+│       └── grpc [INTEGRATION_RPC_GRPC]
 ├── microservice [MICROSERVICE] : This is a microservice service system app
 │   └── module
 │       ├── deployments
@@ -357,115 +355,115 @@ module
 │           └── product-service [PRODUCT_SERVICE]
 └── platform
     ├── code-quality
-    │   ├── coding-standards
+    │   ├── coding-standards [CODE_QUALITY_CODING_STANDARDS]
     │   ├── continuous-inspection
-    │   │   ├── fundamentals
-    │   │   └── sonarqube
+    │   │   ├── fundamentals [CODE_QUALITY_CONTINUOUS_INSPECTION_FUNDAMENTALS]
+    │   │   └── sonarqube [CODE_QUALITY_CONTINUOUS_INSPECTION_SONARQUBE]
     │   ├── formatting
-    │   │   ├── fundamentals
-    │   │   └── spotless
-    │   ├── fundamentals
+    │   │   ├── fundamentals [CODE_QUALITY_FORMATTING_FUNDAMENTALS]
+    │   │   └── spotless [CODE_QUALITY_FORMATTING_SPOTLESS]
+    │   ├── fundamentals [CODE_QUALITY_FUNDAMENTALS]
     │   └── static-analysis
-    │       ├── architecture-rules
-    │       ├── bug-patterns
-    │       ├── dependency-analysis
-    │       ├── fundamentals
+    │       ├── architecture-rules [CODE_QUALITY_STATIC_ANALYSIS_ARCHITECTURE_RULES]
+    │       ├── bug-patterns [CODE_QUALITY_STATIC_ANALYSIS_BUG_PATTERNS]
+    │       ├── dependency-analysis [CODE_QUALITY_STATIC_ANALYSIS_DEPENDENCY_ANALYSIS]
+    │       ├── fundamentals [CODE_QUALITY_STATIC_ANALYSIS_FUNDAMENTALS]
     │       └── tool
     │           ├── checkstyle [CHECKSTYLE]
-    │           ├── error-prone
-    │           ├── pmd
-    │           └── spotbugs
+    │           ├── error-prone [CODE_QUALITY_STATIC_ANALYSIS_TOOL_ERROR_PRONE]
+    │           ├── pmd [CODE_QUALITY_STATIC_ANALYSIS_TOOL_PMD]
+    │           └── spotbugs [CODE_QUALITY_STATIC_ANALYSIS_TOOL_SPOTBUGS]
     ├── development
     │   ├── computer-science
-    │   │   ├── algorithm-analysis
-    │   │   ├── algorithms
-    │   │   ├── concurrency-fundamentals
-    │   │   ├── data-structures
-    │   │   ├── fundamentals
-    │   │   ├── mathematical-foundations
-    │   │   ├── programming-language-concepts
-    │   │   ├── system-foundations
-    │   │   └── theory-of-computation
+    │   │   ├── algorithm-analysis [COMPUTER_SCIENCE_ALGORITHM_ANALYSIS]
+    │   │   ├── algorithms [COMPUTER_SCIENCE_ALGORITHMS]
+    │   │   ├── concurrency-fundamentals [COMPUTER_SCIENCE_CONCURRENCY_FUNDAMENTALS]
+    │   │   ├── data-structures [COMPUTER_SCIENCE_DATA_STRUCTURES]
+    │   │   ├── domain-specific-language [DOMAIN_SPECIFIC_LANGUAGE] : Domain-Specific Language concepts, design, parsing and execution models
+    │   │   ├── fundamentals [COMPUTER_SCIENCE_FUNDAMENTALS]
+    │   │   ├── mathematical-foundations [COMPUTER_SCIENCE_MATHEMATICAL_FOUNDATIONS]
+    │   │   ├── programming-language-concepts [COMPUTER_SCIENCE_PROGRAMMING_LANGUAGE_CONCEPTS]
+    │   │   ├── system-foundations [COMPUTER_SCIENCE_SYSTEM_FOUNDATIONS]
+    │   │   └── theory-of-computation [COMPUTER_SCIENCE_THEORY_OF_COMPUTATION]
     │   ├── data
-    │   │   ├── caching
-    │   │   ├── contracts-and-validation
-    │   │   ├── data-quality
-    │   │   ├── data-semantics
-    │   │   ├── import-export
+    │   │   ├── caching [DATA_CACHING]
+    │   │   ├── contracts-and-validation [DATA_CONTRACTS_AND_VALIDATION]
+    │   │   ├── data-quality [DATA_QUALITY]
+    │   │   ├── data-semantics [DATA_SEMANTICS]
+    │   │   ├── import-export [DATA_IMPORT_EXPORT]
     │   │   ├── mapping
     │   │   │   └── object-mapping [OBJECT_MAPPING] : Object-to-object mapping concepts and implementations including manual mapping, MapStruct and ModelMapper
-    │   │   ├── modeling
     │   │   ├── persistence
-    │   │   │   ├── file-persistence
-    │   │   │   ├── fundamentals
-    │   │   │   ├── non-relational-access
+    │   │   │   ├── file-persistence [DATA_PERSISTENCE_FILE_PERSISTENCE]
+    │   │   │   ├── fundamentals [DATA_PERSISTENCE_FUNDAMENTALS]
+    │   │   │   ├── non-relational-access [DATA_PERSISTENCE_NON_RELATIONAL_ACCESS]
     │   │   │   └── relational-access
     │   │   │       ├── jdbc [JDBC] : Java Database Connectivity API for relational database access
     │   │   │       ├── mybatis [MYBATIS] : MyBatis SQL mapping and data mapper framework
     │   │   │       └── orm
     │   │   │           ├── hibernate [HIBERNATE] : Hibernate ORM implementation, unit-of-work behavior and persistence mechanics
     │   │   │           └── jpa [JPA_SPECIFICATION] : Jakarta Persistence specification, persistence context, entity lifecycle and ORM contracts
-    │   │   ├── processing
+    │   │   ├── processing [DATA_PROCESSING]
     │   │   └── serialization
-    │   │       ├── fundamentals
+    │   │       ├── fundamentals [DATA_SERIALIZATION_FUNDAMENTALS]
     │   │       └── jackson [JACKSON] : Jackson data binding, JSON serialization and deserialization for Java applications
     │   ├── engineering
     │   │   ├── build-tool
-    │   │   │   ├── fundamentals
+    │   │   │   ├── fundamentals [BUILD_TOOL_FUNDAMENTALS]
     │   │   │   └── tool
-    │   │   │       ├── ant
-    │   │   │       ├── gradle
-    │   │   │       └── maven
-    │   │   ├── developer-tooling
+    │   │   │       ├── ant [BUILD_TOOL_ANT]
+    │   │   │       ├── gradle [BUILD_TOOL_GRADLE]
+    │   │   │       └── maven [BUILD_TOOL_MAVEN]
+    │   │   ├── developer-tooling [DEVELOPER_TOOLING]
     │   │   └── validation
-    │   │       ├── benchmark
+    │   │       ├── benchmark [VALIDATION_BENCHMARK]
     │   │       └── testing
-    │   │           ├── execution-and-maintenance
-    │   │           ├── fundamentals
+    │   │           ├── execution-and-maintenance [VALIDATION_TESTING_EXECUTION_AND_MAINTENANCE]
+    │   │           ├── fundamentals [VALIDATION_TESTING_FUNDAMENTALS]
     │   │           ├── scope
-    │   │           │   ├── e2e-test
-    │   │           │   ├── integration-test
-    │   │           │   └── unit-test
-    │   │           ├── strategy
-    │   │           ├── test-design
+    │   │           │   ├── e2e-test [VALIDATION_TESTING_SCOPE_E2E_TEST]
+    │   │           │   ├── integration-test [VALIDATION_TESTING_SCOPE_INTEGRATION_TEST]
+    │   │           │   └── unit-test [VALIDATION_TESTING_SCOPE_UNIT_TEST]
+    │   │           ├── strategy [VALIDATION_TESTING_STRATEGY]
+    │   │           ├── test-design [VALIDATION_TESTING_TEST_DESIGN]
     │   │           ├── testing-type
-    │   │           │   ├── compatibility-test
-    │   │           │   ├── contract-test
-    │   │           │   ├── functional-test
-    │   │           │   ├── performance-test
-    │   │           │   ├── reliability-test
-    │   │           │   ├── security-test
-    │   │           │   └── usability-test
+    │   │           │   ├── compatibility-test [VALIDATION_TESTING_TYPE_COMPATIBILITY_TEST]
+    │   │           │   ├── contract-test [VALIDATION_TESTING_TYPE_CONTRACT_TEST]
+    │   │           │   ├── functional-test [VALIDATION_TESTING_TYPE_FUNCTIONAL_TEST]
+    │   │           │   ├── performance-test [VALIDATION_TESTING_TYPE_PERFORMANCE_TEST]
+    │   │           │   ├── reliability-test [VALIDATION_TESTING_TYPE_RELIABILITY_TEST]
+    │   │           │   ├── security-test [VALIDATION_TESTING_TYPE_SECURITY_TEST]
+    │   │           │   └── usability-test [VALIDATION_TESTING_TYPE_USABILITY_TEST]
     │   │           └── tool
-    │   │               ├── assertion
-    │   │               ├── code-coverage
-    │   │               ├── contract-testing
-    │   │               ├── http-testing
-    │   │               ├── integration-testing
-    │   │               ├── mocking
-    │   │               ├── mutation-testing
-    │   │               ├── performance-testing
-    │   │               ├── service-stubbing
-    │   │               ├── test-environment
-    │   │               └── test-framework
+    │   │               ├── assertion [ENGINEERING_VALIDATION_TESTING_TOOL_ASSERTION]
+    │   │               ├── code-coverage [ENGINEERING_VALIDATION_TESTING_TOOL_CODE_COVERAGE]
+    │   │               ├── contract-testing [ENGINEERING_VALIDATION_TESTING_TOOL_CONTRACT_TESTING]
+    │   │               ├── http-testing [ENGINEERING_VALIDATION_TESTING_TOOL_HTTP_TESTING]
+    │   │               ├── integration-testing [ENGINEERING_VALIDATION_TESTING_TOOL_INTEGRATION_TESTING]
+    │   │               ├── mocking [ENGINEERING_VALIDATION_TESTING_TOOL_MOCKING]
+    │   │               ├── mutation-testing [ENGINEERING_VALIDATION_TESTING_TOOL_MUTATION_TESTING]
+    │   │               ├── performance-testing [ENGINEERING_VALIDATION_TESTING_TOOL_PERFORMANCE_TESTING]
+    │   │               ├── service-stubbing [ENGINEERING_VALIDATION_TESTING_TOOL_SERVICE_STUBBING]
+    │   │               ├── test-environment [ENGINEERING_VALIDATION_TESTING_TOOL_TEST_ENVIRONMENT]
+    │   │               └── test-framework [ENGINEERING_VALIDATION_TESTING_TOOL_TEST_FRAMEWORK]
     │   ├── programming
     │   │   ├── framework
     │   │   │   ├── project-reactor
-    │   │   │   │   ├── core
-    │   │   │   │   ├── netty
-    │   │   │   │   └── testing
+    │   │   │   │   ├── core [PROJECT_REACTOR_CORE]
+    │   │   │   │   ├── netty [PROJECT_REACTOR_NETTY]
+    │   │   │   │   └── testing [PROJECT_REACTOR_TESTING]
     │   │   │   ├── spring-ai
-    │   │   │   │   ├── core
-    │   │   │   │   ├── embeddings-vector-store
-    │   │   │   │   ├── evaluation-observability
-    │   │   │   │   ├── mcp
-    │   │   │   │   ├── memory-advisors
-    │   │   │   │   ├── rag
-    │   │   │   │   └── tool-calling
-    │   │   │   ├── spring-amqp
+    │   │   │   │   ├── core [SPRING_AI_CORE]
+    │   │   │   │   ├── embeddings-vector-store [SPRING_AI_EMBEDDINGS_VECTOR_STORE]
+    │   │   │   │   ├── evaluation-observability [SPRING_AI_EVALUATION_OBSERVABILITY]
+    │   │   │   │   ├── mcp [SPRING_AI_MCP]
+    │   │   │   │   ├── memory-advisors [SPRING_AI_MEMORY_ADVISORS]
+    │   │   │   │   ├── rag [SPRING_AI_RAG]
+    │   │   │   │   └── tool-calling [SPRING_AI_TOOL_CALLING]
+    │   │   │   ├── spring-amqp [SPRING_AMQP]
     │   │   │   ├── spring-batch
-    │   │   │   │   ├── core-processing
-    │   │   │   │   └── scaling-operations
+    │   │   │   │   ├── core-processing [SPRING_BATCH_CORE_PROCESSING]
+    │   │   │   │   └── scaling-operations [SPRING_BATCH_SCALING_OPERATIONS]
     │   │   │   ├── spring-boot
     │   │   │   │   ├── fundamentals [SPRING_BOOT_FUNDAMENTALS]
     │   │   │   │   ├── externalized-configuration [SPRING_BOOT_EXTERNALIZED_CONFIGURATION]
@@ -477,37 +475,37 @@ module
     │   │   │   │   ├── testing [SPRING_BOOT_TESTING]
     │   │   │   │   ├── native-image [SPRING_BOOT_NATIVE_IMAGE]
     │   │   │   │   ├── integration [SPRING_BOOT_INTEGRATION]
-    │   │   │   │   └── observability
+    │   │   │   │   └── observability [SPRING_BOOT_OBSERVABILITY]
     │   │   │   ├── spring-cloud
-    │   │   │   │   ├── circuit-breaker
-    │   │   │   │   ├── configuration
-    │   │   │   │   ├── contract
-    │   │   │   │   ├── core
-    │   │   │   │   ├── function
-    │   │   │   │   ├── gateway
-    │   │   │   │   ├── kubernetes
-    │   │   │   │   ├── provider-integration
-    │   │   │   │   ├── service-broker
+    │   │   │   │   ├── circuit-breaker [SPRING_CLOUD_CIRCUIT_BREAKER]
+    │   │   │   │   ├── configuration [SPRING_CLOUD_CONFIGURATION]
+    │   │   │   │   ├── contract [SPRING_CLOUD_CONTRACT]
+    │   │   │   │   ├── core [SPRING_CLOUD_CORE]
+    │   │   │   │   ├── function [SPRING_CLOUD_FUNCTION]
+    │   │   │   │   ├── gateway [SPRING_CLOUD_GATEWAY]
+    │   │   │   │   ├── kubernetes [SPRING_CLOUD_KUBERNETES]
+    │   │   │   │   ├── provider-integration [SPRING_CLOUD_PROVIDER_INTEGRATION]
+    │   │   │   │   ├── service-broker [SPRING_CLOUD_SERVICE_BROKER]
     │   │   │   │   ├── service-communication
-    │   │   │   │   │   └── load-balancing
-    │   │   │   │   ├── service-discovery
-    │   │   │   │   ├── stream
-    │   │   │   │   └── task
+    │   │   │   │   │   └── load-balancing [SPRING_CLOUD_SERVICE_COMMUNICATION_LOAD_BALANCING]
+    │   │   │   │   ├── service-discovery [SPRING_CLOUD_SERVICE_DISCOVERY]
+    │   │   │   │   ├── stream [SPRING_CLOUD_STREAM]
+    │   │   │   │   └── task [SPRING_CLOUD_TASK]
     │   │   │   ├── spring-data
-    │   │   │   │   ├── cassandra
-    │   │   │   │   ├── commons
-    │   │   │   │   ├── couchbase
-    │   │   │   │   ├── elasticsearch
-    │   │   │   │   ├── jpa
-    │   │   │   │   ├── key-value
-    │   │   │   │   ├── ldap
-    │   │   │   │   ├── mongodb
-    │   │   │   │   ├── neo4j
-    │   │   │   │   ├── redis
+    │   │   │   │   ├── cassandra [SPRING_DATA_CASSANDRA]
+    │   │   │   │   ├── commons [SPRING_DATA_COMMONS]
+    │   │   │   │   ├── couchbase [SPRING_DATA_COUCHBASE]
+    │   │   │   │   ├── elasticsearch [SPRING_DATA_ELASTICSEARCH]
+    │   │   │   │   ├── jpa [SPRING_DATA_JPA]
+    │   │   │   │   ├── key-value [SPRING_DATA_KEY_VALUE]
+    │   │   │   │   ├── ldap [SPRING_DATA_LDAP]
+    │   │   │   │   ├── mongodb [SPRING_DATA_MONGODB]
+    │   │   │   │   ├── neo4j [SPRING_DATA_NEO4J]
+    │   │   │   │   ├── redis [SPRING_DATA_REDIS]
     │   │   │   │   ├── relational
-    │   │   │   │   │   ├── jdbc
-    │   │   │   │   │   └── r2dbc
-    │   │   │   │   └── rest
+    │   │   │   │   │   ├── jdbc [SPRING_DATA_RELATIONAL_JDBC]
+    │   │   │   │   │   └── r2dbc [SPRING_DATA_RELATIONAL_R2DBC]
+    │   │   │   │   └── rest [SPRING_DATA_REST]
     │   │   │   ├── spring-framework
     │   │   │   │   ├── core-container [SPRING_CORE_CONTAINER] : Spring Core Container, bean management, dependency injection, scopes, environment, profiles, conditional registration and configuration composition
     │   │   │   │   ├── validation-data-binding [SPRING_VALIDATION_DATA_BINDING] : Spring Framework validation, data binding, type conversion, formatting and Bean Validation integration
@@ -521,50 +519,49 @@ module
     │   │   │   │   ├── messaging [SPRING_MESSAGING] : Spring Framework messaging foundation plus WebSocket/STOMP and RSocket application messaging infrastructure
     │   │   │   │   ├── jms [SPRING_JMS] : Spring Framework JMS access, JmsTemplate, listener containers, annotation-driven listeners and transaction integration
     │   │   │   │   ├── testing [SPRING_TESTING] : Spring TestContext Framework including context configuration, profiles, test properties, context caching, transactions and integration testing
-    │   │   │   │   ├── application-events
-    │   │   │   │   ├── expression-language
-    │   │   │   │   ├── jmx
-    │   │   │   │   └── mail
-    │   │   │   ├── spring-graphql
-    │   │   │   ├── spring-grpc
-    │   │   │   ├── spring-hateoas
+    │   │   │   │   ├── application-events [SPRING_FRAMEWORK_APPLICATION_EVENTS]
+    │   │   │   │   ├── expression-language [SPRING_FRAMEWORK_EXPRESSION_LANGUAGE]
+    │   │   │   │   ├── jmx [SPRING_FRAMEWORK_JMX]
+    │   │   │   │   └── mail [SPRING_FRAMEWORK_MAIL]
+    │   │   │   ├── spring-graphql [SPRING_GRAPHQL]
+    │   │   │   ├── spring-grpc [SPRING_GRPC]
+    │   │   │   ├── spring-hateoas [SPRING_HATEOAS]
     │   │   │   ├── spring-integration
-    │   │   │   │   ├── adapters
-    │   │   │   │   ├── core
-    │   │   │   │   ├── pattern
-    │   │   │   │   └── runtime
+    │   │   │   │   ├── adapters [SPRING_INTEGRATION_ADAPTERS]
+    │   │   │   │   ├── core [SPRING_INTEGRATION_CORE]
+    │   │   │   │   ├── pattern [SPRING_INTEGRATION_PATTERN]
+    │   │   │   │   └── runtime [SPRING_INTEGRATION_RUNTIME]
     │   │   │   ├── spring-kafka
-    │   │   │   │   ├── messaging
-    │   │   │   │   └── reliability-operations
-    │   │   │   ├── spring-ldap
+    │   │   │   │   ├── messaging [SPRING_KAFKA_MESSAGING]
+    │   │   │   │   └── reliability-operations [SPRING_KAFKA_RELIABILITY_OPERATIONS]
+    │   │   │   ├── spring-ldap [SPRING_LDAP]
     │   │   │   ├── spring-modulith
-    │   │   │   │   ├── application-events
-    │   │   │   │   ├── documentation-observability
-    │   │   │   │   ├── module-model
-    │   │   │   │   └── verification-testing
-    │   │   │   ├── spring-rest-docs
+    │   │   │   │   ├── application-events [SPRING_MODULITH_APPLICATION_EVENTS]
+    │   │   │   │   ├── documentation-observability [SPRING_MODULITH_DOCUMENTATION_OBSERVABILITY]
+    │   │   │   │   ├── module-model [SPRING_MODULITH_MODULE_MODEL]
+    │   │   │   │   └── verification-testing [SPRING_MODULITH_VERIFICATION_TESTING]
+    │   │   │   ├── spring-rest-docs [SPRING_REST_DOCS]
     │   │   │   ├── spring-security
     │   │   │   │   ├── authentication [SPRING_SECURITY_AUTHENTICATION]
     │   │   │   │   ├── authorization [SPRING_SECURITY_AUTHORIZATION]
     │   │   │   │   ├── federation [SPRING_SECURITY_FEDERATION]
     │   │   │   │   ├── fundamentals [SPRING_SECURITY_FUNDAMENTALS]
-    │   │   │   │   ├── oauth2-oidc [SPRING_SECURITY_OAUTH2_OIDC]
-    │   │   │   │   │   ├── authorization-server
-    │   │   │   │   │   ├── client-login
-    │   │   │   │   │   └── resources-server
-    │   │   │   │   ├── protection
+    │   │   │   │   ├── oauth2-oidc
+    │   │   │   │   │   ├── authorization-server [SPRING_SECURITY_OAUTH2_OIDC_AUTHORIZATION_SERVER]
+    │   │   │   │   │   ├── oauth2-client [SPRING_SECURITY_OAUTH2_OIDC_CLIENT]
+    │   │   │   │   │   └── resource-server [SPRING_SECURITY_OAUTH2_OIDC_RESOURCE_SERVER]
+    │   │   │   │   ├── protection [SPRING_SECURITY_PROTECTION]
     │   │   │   │   ├── reactive [SPRING_SECURITY_REACTIVE]
     │   │   │   │   ├── servlet [SPRING_SECURITY_SERVLET]
-    │   │   │   │   └── testing
-    │   │   │   ├── spring-session
-    │   │   │   ├── spring-shell
-    │   │   │   ├── spring-vault
-    │   │   │   ├── spring-web-flow
-    │   │   │   ├── spring-web-services
+    │   │   │   │   └── testing [SPRING_SECURITY_TESTING]
+    │   │   │   ├── spring-session [SPRING_SESSION]
+    │   │   │   ├── spring-shell [SPRING_SHELL]
+    │   │   │   ├── spring-vault [SPRING_VAULT]
+    │   │   │   ├── spring-web-flow [SPRING_WEB_FLOW]
+    │   │   │   ├── spring-web-services [SPRING_WEB_SERVICES]
     │   │   │   └── springdoc
-    │   │   │       └── openapi
+    │   │   │       └── openapi [SPRINGDOC_OPENAPI]
     │   │   ├── language
-    │   │   │   ├── domain-specific-language [DOMAIN_SPECIFIC_LANGUAGE] : Domain-Specific Language concepts, design, parsing and execution models
     │   │   │   └── java
     │   │   │       ├── advance
     │   │   │       │   ├── jvm [JAVA_JVM] : Java Virtual Machine internals
@@ -576,8 +573,8 @@ module
     │   │   │       │   ├── instrumentation [JAVA_INSTRUMENTATION] : Java instrumentation, agents and class transformation
     │   │   │       │   ├── runtime-diagnostics [JAVA_RUNTIME_DIAGNOSTICS] : Java runtime diagnostics, management and troubleshooting
     │   │   │       │   ├── compilation [JAVA_ADVANCE_COMPILATION] : Advanced Java compilation, compiler pipeline and bytecode generation
-    │   │   │       │   ├── compatibility-migration
-    │   │   │       │   └── crac
+    │   │   │       │   ├── compatibility-migration [JAVA_ADVANCE_COMPATIBILITY_MIGRATION]
+    │   │   │       │   └── crac [JAVA_ADVANCE_CRAC]
     │   │   │       ├── core
     │   │   │       │   ├── language-basics [JAVA_LANGUAGE_BASICS] : Java language basics
     │   │   │       │   ├── numbers [JAVA_NUMBERS] : Java numeric types and arithmetic
@@ -597,10 +594,10 @@ module
     │   │   │       │   ├── localization [JAVA_LOCALIZATION] : Java localization and internationalization
     │   │   │       │   ├── concurrency [JAVA_CORE_CONCURRENCY] : Advanced Java concurrency, coordination and execution models
     │   │   │       │   ├── functional-programming [JAVA_FUNCTIONAL_PROGRAMMING] : Java functional programming with functional interfaces, lambdas, method references, Optional and composition
-    │   │   │       │   ├── jdk-tooling
-    │   │   │       │   ├── logging
-    │   │   │       │   ├── module-system
-    │   │   │       │   └── pattern-matching
+    │   │   │       │   ├── jdk-tooling [JAVA_CORE_JDK_TOOLING]
+    │   │   │       │   ├── logging [JAVA_CORE_LOGGING]
+    │   │   │       │   ├── module-system [JAVA_CORE_MODULE_SYSTEM]
+    │   │   │       │   └── pattern-matching [JAVA_CORE_PATTERN_MATCHING]
     │   │   │       └── version
     │   │   │           ├── java5 [JAVA_VERSION_JAVA5] : Java 5
     │   │   │           ├── java6 [JAVA_VERSION_JAVA6] : Java 6
@@ -637,113 +634,113 @@ module
     │   │       └── metaprogramming [METAPROGRAMMING] : Metaprogramming concepts, code representations, generation, macros and reflection
     │   ├── software-design
     │   │   ├── architecture
-    │   │   │   ├── fundamentals
+    │   │   │   ├── fundamentals [SOFTWARE_DESIGN_ARCHITECTURE_FUNDAMENTALS]
     │   │   │   ├── system-architecture
     │   │   │   │   ├── monolithic
-    │   │   │   │   │   └── modular-monolith
-    │   │   │   │   └── microservices
+    │   │   │   │   │   └── modular-monolith [SOFTWARE_DESIGN_ARCHITECTURE_SYSTEM_ARCHITECTURE_MONOLITHIC_MODULAR_MONOLITH]
+    │   │   │   │   └── microservices [SOFTWARE_DESIGN_ARCHITECTURE_SYSTEM_ARCHITECTURE_MICROSERVICES]
     │   │   │   ├── architectural-pattern
-    │   │   │   │   ├── layered
+    │   │   │   │   ├── layered [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_LAYERED]
     │   │   │   │   ├── mvc [MODEL_VIEW_CONTROLLER] : Model-View-Controller architectural pattern
-    │   │   │   │   ├── hexagonal
-    │   │   │   │   ├── clean-architecture
-    │   │   │   │   ├── onion-architecture
-    │   │   │   │   ├── client-server
-    │   │   │   │   ├── event-driven
-    │   │   │   │   ├── microkernel
-    │   │   │   │   ├── pipes-and-filters
-    │   │   │   │   ├── service-oriented-architecture
-    │   │   │   │   ├── cqrs
-    │   │   │   │   └── event-sourcing
+    │   │   │   │   ├── hexagonal [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_HEXAGONAL]
+    │   │   │   │   ├── clean-architecture [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_CLEAN_ARCHITECTURE]
+    │   │   │   │   ├── onion-architecture [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_ONION_ARCHITECTURE]
+    │   │   │   │   ├── client-server [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_CLIENT_SERVER]
+    │   │   │   │   ├── event-driven [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_EVENT_DRIVEN]
+    │   │   │   │   ├── microkernel [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_MICROKERNEL]
+    │   │   │   │   ├── pipes-and-filters [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_PIPES_AND_FILTERS]
+    │   │   │   │   ├── service-oriented-architecture [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_SERVICE_ORIENTED_ARCHITECTURE]
+    │   │   │   │   ├── cqrs [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_CQRS]
+    │   │   │   │   └── event-sourcing [SOFTWARE_DESIGN_ARCHITECTURE_ARCHITECTURAL_PATTERN_EVENT_SOURCING]
     │   │   │   ├── distributed-system
-    │   │   │   │   ├── fundamentals
-    │   │   │   │   ├── saga
+    │   │   │   │   ├── fundamentals [SOFTWARE_DESIGN_ARCHITECTURE_DISTRIBUTED_SYSTEM_FUNDAMENTALS]
+    │   │   │   │   ├── saga [SOFTWARE_DESIGN_ARCHITECTURE_DISTRIBUTED_SYSTEM_SAGA]
     │   │   │   │   └── transactional-outbox [TRANSACTIONAL_OUTBOX] : Transactional Outbox pattern for reliable event publication across a database and a message broker
     │   │   │   ├── domain-modeling
     │   │   │   │   ├── domain-driven-design [DOMAIN_DRIVEN_DESIGN] : Domain-Driven Design fundamentals, strategic design and tactical design
-    │   │   │   │   └── fundamentals
-    │   │   │   └── documentation-decisions
+    │   │   │   │   └── fundamentals [SOFTWARE_DESIGN_ARCHITECTURE_DOMAIN_MODELING_FUNDAMENTALS]
+    │   │   │   └── documentation-decisions [SOFTWARE_DESIGN_ARCHITECTURE_DOCUMENTATION_DECISIONS]
     │   │   ├── design-pattern
     │   │   │   ├── behavioral
-    │   │   │   │   ├── chain-of-responsibility
-    │   │   │   │   ├── command
-    │   │   │   │   ├── interpreter
-    │   │   │   │   ├── iterator
-    │   │   │   │   ├── mediator
-    │   │   │   │   ├── memento
-    │   │   │   │   ├── observer
-    │   │   │   │   ├── state
-    │   │   │   │   ├── strategy
-    │   │   │   │   ├── template-method
-    │   │   │   │   └── visitor
+    │   │   │   │   ├── chain-of-responsibility [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_CHAIN_OF_RESPONSIBILITY]
+    │   │   │   │   ├── command [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_COMMAND]
+    │   │   │   │   ├── interpreter [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_INTERPRETER]
+    │   │   │   │   ├── iterator [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_ITERATOR]
+    │   │   │   │   ├── mediator [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_MEDIATOR]
+    │   │   │   │   ├── memento [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_MEMENTO]
+    │   │   │   │   ├── observer [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_OBSERVER]
+    │   │   │   │   ├── state [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_STATE]
+    │   │   │   │   ├── strategy [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_STRATEGY]
+    │   │   │   │   ├── template-method [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_TEMPLATE_METHOD]
+    │   │   │   │   └── visitor [SOFTWARE_DESIGN_DESIGN_PATTERN_BEHAVIORAL_VISITOR]
     │   │   │   ├── creational
-    │   │   │   │   ├── abstract-factory
-    │   │   │   │   ├── builder
-    │   │   │   │   ├── factory-method
-    │   │   │   │   ├── prototype
-    │   │   │   │   └── singleton
-    │   │   │   ├── fundamentals
+    │   │   │   │   ├── abstract-factory [SOFTWARE_DESIGN_DESIGN_PATTERN_CREATIONAL_ABSTRACT_FACTORY]
+    │   │   │   │   ├── builder [SOFTWARE_DESIGN_DESIGN_PATTERN_CREATIONAL_BUILDER]
+    │   │   │   │   ├── factory-method [SOFTWARE_DESIGN_DESIGN_PATTERN_CREATIONAL_FACTORY_METHOD]
+    │   │   │   │   ├── prototype [SOFTWARE_DESIGN_DESIGN_PATTERN_CREATIONAL_PROTOTYPE]
+    │   │   │   │   └── singleton [SOFTWARE_DESIGN_DESIGN_PATTERN_CREATIONAL_SINGLETON]
+    │   │   │   ├── fundamentals [SOFTWARE_DESIGN_DESIGN_PATTERN_FUNDAMENTALS]
     │   │   │   └── structural
-    │   │   │       ├── adapter
-    │   │   │       ├── bridge
-    │   │   │       ├── composite
-    │   │   │       ├── decorator
-    │   │   │       ├── facade
-    │   │   │       ├── flyweight
-    │   │   │       └── proxy
+    │   │   │       ├── adapter [SOFTWARE_DESIGN_DESIGN_PATTERN_STRUCTURAL_ADAPTER]
+    │   │   │       ├── bridge [SOFTWARE_DESIGN_DESIGN_PATTERN_STRUCTURAL_BRIDGE]
+    │   │   │       ├── composite [SOFTWARE_DESIGN_DESIGN_PATTERN_STRUCTURAL_COMPOSITE]
+    │   │   │       ├── decorator [SOFTWARE_DESIGN_DESIGN_PATTERN_STRUCTURAL_DECORATOR]
+    │   │   │       ├── facade [SOFTWARE_DESIGN_DESIGN_PATTERN_STRUCTURAL_FACADE]
+    │   │   │       ├── flyweight [SOFTWARE_DESIGN_DESIGN_PATTERN_STRUCTURAL_FLYWEIGHT]
+    │   │   │       └── proxy [SOFTWARE_DESIGN_DESIGN_PATTERN_STRUCTURAL_PROXY]
     │   │   ├── design-principle
-    │   │   │   ├── solid-principles
-    │   │   │   ├── separation-of-concerns
-    │   │   │   ├── loose-coupling
-    │   │   │   ├── high-cohesion
-    │   │   │   ├── composition-over-inheritance
-    │   │   │   └── fundamentals
+    │   │   │   ├── solid-principles [SOFTWARE_DESIGN_DESIGN_PRINCIPLE_SOLID_PRINCIPLES]
+    │   │   │   ├── separation-of-concerns [SOFTWARE_DESIGN_DESIGN_PRINCIPLE_SEPARATION_OF_CONCERNS]
+    │   │   │   ├── loose-coupling [SOFTWARE_DESIGN_DESIGN_PRINCIPLE_LOOSE_COUPLING]
+    │   │   │   ├── high-cohesion [SOFTWARE_DESIGN_DESIGN_PRINCIPLE_HIGH_COHESION]
+    │   │   │   ├── composition-over-inheritance [SOFTWARE_DESIGN_DESIGN_PRINCIPLE_COMPOSITION_OVER_INHERITANCE]
+    │   │   │   └── fundamentals [SOFTWARE_DESIGN_DESIGN_PRINCIPLE_FUNDAMENTALS]
     │   │   ├── design-technique
-    │   │   │   ├── api-contract-design
+    │   │   │   ├── api-contract-design [SOFTWARE_DESIGN_DESIGN_TECHNIQUE_API_CONTRACT_DESIGN]
     │   │   │   ├── dependency-injection [DEPENDENCY_INJECTION] : Dependency Injection and Inversion of Control design concepts
-    │   │   │   ├── modularity
-    │   │   │   └── refactoring
+    │   │   │   ├── modularity [SOFTWARE_DESIGN_DESIGN_TECHNIQUE_MODULARITY]
+    │   │   │   └── refactoring [SOFTWARE_DESIGN_DESIGN_TECHNIQUE_REFACTORING]
     │   │   └── design-problem
-    │   │       ├── anti-pattern
-    │   │       ├── code-smell
-    │   │       └── technical-debt
+    │   │       ├── anti-pattern [SOFTWARE_DESIGN_DESIGN_PROBLEM_ANTI_PATTERN]
+    │   │       ├── code-smell [SOFTWARE_DESIGN_DESIGN_PROBLEM_CODE_SMELL]
+    │   │       └── technical-debt [SOFTWARE_DESIGN_DESIGN_PROBLEM_TECHNICAL_DEBT]
     │   └── software-process
     │       ├── development-practices
-    │       │   ├── acceptance-test-driven-development
-    │       │   ├── behavior-driven-development
-    │       │   └── test-driven-development
-    │       ├── fundamentals
-    │       ├── maintenance-evolution
+    │       │   ├── acceptance-test-driven-development [SOFTWARE_PROCESS_DEVELOPMENT_PRACTICES_ACCEPTANCE_TEST_DRIVEN_DEVELOPMENT]
+    │       │   ├── behavior-driven-development [SOFTWARE_PROCESS_DEVELOPMENT_PRACTICES_BEHAVIOR_DRIVEN_DEVELOPMENT]
+    │       │   └── test-driven-development [SOFTWARE_PROCESS_DEVELOPMENT_PRACTICES_TEST_DRIVEN_DEVELOPMENT]
+    │       ├── fundamentals [SOFTWARE_PROCESS_FUNDAMENTALS]
+    │       ├── maintenance-evolution [SOFTWARE_PROCESS_MAINTENANCE_EVOLUTION]
     │       ├── methodology
     │       │   ├── agile-development [AGILE_DEVELOPMENT] : Agile software development principles, iterative delivery and related methods such as Scrum, Kanban, XP and Lean
     │       │   ├── lifecycle-models [SOFTWARE_LIFECYCLE_MODELS] : Software development lifecycle models including Waterfall, Iterative, Incremental, Spiral and V-Model
-    │       │   └── model-driven-development
-    │       ├── process-improvement
-    │       ├── quality-management
-    │       ├── requirements-engineering
-    │       └── work-management
+    │       │   └── model-driven-development [SOFTWARE_PROCESS_METHODOLOGY_MODEL_DRIVEN_DEVELOPMENT]
+    │       ├── process-improvement [SOFTWARE_PROCESS_PROCESS_IMPROVEMENT]
+    │       ├── quality-management [SOFTWARE_PROCESS_QUALITY_MANAGEMENT]
+    │       ├── requirements-engineering [SOFTWARE_PROCESS_REQUIREMENTS_ENGINEERING]
+    │       └── work-management [SOFTWARE_PROCESS_WORK_MANAGEMENT]
     ├── digital
     ├── social
     └── support
         ├── document
         │   ├── diagram
-        │   │   └── mermaid
-        │   ├── excel
+        │   │   └── mermaid [SUPPORT_DOCUMENT_DIAGRAM_MERMAID]
+        │   ├── excel [SUPPORT_DOCUMENT_EXCEL]
         │   ├── markdown
         │   │   └── flexmark [FLEXMARK_MARKDOWN] - [DEPEND]
-        │   ├── pdf
-        │   ├── reporting
+        │   ├── pdf [SUPPORT_DOCUMENT_PDF]
+        │   ├── reporting [SUPPORT_DOCUMENT_REPORTING]
         │   ├── translate
-        │   │   ├── argos
+        │   │   ├── argos [SUPPORT_DOCUMENT_TRANSLATE_ARGOS]
         │   │   ├── azure [AZURE_TRANSLATE] - [DEPEND] : Translate using Azure service
-        │   │   └── libre
-        │   ├── word
-        │   └── xml
+        │   │   └── libre [SUPPORT_DOCUMENT_TRANSLATE_LIBRE]
+        │   ├── word [SUPPORT_DOCUMENT_WORD]
+        │   └── xml [SUPPORT_DOCUMENT_XML]
         └── notification
-            ├── email
-            ├── kakao
-            ├── microsoft-team
-            ├── mobile-push
-            ├── slack
-            ├── sms
-            └── telegram
+            ├── email [SUPPORT_NOTIFICATION_EMAIL]
+            ├── kakao [SUPPORT_NOTIFICATION_KAKAO]
+            ├── microsoft-team [SUPPORT_NOTIFICATION_MICROSOFT_TEAM]
+            ├── mobile-push [SUPPORT_NOTIFICATION_MOBILE_PUSH]
+            ├── slack [SUPPORT_NOTIFICATION_SLACK]
+            ├── sms [SUPPORT_NOTIFICATION_SMS]
+            └── telegram [SUPPORT_NOTIFICATION_TELEGRAM]

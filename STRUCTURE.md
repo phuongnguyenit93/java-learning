@@ -287,17 +287,7 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </details>
 </li>
 <li>
-<details>
-  <summary><b><a href='./module/infrastructure/devops/infrastructure-management/environment-management'>📁 environment-management</a></b></summary>
-<ul>
-<li>
-  <a href='./module/infrastructure/devops/infrastructure-management/environment-management/fundamentals'>🪄 fundamentals</a>
-</li>
-<li>
-  <a href='./module/infrastructure/devops/infrastructure-management/environment-management/environment-strategy'>🪄 environment-strategy</a>
-</li>
-</ul>
-</details>
+  <a href='./module/infrastructure/devops/infrastructure-management/environment-management'>🪄 environment-management</a>
 </li>
 </ul>
 </details>
@@ -1531,6 +1521,9 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/platform/development/computer-science/data-structures'>🪄 data-structures</a>
 </li>
 <li>
+  <a href='./module/platform/development/computer-science/domain-specific-language'>🪄 domain-specific-language</a>
+</li>
+<li>
   <a href='./module/platform/development/computer-science/fundamentals'>🪄 fundamentals</a>
 </li>
 <li>
@@ -1576,9 +1569,6 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 </li>
 </ul>
 </details>
-</li>
-<li>
-  <a href='./module/platform/development/data/modeling'>🪄 modeling</a>
 </li>
 <li>
 <details>
@@ -2149,10 +2139,10 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
   <a href='./module/platform/development/programming/framework/spring-security/oauth2-oidc/authorization-server'>🪄 authorization-server</a>
 </li>
 <li>
-  <a href='./module/platform/development/programming/framework/spring-security/oauth2-oidc/client-login'>🪄 client-login</a>
+  <a href='./module/platform/development/programming/framework/spring-security/oauth2-oidc/oauth2-client'>🪄 oauth2-client</a>
 </li>
 <li>
-  <a href='./module/platform/development/programming/framework/spring-security/oauth2-oidc/resources-server'>🪄 resources-server</a>
+  <a href='./module/platform/development/programming/framework/spring-security/oauth2-oidc/resource-server'>🪄 resource-server</a>
 </li>
 </ul>
 </details>
@@ -2204,9 +2194,6 @@ Sử dụng mũi tên để đóng/mở các phân cấp module.
 <details>
   <summary><b><a href='./module/platform/development/programming/language'>📁 language</a></b></summary>
 <ul>
-<li>
-  <a href='./module/platform/development/programming/language/domain-specific-language'>🪄 domain-specific-language</a>
-</li>
 <li>
 <details>
   <summary><b><a href='./module/platform/development/programming/language/java'>📁 java</a></b></summary>
