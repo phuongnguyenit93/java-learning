@@ -167,7 +167,7 @@ class ModuleTranslationProgressService {
             def leftovers = Files.newDirectoryStream(parent, '.step11-progress-*.tmp')
             try {
                 leftovers.each { Path child ->
-                    guard(new File(ctx.root as File, 'module-generate-agent').toPath(), child)
+                    guard(LearningDataPaths.sourceAgentRoot(ctx.root as File).toPath(), child)
                     if (!Files.isRegularFile(child, LinkOption.NOFOLLOW_LINKS)) {
                         throw new GradleException('BLOCKER: STEP11_PROGRESS_UNSAFE_STAGING: ' +
                                 child)
@@ -179,7 +179,7 @@ class ModuleTranslationProgressService {
             }
             Files.delete(ledgerFile.toPath())
             cleanupEmptyDirectories(ledgerFile.parentFile.toPath(),
-                    new File(ctx.root as File, 'module-generate-agent/temp').toPath())
+                    new File(LearningDataPaths.sourceAgentRoot(ctx.root as File), 'temp').toPath())
             return response(journal, ledgerFile, 'REMOVED_AFTER_STEP11_PASS')
         }
         String id = (jobId ?: '').trim()
@@ -308,7 +308,7 @@ class ModuleTranslationProgressService {
 
     private static Map read(Map ctx) {
         File file = ctx.ledger as File
-        guard(new File(ctx.root as File, 'module-generate-agent').toPath(), file.toPath())
+        guard(LearningDataPaths.sourceAgentRoot(ctx.root as File).toPath(), file.toPath())
         if (!file.isFile()) {
             throw new GradleException('STEP11 progress journal missing; ' +
                     'use INIT only before any worker has started: ' + file)
@@ -430,7 +430,7 @@ class ModuleTranslationProgressService {
     /** Create a complete JSON replacement in the same directory; never truncate in place. */
     private static void save(Map ctx, Map ledger, byte[] expected) {
         File file = ctx.ledger as File
-        File agent = new File(ctx.root as File, 'module-generate-agent')
+        File agent = LearningDataPaths.sourceAgentRoot(ctx.root as File)
         guard(agent.toPath(), file.toPath())
         Files.createDirectories(file.parentFile.toPath())
         byte[] current = file.isFile() ? file.bytes : null
