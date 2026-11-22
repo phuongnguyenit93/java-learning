@@ -1,7 +1,0 @@
-sections:
-  secure-random-purpose:
-    difficulty: BASIC
-  entropy-seeding:
-    difficulty: BASIC
-  security-boundary:
-    difficulty: BASIC

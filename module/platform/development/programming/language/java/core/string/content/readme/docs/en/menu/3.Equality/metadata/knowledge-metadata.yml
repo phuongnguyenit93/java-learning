@@ -1,7 +1,0 @@
-sections:
-  string-equals:
-    difficulty: BASIC
-  string-reference-equality:
-    difficulty: BASIC
-  case-insensitive-boundary:
-    difficulty: BASIC

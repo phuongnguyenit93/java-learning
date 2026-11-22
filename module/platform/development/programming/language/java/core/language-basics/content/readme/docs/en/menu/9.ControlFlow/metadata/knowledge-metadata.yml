@@ -1,9 +1,0 @@
-sections:
-  branching-model:
-    difficulty: BASIC
-  loop-control:
-    difficulty: BASIC
-  switch-expression:
-    difficulty: BASIC
-  control-flow-pitfalls:
-    difficulty: BASIC

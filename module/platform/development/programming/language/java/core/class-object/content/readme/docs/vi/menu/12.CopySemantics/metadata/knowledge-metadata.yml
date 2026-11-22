@@ -1,9 +1,0 @@
-sections:
-  reference-copy:
-    difficulty: BASIC
-  shallow-copy:
-    difficulty: BASIC
-  deep-copy:
-    difficulty: BASIC
-  copy-strategies:
-    difficulty: BASIC

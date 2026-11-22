@@ -1,7 +1,0 @@
-sections:
-  local-date-time-model:
-    difficulty: BASIC
-  local-date-time-ambiguity:
-    difficulty: BASIC
-  local-date-time-use-cases:
-    difficulty: BASIC

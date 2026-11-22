@@ -1,7 +1,0 @@
-sections:
-  loading-linking-initialization:
-    difficulty: BASIC
-  linking-phases:
-    difficulty: BASIC
-  load-vs-initialize:
-    difficulty: BASIC

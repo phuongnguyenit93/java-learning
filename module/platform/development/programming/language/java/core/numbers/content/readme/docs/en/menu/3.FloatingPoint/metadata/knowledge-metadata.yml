@@ -1,9 +1,0 @@
-sections:
-  binary-floating-point:
-    difficulty: BASIC
-  precision-rounding-error:
-    difficulty: BASIC
-  nan-infinity-negative-zero:
-    difficulty: BASIC
-  floating-point-comparison:
-    difficulty: BASIC

@@ -1,7 +1,0 @@
-sections:
-  big-integer-model:
-    difficulty: BASIC
-  big-integer-immutability:
-    difficulty: BASIC
-  big-integer-operations:
-    difficulty: BASIC

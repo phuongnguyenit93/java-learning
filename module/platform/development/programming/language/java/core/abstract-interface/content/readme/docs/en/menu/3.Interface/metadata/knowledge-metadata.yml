@@ -1,9 +1,0 @@
-sections:
-  interface-contract:
-    difficulty: BASIC
-  interface-fields:
-    difficulty: BASIC
-  interface-method-kinds:
-    difficulty: BASIC
-  interface-implementation:
-    difficulty: BASIC

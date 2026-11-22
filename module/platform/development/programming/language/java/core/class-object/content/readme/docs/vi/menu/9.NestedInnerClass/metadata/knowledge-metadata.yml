@@ -1,9 +1,0 @@
-sections:
-  static-nested-class:
-    difficulty: BASIC
-  inner-class:
-    difficulty: BASIC
-  local-anonymous-class:
-    difficulty: BASIC
-  capture-semantics:
-    difficulty: BASIC

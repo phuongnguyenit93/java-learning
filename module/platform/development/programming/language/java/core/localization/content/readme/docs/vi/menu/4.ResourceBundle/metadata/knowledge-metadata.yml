@@ -1,9 +1,0 @@
-sections:
-  resourcebundle-model:
-    difficulty: BASIC
-  bundle-naming:
-    difficulty: BASIC
-  properties-vs-class-bundle:
-    difficulty: BASIC
-  bundle-cache:
-    difficulty: BASIC

@@ -1,9 +1,0 @@
-sections:
-  collator-model:
-    difficulty: BASIC
-  collation-strength:
-    difficulty: BASIC
-  collator-vs-string-order:
-    difficulty: BASIC
-  sorting-user-text:
-    difficulty: BASIC

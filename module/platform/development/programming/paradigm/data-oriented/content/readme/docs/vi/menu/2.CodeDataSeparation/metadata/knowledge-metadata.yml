@@ -1,9 +1,0 @@
-sections:
-  code-data-concept:
-    difficulty: BASIC
-  behavior-coupling:
-    difficulty: BASIC
-  data-visibility:
-    difficulty: BASIC
-  separation-tradeoffs:
-    difficulty: BASIC

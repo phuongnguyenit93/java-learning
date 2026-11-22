@@ -1,7 +1,0 @@
-sections:
-  variable-kinds-and-lifetime:
-    difficulty: BASIC
-  scope-and-shadowing:
-    difficulty: BASIC
-  definite-assignment:
-    difficulty: BASIC

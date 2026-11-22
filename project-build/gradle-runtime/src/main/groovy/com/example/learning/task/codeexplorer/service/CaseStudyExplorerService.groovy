@@ -1,5 +1,7 @@
 package com.example.learning.task.codeexplorer.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.github.javaparser.JavaParser
 import com.github.javaparser.ParserConfiguration
 import com.github.javaparser.ast.CompilationUnit
@@ -35,7 +37,7 @@ class CaseStudyExplorerService {
                 Integer requestedGroup = null, Integer requestedCase = null) {
         File root = repo.canonicalFile
         File module = moduleDir.canonicalFile
-        if (!module.toPath().startsWith(new File(root, 'module').canonicalFile.toPath()) ||
+        if (!module.toPath().startsWith(LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()) ||
                 !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('STEP8_EXPLORER requires a real Gradle module.')
         }

@@ -1,9 +1,0 @@
-sections:
-  equals-hashcode-consistency:
-    difficulty: BASIC
-  hash-collection-lookup:
-    difficulty: BASIC
-  broken-contract-effects:
-    difficulty: BASIC
-  mutable-key-risk:
-    difficulty: INTERMEDIATE

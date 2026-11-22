@@ -1,9 +1,0 @@
-sections:
-  currency-model:
-    difficulty: BASIC
-  currency-vs-locale:
-    difficulty: BASIC
-  currency-format:
-    difficulty: BASIC
-  money-boundary:
-    difficulty: BASIC

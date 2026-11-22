@@ -1,9 +1,0 @@
-sections:
-  bundle-candidate-chain:
-    difficulty: BASIC
-  default-locale-fallback:
-    difficulty: BASIC
-  base-bundle:
-    difficulty: BASIC
-  missing-resource:
-    difficulty: BASIC

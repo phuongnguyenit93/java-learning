@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.google.api.services.sheets.v4.Sheets
 import com.google.api.services.sheets.v4.model.*
 import org.apache.poi.ss.usermodel.*
@@ -29,7 +31,7 @@ class ModuleSheetExcelImportService {
                 String language, boolean apply) {
         File root = rootDirectory.canonicalFile
         File module = moduleDirectory.canonicalFile
-        Path modulesRoot = new File(root, 'module').canonicalFile.toPath()
+        Path modulesRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (module.toPath() == modulesRoot || !module.toPath().startsWith(modulesRoot) ||
                 !module.isDirectory()) {
             throw new GradleException('Excel import must run inside a registered module/: ' + module)

@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import org.gradle.api.GradleException
 
 import java.nio.charset.StandardCharsets
@@ -21,7 +23,7 @@ class ModuleLanguageCloneService {
     Map execute(File repositoryRoot, File moduleDirectory, boolean apply) {
         File root = repositoryRoot.canonicalFile
         File module = moduleDirectory.canonicalFile
-        File modulesRoot = new File(root, 'module').canonicalFile
+        File modulesRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile
         if (module == modulesRoot || !module.toPath().startsWith(modulesRoot.toPath()) ||
                 !module.isDirectory() || !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('STEP 10 requires a real Gradle module within module/.')

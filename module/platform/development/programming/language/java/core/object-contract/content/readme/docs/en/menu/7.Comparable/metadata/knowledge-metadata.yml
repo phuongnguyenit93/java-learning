@@ -1,7 +1,0 @@
-sections:
-  natural-order:
-    difficulty: BASIC
-  compareto-contract:
-    difficulty: INTERMEDIATE
-  compareto-equals-consistency:
-    difficulty: INTERMEDIATE

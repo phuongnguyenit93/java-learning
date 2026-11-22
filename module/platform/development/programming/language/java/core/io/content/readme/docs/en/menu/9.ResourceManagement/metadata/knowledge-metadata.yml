@@ -1,9 +1,0 @@
-sections:
-  closeable-lifecycle:
-    difficulty: BASIC
-  resource-ownership:
-    difficulty: BASIC
-  try-with-resources-io:
-    difficulty: BASIC
-  close-wrapper-chain:
-    difficulty: BASIC

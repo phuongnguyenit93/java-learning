@@ -1,9 +1,0 @@
-sections:
-  distributed-tracing:
-    difficulty: BASIC
-  datadog-tracing:
-    difficulty: BASIC
-  trace-id-and-span-id:
-    difficulty: BASIC
-  custom-span:
-    difficulty: BASIC

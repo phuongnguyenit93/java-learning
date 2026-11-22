@@ -1,7 +1,0 @@
-sections:
-  equals-contract:
-    difficulty: BASIC
-  equals-implementation:
-    difficulty: BASIC
-  equals-inheritance-risk:
-    difficulty: INTERMEDIATE

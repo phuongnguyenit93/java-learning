@@ -1,9 +1,0 @@
-sections:
-  proxy-factory-mental-model:
-    difficulty: BASIC
-  jdk-vs-cglib:
-    difficulty: BASIC
-  proxy-factory-demo:
-    difficulty: BASIC
-  proxy-factory-conclusion:
-    difficulty: BASIC

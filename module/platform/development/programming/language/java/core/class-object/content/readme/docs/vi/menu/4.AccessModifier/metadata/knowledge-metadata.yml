@@ -1,9 +1,0 @@
-sections:
-  access-levels:
-    difficulty: BASIC
-  protected-cross-package:
-    difficulty: BASIC
-  encapsulation-boundary:
-    difficulty: BASIC
-  java-modifier-map:
-    difficulty: BASIC

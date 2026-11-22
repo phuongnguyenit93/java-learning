@@ -1,7 +1,0 @@
-sections:
-  java-pass-by-value:
-    difficulty: BASIC
-  reference-copy-mutation:
-    difficulty: BASIC
-  reassignment-vs-mutation:
-    difficulty: BASIC

@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.google.api.services.sheets.v4.Sheets
 import com.google.api.services.sheets.v4.model.*
 import groovy.json.JsonOutput
@@ -156,7 +158,7 @@ class InterviewSheetNormalizeService {
         // Validate I3 with the canonical module-location guard (which returns
         // a Roadmap file), then resolve the parent module explicitly.
         RoadmapSheetImportService.resolveDestination(root.canonicalFile, location)
-        File module = new File(root.canonicalFile, location).canonicalFile
+        File module = LearningDataPaths.sourceModulePath(root.canonicalFile, location).canonicalFile
         if (!module.isDirectory() || !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('Legacy Interview Summary staging requires a real Gradle module: ' + location)
         }

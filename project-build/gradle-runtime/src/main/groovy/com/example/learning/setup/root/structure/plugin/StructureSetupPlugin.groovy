@@ -1,5 +1,7 @@
 package com.example.learning.setup.root.structure.plugin
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.setup.root.structure.service.ProjectStructureService
 import com.example.learning.setup.root.structure.service.PortalInterviewProjectionService
 import com.example.learning.setup.root.structure.service.PortalCaseStudyProjectionService
@@ -98,10 +100,7 @@ ${project.path}
 
         def portalDataInputs =
                 project.fileTree(
-                        new File(
-                                project.projectDir,
-                                'module'
-                        )
+                        LearningDataPaths.sourceModuleRoot(project.projectDir)
                 ) {
                     include '**/gradle.properties'
                     include '**/master.json'
@@ -540,7 +539,7 @@ ${project.path}
                     task.dependsOn(generatePortalModuleData)
                     task.doLast {
                         CaseStudyExplorerService generator = new CaseStudyExplorerService()
-                        def masters = project.fileTree(new File(project.projectDir, 'module')) {
+                        def masters = project.fileTree(LearningDataPaths.sourceModuleRoot(project.projectDir)) {
                             include '**/master.json'
                             exclude '**/build/**'
                         }.files.toList().sort { it.absolutePath }

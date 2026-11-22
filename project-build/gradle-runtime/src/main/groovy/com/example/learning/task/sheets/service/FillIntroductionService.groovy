@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import org.gradle.api.GradleException
 
 import java.nio.file.Files
@@ -11,7 +13,7 @@ class FillIntroductionService {
                                     String introduction, boolean apply) {
         File root = repositoryRoot.canonicalFile
         File module = moduleDirectory.canonicalFile
-        File modules = new File(root, 'module').canonicalFile
+        File modules = LearningDataPaths.sourceModuleRoot(root).canonicalFile
         if (!module.toPath().startsWith(modules.toPath()) || module == modules ||
                 !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('Invalid module destination for fillIntroduction: ' + module)

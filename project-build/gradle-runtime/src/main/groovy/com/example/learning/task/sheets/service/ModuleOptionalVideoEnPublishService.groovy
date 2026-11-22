@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.utils.schema.validate.VideoYamlContentUtils
 import com.google.api.services.sheets.v4.Sheets
 import com.google.api.services.sheets.v4.model.Spreadsheet
@@ -31,7 +33,7 @@ class ModuleOptionalVideoEnPublishService extends ModuleEnSheetPublishService {
                 boolean apply) {
         File root = repository.canonicalFile
         File module = moduleDirectory.canonicalFile
-        Path moduleBase = new File(root, 'module').canonicalFile.toPath()
+        Path moduleBase = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (!module.toPath().startsWith(moduleBase) ||
                 module.toPath() == moduleBase ||
                 !new File(module, 'gradle.properties').isFile()) {

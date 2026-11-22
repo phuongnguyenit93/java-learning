@@ -58,10 +58,7 @@ class ProjectStructureService {
         // ====================================================
 
         File moduleDirectory =
-                new File(
-                        rootProject.projectDir,
-                        'module'
-                )
+                LearningDataPaths.sourceModuleRoot(rootProject.projectDir)
 
 
         if (!moduleDirectory.isDirectory()) {
@@ -140,10 +137,7 @@ ${moduleDirectory.absolutePath}
     ) {
 
         File moduleDirectory =
-                new File(
-                        rootProject.projectDir,
-                        'module'
-                )
+                LearningDataPaths.sourceModuleRoot(rootProject.projectDir)
 
 
         if (!moduleDirectory.isDirectory()) {

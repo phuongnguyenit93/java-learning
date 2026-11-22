@@ -1,9 +1,0 @@
-sections:
-  zoned-date-time:
-    difficulty: BASIC
-  offset-date-time:
-    difficulty: BASIC
-  same-instant-vs-same-local:
-    difficulty: BASIC
-  zone-conversion:
-    difficulty: BASIC

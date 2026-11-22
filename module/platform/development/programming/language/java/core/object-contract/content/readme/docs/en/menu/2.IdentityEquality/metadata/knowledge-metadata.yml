@@ -1,7 +1,0 @@
-sections:
-  identity-vs-equality:
-    difficulty: BASIC
-  reference-equality:
-    difficulty: BASIC
-  value-object-equality:
-    difficulty: BASIC

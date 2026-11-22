@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import groovy.json.JsonSlurper
 import org.gradle.api.GradleException
 
@@ -23,7 +25,7 @@ class ModuleTranslationFileDeliveryService {
                 boolean apply) {
         File root = rootDirectory.canonicalFile
         File module = moduleDirectory.canonicalFile
-        Path modules = new File(root, 'module').canonicalFile.toPath()
+        Path modules = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (!module.toPath().startsWith(modules) || module.toPath() == modules ||
                 !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('STEP11 file delivery requires one real module.')
@@ -134,7 +136,7 @@ class ModuleTranslationFileDeliveryService {
         }
         Files.delete(work.toPath())
         cleanupEmpty(work.parentFile.toPath(),
-                new File(root, 'module-generate-agent/temp/step11/files').toPath())
+                new File(LearningDataPaths.sourceAgentRoot(root), 'temp/step11/files').toPath())
         return [status: currentHash == translatedHash ?
                 'ALREADY_PUBLISHED_AND_CLEANED' : 'PUBLISHED_AND_CLEANED',
                 target: target, temp: work, beforeSha256: currentHash,

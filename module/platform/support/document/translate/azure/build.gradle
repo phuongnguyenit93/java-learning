@@ -1,3 +1,0 @@
-dependencies {
-    implementation 'com.azure:azure-ai-translation-text:2.0.0'
-}

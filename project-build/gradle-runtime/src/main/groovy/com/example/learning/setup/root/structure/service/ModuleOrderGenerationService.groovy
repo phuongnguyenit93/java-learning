@@ -36,10 +36,7 @@ class ModuleOrderGenerationService {
     ) {
 
         File moduleDirectory =
-                new File(
-                        rootDirectory,
-                        'module'
-                )
+                LearningDataPaths.sourceModuleRoot(rootDirectory)
 
 
         if (!moduleDirectory.isDirectory()) {

@@ -1,7 +1,0 @@
-sections:
-  legacy-file-model:
-    difficulty: BASIC
-  file-path-limitations:
-    difficulty: BASIC
-  file-api-boundary:
-    difficulty: BASIC

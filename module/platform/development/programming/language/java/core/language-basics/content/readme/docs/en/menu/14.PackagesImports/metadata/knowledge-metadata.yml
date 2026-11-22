@@ -1,9 +1,0 @@
-sections:
-  package-namespace:
-    difficulty: BASIC
-  import-resolution:
-    difficulty: BASIC
-  static-import:
-    difficulty: BASIC
-  package-access:
-    difficulty: BASIC

@@ -1,9 +1,0 @@
-sections:
-  external-order:
-    difficulty: BASIC
-  comparator-composition:
-    difficulty: INTERMEDIATE
-  comparator-contract:
-    difficulty: INTERMEDIATE
-  sorting-stability-boundary:
-    difficulty: INTERMEDIATE

@@ -1,7 +1,0 @@
-sections:
-  tostring-purpose:
-    difficulty: BASIC
-  tostring-design:
-    difficulty: BASIC
-  tostring-sensitive-data:
-    difficulty: BASIC

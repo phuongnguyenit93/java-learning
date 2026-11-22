@@ -1,9 +1,0 @@
-sections:
-  static-vs-instance:
-    difficulty: BASIC
-  final-variable-reference:
-    difficulty: BASIC
-  static-initialization:
-    difficulty: BASIC
-  constants-design:
-    difficulty: BASIC

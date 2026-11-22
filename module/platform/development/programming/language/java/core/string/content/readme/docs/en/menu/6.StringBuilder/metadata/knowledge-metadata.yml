@@ -1,7 +1,0 @@
-sections:
-  builder-mutable-buffer:
-    difficulty: BASIC
-  builder-usage:
-    difficulty: BASIC
-  builder-capacity:
-    difficulty: BASIC

@@ -1,9 +1,0 @@
-sections:
-  classloader-contract:
-    difficulty: BASIC
-  define-class:
-    difficulty: BASIC
-  custom-source:
-    difficulty: BASIC
-  custom-loader-safety:
-    difficulty: BASIC

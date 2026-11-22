@@ -1,7 +1,0 @@
-sections:
-  object-root-type:
-    difficulty: BASIC
-  object-core-methods:
-    difficulty: BASIC
-  clone-finalize-boundary:
-    difficulty: BASIC

@@ -26,7 +26,7 @@ class PortalVideoProjectionService {
     }
 
     void generate(Project rootProject) {
-        File moduleRoot = new File(rootProject.projectDir, 'module')
+        File moduleRoot = LearningDataPaths.sourceModuleRoot(rootProject.projectDir)
         if (!moduleRoot.isDirectory()) {
             throw new GradleException("Project module directory was not found: ${moduleRoot}")
         }

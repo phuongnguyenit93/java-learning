@@ -1,7 +1,0 @@
-sections:
-  rounding-modes:
-    difficulty: BASIC
-  rounding-at-boundaries:
-    difficulty: BASIC
-  financial-rounding-policy:
-    difficulty: BASIC

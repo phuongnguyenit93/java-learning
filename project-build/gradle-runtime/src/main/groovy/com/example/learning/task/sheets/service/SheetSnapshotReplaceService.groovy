@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import org.gradle.api.GradleException
 
 import java.nio.charset.StandardCharsets
@@ -38,7 +40,7 @@ class SheetSnapshotReplaceService {
             boolean apply, Closure afterMutation = null
     ) {
         File root = repositoryRoot.canonicalFile
-        File moduleRoot = new File(root, 'module').canonicalFile
+        File moduleRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile
         if (targets == null) throw new GradleException('Null Sheet snapshot targets.')
         Map<File, Map<String, String>> planned = new LinkedHashMap<>()
         targets.each { File rawDirectory, Map<String, String> expected ->

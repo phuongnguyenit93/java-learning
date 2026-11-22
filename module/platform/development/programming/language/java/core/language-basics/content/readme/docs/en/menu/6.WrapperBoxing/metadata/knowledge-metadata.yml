@@ -1,9 +1,0 @@
-sections:
-  wrapper-types:
-    difficulty: BASIC
-  boxing-unboxing:
-    difficulty: BASIC
-  wrapper-caching:
-    difficulty: BASIC
-  unboxing-null:
-    difficulty: BASIC

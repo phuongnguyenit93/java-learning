@@ -1,9 +1,0 @@
-sections:
-  bootstrap-loader:
-    difficulty: BASIC
-  platform-loader:
-    difficulty: BASIC
-  application-loader:
-    difficulty: BASIC
-  loader-chain:
-    difficulty: BASIC

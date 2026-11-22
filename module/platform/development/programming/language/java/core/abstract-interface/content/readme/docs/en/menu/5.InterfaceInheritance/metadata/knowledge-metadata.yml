@@ -1,7 +1,0 @@
-sections:
-  interface-extends-interface:
-    difficulty: BASIC
-  multiple-interface-hierarchy:
-    difficulty: BASIC
-  interface-redeclaration:
-    difficulty: BASIC

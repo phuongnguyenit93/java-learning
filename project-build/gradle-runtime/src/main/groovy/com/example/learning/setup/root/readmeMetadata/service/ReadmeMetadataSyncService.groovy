@@ -1,5 +1,7 @@
 package com.example.learning.setup.root.readmeMetadata.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.setup.module.readme.service.ReadmeKnowledgeParser
 import com.example.learning.utils.GradleBuildUtils
 import com.example.learning.utils.ProjectPropertyUtils
@@ -86,10 +88,7 @@ class ReadmeMetadataSyncService {
     ) {
 
         File moduleRoot =
-                new File(
-                        rootProject.projectDir,
-                        'module'
-                )
+                LearningDataPaths.sourceModuleRoot(rootProject.projectDir)
 
 
         if (!moduleRoot.isDirectory()) {

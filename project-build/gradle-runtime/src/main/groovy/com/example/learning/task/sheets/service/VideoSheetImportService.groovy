@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.utils.schema.validate.VideoYamlContentUtils
 import com.google.api.services.sheets.v4.Sheets
 import org.gradle.api.GradleException
@@ -15,7 +17,7 @@ class VideoSheetImportService {
     Map<String, Object> execute(File root, Map<String, Object> context, boolean apply) {
         File menu = ReadmeSheetImportService.resolveMenuDirectory(
                 root, context.moduleLocation as String)
-        File module = new File(root.canonicalFile, context.moduleLocation as String).absoluteFile
+        File module = LearningDataPaths.sourceModulePath(root.canonicalFile, context.moduleLocation as String).absoluteFile
         Sheets sheets = context.client as Sheets
         String id = context.spreadsheetId as String
         String tab = "'" + (context.tabTitle as String).replace("'", "''") + "'"

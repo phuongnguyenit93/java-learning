@@ -20,7 +20,7 @@ class PortalSummaryProjectionService {
     PortalSummaryProjectionService(Logger logger) { this.logger = logger }
 
     void generate(Project rootProject) {
-        File modules = new File(rootProject.projectDir, 'module').canonicalFile
+        File modules = LearningDataPaths.sourceModuleRoot(rootProject.projectDir).canonicalFile
         File out = new File(rootProject.projectDir, LearningDataPaths.MODULE_DIRECTORY)
         Map<String, String> result = new LinkedHashMap<>()
         Set<String> routes = new LinkedHashSet<>()

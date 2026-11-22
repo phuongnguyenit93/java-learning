@@ -1,7 +1,0 @@
-sections:
-  clock-abstraction:
-    difficulty: BASIC
-  fixed-clock-testing:
-    difficulty: BASIC
-  clock-injection:
-    difficulty: BASIC

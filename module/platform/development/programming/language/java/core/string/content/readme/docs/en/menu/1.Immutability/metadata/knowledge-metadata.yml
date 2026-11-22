@@ -1,9 +1,0 @@
-sections:
-  string-purpose:
-    difficulty: BASIC
-  string-immutability:
-    difficulty: BASIC
-  immutability-consequences:
-    difficulty: BASIC
-  string-operation-new-value:
-    difficulty: BASIC

@@ -1,9 +1,0 @@
-sections:
-  io-data-flow:
-    difficulty: BASIC
-  bytes-vs-characters:
-    difficulty: BASIC
-  blocking-io-boundary:
-    difficulty: BASIC
-  resource-lifecycle:
-    difficulty: BASIC

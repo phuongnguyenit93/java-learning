@@ -1,9 +1,0 @@
-sections:
-  text-vs-bytes:
-    difficulty: BASIC
-  charset-encode-decode:
-    difficulty: BASIC
-  default-charset-risk:
-    difficulty: BASIC
-  malformed-input:
-    difficulty: BASIC

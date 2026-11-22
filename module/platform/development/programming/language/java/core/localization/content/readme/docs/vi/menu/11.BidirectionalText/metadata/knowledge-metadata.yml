@@ -1,9 +1,0 @@
-sections:
-  bidi-model:
-    difficulty: BASIC
-  ltr-rtl-runs:
-    difficulty: BASIC
-  java-bidi:
-    difficulty: BASIC
-  bidi-boundary:
-    difficulty: BASIC

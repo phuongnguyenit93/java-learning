@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.task.readme.internalMenu.service.GenerateInternalReadmeMenuService
 import com.example.learning.setup.root.readmeMetadata.service.ReadmeMetadataSyncService
 import com.google.api.services.sheets.v4.Sheets
@@ -314,7 +316,7 @@ class ReadmeSheetImportService {
 
     static File resolveMenuDirectory(File root, String moduleLocation) {
         File roadmap = RoadmapSheetImportService.resolveDestination(root, moduleLocation)
-        File module = new File(root.canonicalFile, moduleLocation).canonicalFile
+        File module = LearningDataPaths.sourceModulePath(root.canonicalFile, moduleLocation).canonicalFile
         File menu = new File(module, 'content/readme/docs/vi/menu').canonicalFile
         if (!menu.toPath().startsWith(module.toPath()) ||
                 !roadmap.toPath().startsWith(module.toPath())) {
@@ -340,7 +342,7 @@ class ReadmeSheetImportService {
             boolean apply,
             Map<String, String> metadataDocuments = null
     ) {
-        File moduleRoot = new File(repositoryRoot.canonicalFile, 'module').canonicalFile
+        File moduleRoot = LearningDataPaths.sourceModuleRoot(repositoryRoot.canonicalFile).canonicalFile
         File menu = menuDirectory.canonicalFile
         if (!menu.toPath().startsWith(moduleRoot.toPath()) ||
                 !menu.toPath().toString().replace('\\', '/')

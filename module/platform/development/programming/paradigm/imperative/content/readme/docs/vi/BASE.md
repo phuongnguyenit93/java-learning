@@ -1,7 +1,0 @@
-# Học lập trình mệnh lệnh
-
-Lập trình mệnh lệnh mô tả chương trình bằng những thao tác được thực hiện theo thứ tự; một số thao tác thay đổi trạng thái, nhưng không phải thao tác nào cũng làm biến đổi dữ liệu. Cách nhìn này giúp lý giải hành vi chương trình khi thứ tự, rẽ nhánh và lặp quyết định kết quả.
-
-Người học chỉ cần quen với biến, biểu thức, điều kiện và vòng lặp cơ bản; các khái niệm **lệnh**, **trạng thái**, **thủ tục** sẽ được giới thiệu lại ở mức mô hình, không yêu cầu biết cú pháp Java nâng cao. Hãy bắt đầu từ khái niệm và sự khác biệt với lối khai báo, rồi lần lượt theo dõi trạng thái, điều khiển luồng, tổ chức thủ tục và đánh giá tính đúng đắn/đánh đổi.
-
-Module này sở hữu tư duy mệnh lệnh và procedural ở mức độc lập ngôn ngữ. Cú pháp cụ thể thuộc Java language basics; mô hình trách nhiệm đối tượng, tính thuần của hàm và các cách mô tả ý định thuộc những module paradigm tương ứng.

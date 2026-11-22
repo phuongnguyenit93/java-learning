@@ -1,9 +1,0 @@
-sections:
-  default-method-conflict:
-    difficulty: BASIC
-  class-wins-rule:
-    difficulty: BASIC
-  explicit-super-interface:
-    difficulty: BASIC
-  diamond-interface:
-    difficulty: BASIC

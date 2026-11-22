@@ -1,9 +1,0 @@
-sections:
-  default-method:
-    difficulty: BASIC
-  static-interface-method:
-    difficulty: BASIC
-  private-interface-method:
-    difficulty: BASIC
-  default-method-evolution:
-    difficulty: BASIC

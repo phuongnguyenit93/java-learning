@@ -1,7 +1,0 @@
-sections:
-  add-business-bean:
-    difficulty: BASIC
-  managed-bean-by-spring-and-jmx:
-    difficulty: BASIC
-  path-hawtio:
-    difficulty: BASIC

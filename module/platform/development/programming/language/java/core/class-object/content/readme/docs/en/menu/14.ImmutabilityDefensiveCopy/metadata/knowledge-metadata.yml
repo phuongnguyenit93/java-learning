@@ -1,9 +1,0 @@
-sections:
-  immutable-object-design:
-    difficulty: BASIC
-  defensive-copy-input:
-    difficulty: BASIC
-  defensive-copy-output:
-    difficulty: BASIC
-  deep-immutability:
-    difficulty: BASIC

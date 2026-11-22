@@ -1,5 +1,0 @@
-sections:
-  extract-mongo-atlas:
-    difficulty: BASIC
-  backup-mongo-local:
-    difficulty: BASIC

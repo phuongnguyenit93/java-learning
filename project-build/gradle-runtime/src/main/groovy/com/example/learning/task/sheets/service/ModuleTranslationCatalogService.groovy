@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import org.gradle.api.GradleException
@@ -77,7 +79,7 @@ class ModuleTranslationCatalogService {
         List<Map> inventory = inventory(module, language)
         if (!inventory) throw new GradleException('No translatable target files in module.')
         List<Map> jobs = workerJobs(inventory)
-        File agentDirectory = new File(root, 'module-generate-agent')
+        File agentDirectory = LearningDataPaths.sourceAgentRoot(root)
         if (new File(agentDirectory, 'worker').isDirectory()) {
             jobs.each { Map job ->
                 File rule = new File(agentDirectory,
@@ -415,7 +417,7 @@ class ModuleTranslationCatalogService {
 
     /** Exact full-file working copy in a run-scoped Git-ignored temp subtree. */
     static File workFile(File root, String location, String runId, String targetPath) {
-        File agent = new File(root, 'module-generate-agent')
+        File agent = LearningDataPaths.sourceAgentRoot(root)
         File work = new File(agent, 'temp/step11/files/' + location +
                 '/' + runId + '/' + targetPath)
         checkPath(root, agent)
@@ -431,7 +433,7 @@ class ModuleTranslationCatalogService {
     }
 
     private static void checkModule(File root, File module) {
-        Path base = new File(root, 'module').canonicalFile.toPath()
+        Path base = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (module.toPath() == base || !module.toPath().startsWith(base) ||
                 !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('Translation catalog requires one Gradle module.')

@@ -1,9 +1,0 @@
-sections:
-  data-access-purpose:
-    difficulty: BASIC
-  data-access-problem-without-spring:
-    difficulty: BASIC
-  data-access-responsibility-boundary:
-    difficulty: BASIC
-  jdbc-vs-r2dbc-paths:
-    difficulty: BASIC

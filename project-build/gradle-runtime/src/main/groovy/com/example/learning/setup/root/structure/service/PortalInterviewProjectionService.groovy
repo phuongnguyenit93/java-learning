@@ -36,7 +36,7 @@ class ChapterQuestionProjectionSupport {
 
     static void generate(Project rootProject, String kind, Logger logger,
                          Closure questionValidator = null) {
-        File moduleRoot = new File(rootProject.projectDir, 'module')
+        File moduleRoot = LearningDataPaths.sourceModuleRoot(rootProject.projectDir)
         if (!moduleRoot.isDirectory()) {
             throw new GradleException("Project module directory was not found: ${moduleRoot.absolutePath}")
         }

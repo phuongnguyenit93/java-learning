@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.google.api.services.sheets.v4.Sheets
 import org.gradle.api.GradleException
 import org.yaml.snakeyaml.DumperOptions
@@ -29,7 +31,7 @@ class ModuleAssessmentSheetImportService {
 
     Map<String, Object> execute(File root, Map<String, Object> context, boolean apply) {
         RoadmapSheetImportService.resolveDestination(root, context.moduleLocation as String)
-        File module = new File(root.canonicalFile, context.moduleLocation as String).canonicalFile
+        File module = LearningDataPaths.sourceModulePath(root.canonicalFile, context.moduleLocation as String).canonicalFile
         if (!module.isDirectory() || !new File(module, 'master.json').isFile()) {
             throw new GradleException('Missing selected module/master.json: ' + module)
         }

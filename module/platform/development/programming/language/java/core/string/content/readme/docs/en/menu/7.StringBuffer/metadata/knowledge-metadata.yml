@@ -1,7 +1,0 @@
-sections:
-  buffer-synchronization:
-    difficulty: BASIC
-  builder-vs-buffer:
-    difficulty: BASIC
-  thread-safety-boundary:
-    difficulty: BASIC

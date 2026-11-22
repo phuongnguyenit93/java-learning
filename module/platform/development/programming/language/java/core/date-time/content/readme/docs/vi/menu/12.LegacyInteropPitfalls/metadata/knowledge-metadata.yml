@@ -1,9 +1,0 @@
-sections:
-  legacy-date-calendar:
-    difficulty: BASIC
-  legacy-conversion:
-    difficulty: BASIC
-  system-default-zone-risk:
-    difficulty: BASIC
-  timestamp-storage-boundary:
-    difficulty: BASIC

@@ -1,9 +1,0 @@
-sections:
-  retention-source:
-    difficulty: BASIC
-  retention-class:
-    difficulty: BASIC
-  retention-runtime:
-    difficulty: BASIC
-  retention-use-case:
-    difficulty: BASIC

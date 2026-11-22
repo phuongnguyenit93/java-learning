@@ -1,9 +1,0 @@
-sections:
-  raw-type-compatibility:
-    difficulty: BASIC
-  unchecked-warning:
-    difficulty: INTERMEDIATE
-  heap-pollution:
-    difficulty: ADVANCED
-  raw-type-boundary:
-    difficulty: INTERMEDIATE

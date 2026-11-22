@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.google.api.services.sheets.v4.Sheets
 import com.google.api.services.sheets.v4.model.*
 import groovy.json.JsonOutput
@@ -523,7 +525,7 @@ class ModuleEnSheetPublishService {
     }
 
     private static String locate(File root, File module) {
-        Path base = new File(root, 'module').canonicalFile.toPath()
+        Path base = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (module.toPath() == base || !module.toPath().startsWith(base) ||
                 !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('STEP 15 must run on one real module.')

@@ -1,3 +1,0 @@
-dependencies {
-    api 'io.micrometer:micrometer-registry-prometheus'
-}

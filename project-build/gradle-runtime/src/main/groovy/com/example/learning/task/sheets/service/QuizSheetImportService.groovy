@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.setup.module.quiz.service.QuizQuestionSchemaService
 import com.google.api.services.sheets.v4.Sheets
 import org.gradle.api.GradleException
@@ -17,7 +19,7 @@ class QuizSheetImportService {
 
     Map<String, Object> execute(File root, Map<String, Object> context, boolean apply) {
         File directory = resolveDirectory(root, context.moduleLocation as String)
-        File module = new File(root.canonicalFile, context.moduleLocation as String).canonicalFile
+        File module = LearningDataPaths.sourceModulePath(root.canonicalFile, context.moduleLocation as String).canonicalFile
         Sheets sheets = context.client as Sheets
         String id = context.spreadsheetId as String
         String tab = "'" + (context.tabTitle as String).replace("'", "''") + "'"
@@ -164,7 +166,7 @@ class QuizSheetImportService {
     static File resolveDirectory(File root, String location) {
         // Reuse the existing strict I3/module path validation.
         RoadmapSheetImportService.resolveDestination(root, location)
-        File base = new File(root.canonicalFile, 'module').canonicalFile
+        File base = LearningDataPaths.sourceModuleRoot(root.canonicalFile).canonicalFile
         File directory = new File(
                 root.canonicalFile,
                 "${location}/content/readme/docs/vi/menu"

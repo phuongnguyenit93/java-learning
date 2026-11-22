@@ -1,7 +1,0 @@
-sections:
-  static-initializer:
-    difficulty: BASIC
-  instance-initializer:
-    difficulty: BASIC
-  initializer-use-cases:
-    difficulty: BASIC

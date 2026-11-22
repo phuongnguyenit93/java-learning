@@ -1,9 +1,0 @@
-sections:
-  array-type-model:
-    difficulty: BASIC
-  array-initialization:
-    difficulty: BASIC
-  array-covariance-risk:
-    difficulty: BASIC
-  multidimensional-arrays:
-    difficulty: BASIC

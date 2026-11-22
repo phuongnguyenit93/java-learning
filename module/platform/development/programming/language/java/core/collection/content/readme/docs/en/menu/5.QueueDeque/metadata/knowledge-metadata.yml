@@ -1,9 +1,0 @@
-sections:
-  queue-semantics:
-    difficulty: BASIC
-  deque-semantics:
-    difficulty: BASIC
-  exception-vs-special-value:
-    difficulty: BASIC
-  priority-queue:
-    difficulty: BASIC

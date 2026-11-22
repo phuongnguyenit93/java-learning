@@ -1,9 +1,0 @@
-sections:
-  language-vs-reflective-access:
-    difficulty: BASIC
-  try-set-accessible:
-    difficulty: INTERMEDIATE
-  strong-encapsulation-boundary:
-    difficulty: ADVANCED
-  accessible-object-risk:
-    difficulty: INTERMEDIATE

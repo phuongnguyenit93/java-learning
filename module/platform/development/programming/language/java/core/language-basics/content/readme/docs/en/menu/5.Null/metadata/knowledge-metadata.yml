@@ -1,9 +1,0 @@
-sections:
-  null-reference:
-    difficulty: BASIC
-  null-dereference:
-    difficulty: BASIC
-  null-comparison:
-    difficulty: BASIC
-  null-api-design:
-    difficulty: BASIC

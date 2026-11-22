@@ -1,7 +1,0 @@
-sections:
-  checked-exception:
-    difficulty: BASIC
-  unchecked-exception:
-    difficulty: BASIC
-  checked-vs-unchecked-design:
-    difficulty: INTERMEDIATE

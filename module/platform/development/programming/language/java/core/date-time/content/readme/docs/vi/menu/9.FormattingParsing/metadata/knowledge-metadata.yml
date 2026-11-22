@@ -1,9 +1,0 @@
-sections:
-  date-time-formatter:
-    difficulty: BASIC
-  format-patterns:
-    difficulty: BASIC
-  strict-smart-lenient:
-    difficulty: BASIC
-  parse-target-type:
-    difficulty: BASIC

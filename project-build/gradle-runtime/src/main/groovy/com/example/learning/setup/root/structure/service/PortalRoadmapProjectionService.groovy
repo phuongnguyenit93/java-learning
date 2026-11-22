@@ -38,10 +38,7 @@ class PortalRoadmapProjectionService {
     ) {
 
         File moduleRoot =
-                new File(
-                        rootProject.projectDir,
-                        'module'
-                )
+                LearningDataPaths.sourceModuleRoot(rootProject.projectDir)
 
 
         if (!moduleRoot.isDirectory()) {

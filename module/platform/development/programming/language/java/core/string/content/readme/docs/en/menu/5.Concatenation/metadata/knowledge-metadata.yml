@@ -1,9 +1,0 @@
-sections:
-  concat-semantics:
-    difficulty: BASIC
-  compile-time-concat:
-    difficulty: BASIC
-  runtime-concat:
-    difficulty: BASIC
-  loop-concat-cost:
-    difficulty: BASIC

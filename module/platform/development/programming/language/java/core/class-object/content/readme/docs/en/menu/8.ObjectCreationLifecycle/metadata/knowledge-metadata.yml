@@ -1,7 +1,0 @@
-sections:
-  allocation-initialization-construction:
-    difficulty: BASIC
-  constructor-dynamic-dispatch-risk:
-    difficulty: BASIC
-  this-escape:
-    difficulty: BASIC

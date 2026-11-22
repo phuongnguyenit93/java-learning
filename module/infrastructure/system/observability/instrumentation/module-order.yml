@@ -1,4 +1,0 @@
-version: 1
-children:
-  opentelemetry:
-    order: 10

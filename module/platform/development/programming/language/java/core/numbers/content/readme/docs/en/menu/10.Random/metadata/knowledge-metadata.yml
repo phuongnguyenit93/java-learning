@@ -1,7 +1,0 @@
-sections:
-  pseudo-random-model:
-    difficulty: BASIC
-  threadlocal-random-boundary:
-    difficulty: BASIC
-  random-not-security:
-    difficulty: BASIC

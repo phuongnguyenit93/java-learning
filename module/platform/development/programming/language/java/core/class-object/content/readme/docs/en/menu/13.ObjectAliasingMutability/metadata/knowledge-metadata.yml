@@ -1,7 +1,0 @@
-sections:
-  aliasing-model:
-    difficulty: BASIC
-  shared-mutable-state:
-    difficulty: BASIC
-  aliasing-in-collections:
-    difficulty: BASIC

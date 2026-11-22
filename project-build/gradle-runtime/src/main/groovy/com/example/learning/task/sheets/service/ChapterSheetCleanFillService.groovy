@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import org.gradle.api.GradleException
 
 /**
@@ -59,7 +61,7 @@ class ChapterSheetCleanFillService {
         }
         File root = repositoryRoot.canonicalFile
         File module = moduleDirectory.canonicalFile
-        File moduleRoot = new File(root, 'module').canonicalFile
+        File moduleRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile
         if (!module.toPath().startsWith(moduleRoot.toPath()) || module == moduleRoot) {
             throw new GradleException('Unsafe chapter Sheet module: ' + module)
         }

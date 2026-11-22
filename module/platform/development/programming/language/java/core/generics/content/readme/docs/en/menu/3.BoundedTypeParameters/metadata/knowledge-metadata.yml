@@ -1,9 +1,0 @@
-sections:
-  upper-bounded-type:
-    difficulty: BASIC
-  multiple-bounds:
-    difficulty: INTERMEDIATE
-  recursive-bound:
-    difficulty: ADVANCED
-  bound-api-capability:
-    difficulty: BASIC

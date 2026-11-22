@@ -1,9 +1,0 @@
-sections:
-  validation-binding-purpose:
-    difficulty: BASIC
-  validation-vs-binding:
-    difficulty: BASIC
-  conversion-vs-formatting:
-    difficulty: BASIC
-  validation-binding-module-boundary:
-    difficulty: BASIC

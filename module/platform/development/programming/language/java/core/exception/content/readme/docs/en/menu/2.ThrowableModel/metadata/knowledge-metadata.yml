@@ -1,7 +1,0 @@
-sections:
-  throwable-hierarchy:
-    difficulty: BASIC
-  error-vs-exception:
-    difficulty: BASIC
-  stack-trace-cause:
-    difficulty: BASIC

@@ -1,7 +1,0 @@
-sections:
-  primitive-vs-reference-model:
-    difficulty: BASIC
-  primitive-ranges-and-defaults:
-    difficulty: BASIC
-  reference-value-semantics:
-    difficulty: BASIC

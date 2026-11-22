@@ -1,7 +1,0 @@
-sections:
-  locale-model:
-    difficulty: BASIC
-  locale-construction:
-    difficulty: BASIC
-  locale-equality:
-    difficulty: BASIC

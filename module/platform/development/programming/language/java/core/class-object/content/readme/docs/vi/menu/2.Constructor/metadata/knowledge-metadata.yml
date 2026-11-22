@@ -1,9 +1,0 @@
-sections:
-  constructor-purpose:
-    difficulty: BASIC
-  constructor-overloading:
-    difficulty: BASIC
-  default-constructor:
-    difficulty: BASIC
-  constructor-exceptions:
-    difficulty: BASIC

@@ -1,9 +1,0 @@
-sections:
-  spring-concurrency-purpose:
-    difficulty: BASIC
-  execution-async-scheduling:
-    difficulty: BASIC
-  spring-vs-jdk-concurrency:
-    difficulty: BASIC
-  container-managed-task-infrastructure:
-    difficulty: BASIC

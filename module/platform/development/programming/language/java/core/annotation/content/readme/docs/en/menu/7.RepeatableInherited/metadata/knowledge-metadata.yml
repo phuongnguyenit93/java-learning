@@ -1,9 +1,0 @@
-sections:
-  repeatable-container:
-    difficulty: BASIC
-  get-annotations-by-type:
-    difficulty: BASIC
-  inherited-class-only:
-    difficulty: BASIC
-  annotation-inheritance-boundaries:
-    difficulty: BASIC

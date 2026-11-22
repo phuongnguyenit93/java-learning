@@ -1,7 +1,0 @@
-sections:
-  local-time-model:
-    difficulty: BASIC
-  local-time-precision:
-    difficulty: BASIC
-  local-time-wrap:
-    difficulty: BASIC

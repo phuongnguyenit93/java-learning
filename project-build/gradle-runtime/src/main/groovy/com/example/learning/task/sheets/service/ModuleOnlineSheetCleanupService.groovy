@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.task.sheets.service.excel.ModuleExcelContext
 import com.google.api.services.sheets.v4.Sheets
 import com.google.api.services.sheets.v4.model.BatchUpdateSpreadsheetRequest
@@ -32,7 +34,7 @@ class ModuleOnlineSheetCleanupService {
                 String sheetId, boolean apply) {
         File root = rootDirectory.canonicalFile
         File module = moduleDirectory.canonicalFile
-        File moduleRoot = new File(root, 'module').canonicalFile
+        File moduleRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile
         if (!module.isDirectory() || module == moduleRoot ||
                 !module.toPath().startsWith(moduleRoot.toPath()) ||
                 !new File(module, 'gradle.properties').isFile()) {
@@ -172,7 +174,7 @@ class ModuleOnlineSheetCleanupService {
     }
 
     private static String findMappedTitle(File root, String spreadsheetId, String gid) {
-        File mapping = new File(root, 'module-generate-agent/module-generate-info.txt')
+        File mapping = new File(LearningDataPaths.sourceAgentRoot(root), 'module-generate-info.txt')
         if (!mapping.isFile()) {
             throw new GradleException('Missing module-generate-info.txt for Sheet cleanup.')
         }

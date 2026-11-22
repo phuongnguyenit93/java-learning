@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.setup.module.readme.service.ReadmeKnowledgeParser
 import com.example.learning.utils.schema.validate.ContractSchemaValidateUtils
 import groovy.json.JsonSlurper
@@ -294,7 +296,7 @@ class ModuleLanguageCloneValidationService {
     }
 
     private static Set<String> routeCatalog(File repositoryRoot) {
-        Path root = new File(repositoryRoot, 'module').toPath()
+        Path root = LearningDataPaths.sourceModuleRoot(repositoryRoot).toPath()
         if (!Files.isDirectory(root)) {
             throw new GradleException('Missing repository module/ route catalog.')
         }

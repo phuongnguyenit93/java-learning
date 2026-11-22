@@ -1,9 +1,0 @@
-sections:
-  try-catch-flow:
-    difficulty: BASIC
-  multi-catch:
-    difficulty: BASIC
-  finally-semantics:
-    difficulty: BASIC
-  return-finally:
-    difficulty: INTERMEDIATE

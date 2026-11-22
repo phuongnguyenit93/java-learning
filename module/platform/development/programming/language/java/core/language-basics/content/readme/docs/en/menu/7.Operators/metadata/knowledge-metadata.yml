@@ -1,9 +1,0 @@
-sections:
-  numeric-promotion:
-    difficulty: BASIC
-  short-circuit-operators:
-    difficulty: BASIC
-  bitwise-shift:
-    difficulty: BASIC
-  precedence-side-effects:
-    difficulty: BASIC

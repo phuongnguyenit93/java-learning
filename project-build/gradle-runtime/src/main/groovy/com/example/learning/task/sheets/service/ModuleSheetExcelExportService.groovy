@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.google.api.services.sheets.v4.Sheets
 import com.google.api.services.sheets.v4.model.*
 import org.apache.poi.ss.usermodel.*
@@ -26,7 +28,7 @@ class ModuleSheetExcelExportService {
         String lang = normalizeLanguage(language)
         File root = rootDirectory.canonicalFile
         File module = moduleDirectory.canonicalFile
-        Path moduleRoot = new File(root, 'module').canonicalFile.toPath()
+        Path moduleRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (module.toPath() == moduleRoot || !module.toPath().startsWith(moduleRoot) ||
                 !module.isDirectory()) {
             throw new GradleException('Excel export must run inside a real module/: ' + module)

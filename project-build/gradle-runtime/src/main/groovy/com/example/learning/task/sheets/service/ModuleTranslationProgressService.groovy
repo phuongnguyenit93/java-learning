@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import org.gradle.api.GradleException
@@ -37,12 +39,12 @@ class ModuleTranslationProgressService {
         if (!(runId ==~ /[A-Za-z0-9][A-Za-z0-9_-]{0,63}/)) {
             throw new GradleException('Invalid STEP11 progress RUN_ID.')
         }
-        Path moduleBase = new File(root, 'module').canonicalFile.toPath()
+        Path moduleBase = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (module.toPath() == moduleBase || !module.toPath().startsWith(moduleBase) ||
                 !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('STEP11 progress requires a real module.')
         }
-        File agent = new File(root, 'module-generate-agent')
+        File agent = LearningDataPaths.sourceAgentRoot(root)
         if (!agent.isDirectory()) {
             throw new GradleException('STEP11 progress needs module-generate-agent folder.')
         }
@@ -265,7 +267,7 @@ class ModuleTranslationProgressService {
         if (!(runId ==~ /[A-Za-z0-9][A-Za-z0-9_-]{0,63}/)) {
             throw new GradleException('Invalid STEP11 progress RUN_ID.')
         }
-        Path moduleBase = new File(root, 'module').canonicalFile.toPath()
+        Path moduleBase = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (module.toPath() == moduleBase || !module.toPath().startsWith(moduleBase) ||
                 !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('STEP11 progress requires a real module.')
@@ -294,7 +296,7 @@ class ModuleTranslationProgressService {
                 manifest.jobs, manifest.files as List<Map>)) {
             throw new GradleException('STEP11 progress manifest job ownership mismatch.')
         }
-        File agent = new File(root, 'module-generate-agent')
+        File agent = LearningDataPaths.sourceAgentRoot(root)
         if (!agent.isDirectory()) {
             throw new GradleException('STEP11 progress needs module-generate-agent folder.')
         }

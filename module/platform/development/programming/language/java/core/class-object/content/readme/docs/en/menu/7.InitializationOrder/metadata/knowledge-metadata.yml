@@ -1,7 +1,0 @@
-sections:
-  class-initialization-order:
-    difficulty: BASIC
-  instance-initialization-order:
-    difficulty: BASIC
-  inheritance-initialization-order:
-    difficulty: BASIC

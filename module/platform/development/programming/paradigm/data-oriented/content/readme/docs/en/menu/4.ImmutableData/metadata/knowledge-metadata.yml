@@ -1,9 +1,0 @@
-sections:
-  dop-immutable-principle:
-    difficulty: BASIC
-  dop-state-update:
-    difficulty: BASIC
-  dop-state-history:
-    difficulty: BASIC
-  dop-state-coordination:
-    difficulty: BASIC

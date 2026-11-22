@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import com.example.learning.utils.schema.validate.ContractSchemaValidateUtils
 import com.example.learning.setup.module.roadmap.service.RoadmapSchemaService
 import com.google.api.services.sheets.v4.Sheets
@@ -205,10 +207,10 @@ class RoadmapSheetImportService {
         }
 
         try {
-            File moduleRoot = new File(repositoryRoot.canonicalFile, 'module').canonicalFile
+            File moduleRoot = LearningDataPaths.sourceModuleRoot(repositoryRoot.canonicalFile).canonicalFile
             File destination = new File(
-                    repositoryRoot.canonicalFile,
-                    "${location}/content/roadmap/vi/roadmap.yml"
+                    LearningDataPaths.sourceModulePath(repositoryRoot.canonicalFile, location),
+                    'content/roadmap/vi/roadmap.yml'
             ).canonicalFile
             if (!destination.toPath().startsWith(moduleRoot.toPath()) ||
                     destination.toPath() == moduleRoot.toPath()) {

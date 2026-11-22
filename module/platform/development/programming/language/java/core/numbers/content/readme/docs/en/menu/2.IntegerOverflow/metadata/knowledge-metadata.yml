@@ -1,7 +1,0 @@
-sections:
-  integer-overflow-wraparound:
-    difficulty: BASIC
-  checked-arithmetic:
-    difficulty: BASIC
-  boundary-values:
-    difficulty: BASIC

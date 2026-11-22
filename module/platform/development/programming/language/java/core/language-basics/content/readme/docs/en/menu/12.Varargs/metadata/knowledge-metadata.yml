@@ -1,7 +1,0 @@
-sections:
-  varargs-array-model:
-    difficulty: BASIC
-  varargs-overload:
-    difficulty: BASIC
-  varargs-generics-warning:
-    difficulty: BASIC

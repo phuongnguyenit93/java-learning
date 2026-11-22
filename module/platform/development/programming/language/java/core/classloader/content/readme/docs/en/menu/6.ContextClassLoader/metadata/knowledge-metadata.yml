@@ -1,9 +1,0 @@
-sections:
-  tccl-purpose:
-    difficulty: BASIC
-  tccl-discovery:
-    difficulty: BASIC
-  tccl-lifecycle:
-    difficulty: BASIC
-  tccl-leak-risk:
-    difficulty: BASIC

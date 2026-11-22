@@ -1,9 +1,0 @@
-sections:
-  structural-modification:
-    difficulty: BASIC
-  fail-fast-best-effort:
-    difficulty: BASIC
-  concurrent-modification-exception:
-    difficulty: BASIC
-  iterator-safe-mutation:
-    difficulty: BASIC

@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service.excel
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import groovy.json.JsonSlurper
 import org.gradle.api.GradleException
 
@@ -9,7 +11,7 @@ class ModuleExcelGenerationService {
                 boolean apply) {
         File root = rootDirectory.canonicalFile
         File module = moduleDirectory.canonicalFile
-        File moduleRoot = new File(root, 'module').canonicalFile
+        File moduleRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile
         if (!module.isDirectory() || !module.toPath().startsWith(moduleRoot.toPath()) ||
                 module == moduleRoot || !new File(module, 'gradle.properties').isFile()) {
             throw new GradleException('STEP 12 must run at a real module Gradle project.')

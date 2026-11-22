@@ -1,5 +1,7 @@
 package com.example.learning.task.sheets.service
 
+import com.example.learning.setup.root.structure.service.LearningDataPaths
+
 import org.apache.poi.ss.usermodel.Cell
 import org.apache.poi.ss.usermodel.CellType
 import org.apache.poi.ss.usermodel.DataFormatter
@@ -57,7 +59,7 @@ class ModuleContentExcelSyncService {
         }
         File root = rootDirectory.canonicalFile
         File module = moduleDirectory.canonicalFile
-        Path moduleRoot = new File(root, 'module').canonicalFile.toPath()
+        Path moduleRoot = LearningDataPaths.sourceModuleRoot(root).canonicalFile.toPath()
         if (!module.isDirectory() || module.toPath() == moduleRoot ||
                 !module.toPath().startsWith(moduleRoot) ||
                 !new File(module, 'gradle.properties').isFile()) {
