@@ -5,7 +5,7 @@ import org.gradle.api.GradleException
 
 /**
  * Renders authoring guidance for the Roadmap Sheet importer from the same
- * learning-contract JSON Schema used by validation and the root skeleton.
+ * bundled Roadmap JSON Schema used by validation and the root skeleton.
  * Does not create or synchronize any module-local roadmap.yml files.
  */
 class RoadmapSchemaService {

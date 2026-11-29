@@ -1,15 +1,16 @@
 pluginManagement {
-    includeBuild('project-build/gradle-runtime')
-    includeBuild('project-orchestration')
-
     repositories {
         mavenLocal()
         gradlePluginPortal()
     }
 }
 
-plugins {
-    id 'com.example.settings-orchestration'
-}
-
 rootProject.name = 'java-learning'
+
+// The authoring module tree and generation workflows are owned by the
+// independent learning-platform-data repository. Do not scan its modules,
+// include projects from that checkout, or write generated metadata during
+// Gradle configuration / IDE Sync.
+//
+// Legacy Gradle plugins remain under project-build and project-orchestration
+// for historical reference and may be built separately if needed.

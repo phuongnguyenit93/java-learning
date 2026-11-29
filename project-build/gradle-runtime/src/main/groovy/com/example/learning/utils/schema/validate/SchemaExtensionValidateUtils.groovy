@@ -2,7 +2,7 @@ package com.example.learning.utils.schema.validate
 
 import org.gradle.api.GradleException
 
-/** Validates learning-contract's non-standard x-uniqueBy annotation. */
+/** Validates the versioned contract's non-standard x-uniqueBy annotation. */
 final class SchemaExtensionValidateUtils {
     private SchemaExtensionValidateUtils() {}
 

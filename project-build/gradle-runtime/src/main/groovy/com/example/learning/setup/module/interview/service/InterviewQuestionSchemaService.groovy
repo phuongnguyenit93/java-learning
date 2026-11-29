@@ -10,7 +10,7 @@ import org.yaml.snakeyaml.Yaml
 class InterviewQuestionSchemaService {
 
     private static final String SCHEMA_RESOURCE =
-            'learning-contract/schemas/interview.schema.json'
+            'contract/schemas/interview.schema.json'
 
     private final Map<String, Object> schema
 

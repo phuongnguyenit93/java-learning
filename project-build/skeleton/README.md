@@ -1,8 +1,9 @@
 # Contract-generated authoring YAML skeletons
 
-This directory is generated from the **pinned** `learning-contract` Git submodule.
+This directory is generated from the **versioned JSON Schemas bundled inside**
+`project-build/gradle-runtime/src/main/resources/contract/schemas/`.
 It is maintained by `ContractSkeletonSetupPlugin` from `gradle-runtime`,
-installed by the root `RootOrchestrationPlugin`.
+installed by the root `RootOrchestrationPlugin`. No contract submodule is required.
 
 On **every root Gradle configuration / IDE Gradle Sync**, the plugin converts
 only the explicitly supported *authored YAML* document contracts into local
@@ -11,10 +12,10 @@ samples. There is **no Gradle task to invoke**, no module discovery, and no
 
 | Input JSON Schema | Generated outputs |
 | --- | --- |
-| `learning-contract/schemas/quiz.schema.json` | `quiz/quiz.yml` |
-| `learning-contract/schemas/interview.schema.json` | `interview/interview.yml` |
-| `learning-contract/schemas/roadmap.schema.json` | `roadmap/roadmap.yml` |
-| `learning-contract/schemas/reference.schema.json` | `reference/{vi,en}/references.yml` |
+| `contract/schemas/quiz.schema.json` | `quiz/quiz.yml` |
+| `contract/schemas/interview.schema.json` | `interview/interview.yml` |
+| `contract/schemas/roadmap.schema.json` | `roadmap/roadmap.yml` |
+| `contract/schemas/reference.schema.json` | `reference/{vi,en}/references.yml` |
 
 **Video authoring example (not contract-generated):**
 
@@ -25,7 +26,7 @@ YAML format is validated by the Video importer/projector, while the existing
 `video-script.schema.json` describes *published JSON*, not the YAML source.
 
 Every sample uses descriptions and guidance from the JSON Schema.
-Reference has dedicated `vi/` and `en/` samples. The current pinned Reference
+Reference has dedicated `vi/` and `en/` samples. The current bundled Reference
 schema supplies English descriptions for both samples until localized annotations
 are authored. Quiz/Interview/Roadmap samples remain language-independent.
 The generator derives
@@ -35,8 +36,10 @@ empty list as its active YAML payload; commented examples may contain draft
 placeholders that must be completed before publication.
 
 Files are updated **only when the contract-derived output differs**. Manually
-created files without the generated header are not overwritten. An uninitialized
-contract submodule or an incompatible schema causes an explicit failure.
+created files without the generated header are not overwritten. A missing
+bundled schema or an incompatible schema causes an explicit failure. The
+historical `# <learning-contract-skeleton>` header is intentionally retained
+so previously generated files remain recognizable.
 The plugin also removes the old generated shared
 `reference/references.yml`, the old generated `quiz/{vi,en}/`,
 `interview/{vi,en}/`, and `roadmap/{vi,en}/` output directories on sync,
@@ -54,7 +57,7 @@ Video Index/Script (published JSON projections, not the source YAML),
 API Docs, Module Catalog, Manifest, or `common.schema.json`.
 
 **Scope:** This plugin creates centralized samples only and never edits module
-contents. Quiz and Interview validators use the **same pinned
+contents. Quiz and Interview validators use the **same versioned
 Quiz/Interview/common JSON Schemas**, bundled into `gradle-runtime` at build
 time. Their legacy `question-schema.yml` resources were removed.
 
@@ -67,7 +70,7 @@ existing authored files. Sheet import/content authoring owns
 `content/roadmap/{language}/roadmap.yml`; Portal projection validates existing
 files and skips languages without one. BUILD flags and output filenames are
 unchanged. Roadmap importer comments (including localized thinking guidance)
-now come from `learning-contract/schemas/roadmap.schema.json` (`x-guidance` and
+now come from `contract/schemas/roadmap.schema.json` (`x-guidance` and
 `x-description`). The old `roadmap/roadmap-schema.yml` resource was removed.
 
 For backwards compatibility, module question validators still accept a

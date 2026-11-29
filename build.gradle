@@ -4,8 +4,12 @@ plugins {
     id 'java-library'
     id 'io.freefair.lombok' version '8.6' apply false
     id 'com.avast.gradle.docker-compose' version '0.17.6' apply false
-    id 'com.example.module-orchestration' apply false
-    id 'com.example.root-orchestration'
+}
+
+// The root project coordinates reusable modules and has no Spring Boot main class.
+// Only executable subprojects should produce bootJar artifacts.
+tasks.named('bootJar') {
+    enabled = false
 }
 
 // 1. Khai báo biến phiên bản Spring Cloud
@@ -13,17 +17,6 @@ ext {
     set('springCloudVersion', "2023.0.1")
 }
 
-
-subprojects {
-    if (file("${projectDir}/gradle.properties").exists()) {
-        apply plugin: 'com.example.module-orchestration'
-
-        bootJar {
-            def projectPathAsFolder = project.path.replace(':', '/')
-            destinationDirectory = rootProject.layout.buildDirectory.dir("jar/${projectPathAsFolder}")
-        }
-    }
-}
 
 allprojects {
     group = 'com.example.learning'

@@ -3,7 +3,7 @@ package com.example.learning.utils.schema
 import groovy.json.JsonSlurper
 import org.gradle.api.GradleException
 
-/** Reads pinned contracts from packaged resources, never from a cwd-relative path. */
+/** Reads versioned contracts from packaged resources, never from a checkout-relative path. */
 final class ContractSchemaLoaderUtils {
     static final Map<String, String> NAMES = [
             quiz: 'quiz', interview: 'interview', summaryQuestions: 'summary-questions', roadmap: 'roadmap',
@@ -19,7 +19,7 @@ final class ContractSchemaLoaderUtils {
     static String resourcePath(String name) {
         String base = NAMES[name]
         if (base == null) throw new GradleException("Unknown contract schema '${name}'")
-        return "learning-contract/schemas/${base}.schema.json"
+        return "contract/schemas/${base}.schema.json"
     }
 
     static Map read(String name) {

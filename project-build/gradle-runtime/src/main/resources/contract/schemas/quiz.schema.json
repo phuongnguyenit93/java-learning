@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quiz Questions",
+  "x-title": {
+    "vi": "Cấu trúc câu hỏi Quiz",
+    "en": "Quiz Question Structure"
+  },
+  "x-labels": {
+    "vi": {
+      "type": "kiểu",
+      "required": "bắt buộc",
+      "size": "số phần tử",
+      "values": "giá trị hợp lệ",
+      "uniqueBy": "duy nhất theo",
+      "item": "mỗi phần tử",
+      "default": "mặc định"
+    },
+    "en": {
+      "type": "type",
+      "required": "required",
+      "size": "item count",
+      "values": "allowed values",
+      "uniqueBy": "unique by",
+      "item": "each item",
+      "default": "default"
+    }
+  },
+  "description": "Quiz questions for one chapter and language, with chapter-local Knowledge anchors. YAML source comment version is independent of the shared contract version.",
+  "x-description": {
+    "vi": "Danh sách câu hỏi Quiz của một module theo ngôn ngữ nội dung. Parse question.yml thành object trước khi kiểm tra JSON Schema.",
+    "en": "Quiz questions for one module and content language. Parse question.yml into an object before JSON Schema validation."
+  },
+  "type": "object",
+  "required": [
+    "questions"
+  ],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "default": [],
+      "description": "Quiz questions for the current module language. Question IDs must be unique within this list.",
+      "x-description": {
+        "vi": "Danh sách câu hỏi Quiz của module trong language hiện tại. ID câu hỏi phải duy nhất.",
+        "en": "Quiz questions for the current module language. Question IDs must be unique."
+      },
+      "x-uniqueBy": "id",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "answers",
+          "correctAnswerId",
+          "readmeRelated",
+          "apiRelated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S",
+            "default": "",
+            "description": "Stable, unique question ID.",
+            "x-description": {
+              "vi": "ID ổn định và duy nhất của câu hỏi.",
+              "en": "Stable, unique identity of the question."
+            }
+          },
+          "question": {
+            "type": "string",
+            "pattern": "\\S",
+            "default": "",
+            "description": "Question text displayed to the learner.",
+            "x-description": {
+              "vi": "Nội dung câu hỏi hiển thị cho người học.",
+              "en": "Question text displayed to the learner."
+            }
+          },
+          "readmeRelated": {
+            "$ref": "./common.schema.json#/$defs/chapterReadmeRelation",
+            "default": {
+              "anchor": ""
+            }
+          },
+          "apiRelated": {
+            "$ref": "./common.schema.json#/$defs/apiRelation",
+            "default": {
+              "controller": "",
+              "methodSignature": ""
+            }
+          },
+          "correctAnswerId": {
+            "$ref": "#/$defs/answerId",
+            "default": "",
+            "description": "Internal ID of the correct answer; the frontend compares this identity after shuffling.",
+            "x-description": {
+              "vi": "ID nội bộ của đáp án đúng. Frontend kiểm tra bằng identity này sau khi shuffle.",
+              "en": "Internal ID of the correct answer. The frontend checks this identity after shuffling."
+            }
+          },
+          "answers": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "default": [],
+            "description": "Exactly four answers, with one each of IDs A, B, C, D. IDs are stable identities, not shuffled display positions.",
+            "x-description": {
+              "vi": "Chính xác bốn đáp án với các ID A/B/C/D, mỗi ID một lần. ID là identity ổn định, không phải vị trí hiển thị sau khi frontend shuffle.",
+              "en": "Exactly four answers with IDs A/B/C/D, each appearing once. IDs are stable identities, not display positions after frontend shuffling."
+            },
+            "x-uniqueBy": "id",
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "A"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "B"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "C"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "D"
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              }
+            ],
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "answer",
+                "explanation"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/answerId",
+                  "default": "",
+                  "description": "Stable internal answer identity.",
+                  "x-description": {
+                    "vi": "Identity ổn định của đáp án.",
+                    "en": "Stable internal identity of the answer."
+                  }
+                },
+                "answer": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "default": "",
+                  "description": "Answer text displayed to the learner.",
+                  "x-description": {
+                    "vi": "Nội dung đáp án hiển thị cho người học.",
+                    "en": "Answer text displayed to the learner."
+                  }
+                },
+                "explanation": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "default": "",
+                  "description": "Explanation shown after selecting this answer, whether correct or incorrect.",
+                  "x-description": {
+                    "vi": "Giải thích hiển thị khi người học chọn đáp án này, bất kể đúng hay sai.",
+                    "en": "Explanation shown when this answer is selected, whether it is correct or incorrect."
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "answerId": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  }
+}

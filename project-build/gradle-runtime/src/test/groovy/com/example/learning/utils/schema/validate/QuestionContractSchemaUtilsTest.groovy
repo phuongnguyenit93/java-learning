@@ -14,9 +14,15 @@ class QuestionContractSchemaUtilsTest {
     public TemporaryFolder temporary = new TemporaryFolder()
 
     @Test
-    void packagesPinnedContractsWithoutShippingLegacyYaml() {
-        ['quiz', 'interview', 'common'].each { String name ->
-            String resource = "learning-contract/schemas/${name}.schema.json"
+    void packagesEveryVersionedSchemaWithoutShippingLegacyYaml() {
+        File sourceDir = new File('src/main/resources/contract/schemas')
+        File[] schemas = sourceDir.listFiles({ File file ->
+            file.isFile() && file.name.endsWith('.schema.json')
+        } as FileFilter)
+        assertNotNull('Missing versioned schema directory', schemas)
+        assertEquals('All original schemas must be bundled', 17, schemas.length)
+        schemas.each { File source ->
+            String resource = "contract/schemas/${source.name}"
             InputStream bundled = getClass().classLoader.getResourceAsStream(resource)
             assertNotNull("Missing bundled contract: ${resource}", bundled)
             byte[] actual
@@ -25,9 +31,8 @@ class QuestionContractSchemaUtilsTest {
             } finally {
                 bundled.close()
             }
-            File source = new File("../../learning-contract/schemas/${name}.schema.json")
-            assertTrue("Pinned source missing: ${source}", source.isFile())
-            assertArrayEquals("Bundled schema differs from pinned submodule: ${name}",
+            assertTrue("Local source missing: ${source}", source.isFile())
+            assertArrayEquals("Bundled schema differs from local source: ${source.name}",
                     source.bytes, actual)
         }
         assertNull(getClass().classLoader.getResource('quiz/question-schema.yml'))

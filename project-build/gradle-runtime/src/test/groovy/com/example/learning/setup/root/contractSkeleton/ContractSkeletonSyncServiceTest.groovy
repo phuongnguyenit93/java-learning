@@ -16,11 +16,21 @@ class ContractSkeletonSyncServiceTest {
     public TemporaryFolder temp = new TemporaryFolder()
 
     @Test
+    void readsBundledSchemasWithoutAnyExternalContractCheckout() {
+        File root = temp.newFolder('standalone')
+        def service = new ContractSkeletonSyncService(Logging.getLogger(getClass()))
+        assertFalse(new File(root, 'learning-contract').exists())
+        assertEquals([total: 5, updated: 5], service.sync(root))
+        assertEquals([total: 5, updated: 0], service.sync(root))
+        assertTrue(new File(root, 'project-build/skeleton/quiz/quiz.yml').isFile())
+    }
+
+    @Test
     void syncsOnlyAuthoringSchemasWithoutModuleOrTaskAndIsIdempotent() {
         File root = temp.newFolder('repository')
         prepareContract(root)
         def service = new ContractSkeletonSyncService(Logging.getLogger(getClass()))
-        assertEquals([total: 5, updated: 5], service.sync(root))
+        assertEquals([total: 5, updated: 5], service.sync(root, fixtureSchemas(root)))
 
         for (String kind in ['quiz', 'interview', 'roadmap']) {
             String filename = kind == 'roadmap' ? 'roadmap.yml' : "${kind}.yml"
@@ -51,7 +61,7 @@ class ContractSkeletonSyncServiceTest {
         long previous = new File(
                 root, 'project-build/skeleton/roadmap/roadmap.yml'
         ).lastModified()
-        assertEquals([total: 5, updated: 0], service.sync(root))
+        assertEquals([total: 5, updated: 0], service.sync(root, fixtureSchemas(root)))
         assertEquals(previous, new File(
                 root, 'project-build/skeleton/roadmap/roadmap.yml'
         ).lastModified())
@@ -62,12 +72,12 @@ class ContractSkeletonSyncServiceTest {
         File root = temp.newFolder('changes')
         prepareContract(root)
         def service = new ContractSkeletonSyncService(Logging.getLogger(getClass()))
-        service.sync(root)
-        File contractQuiz = new File(root, 'learning-contract/schemas/quiz.schema.json')
+        service.sync(root, fixtureSchemas(root))
+        File contractQuiz = new File(fixtureSchemas(root), 'quiz.schema.json')
         Map schema = new groovy.json.JsonSlurper().parse(contractQuiz) as Map
         schema['x-description']['en'] = 'Updated authoring description'
         contractQuiz.setText(JsonOutput.prettyPrint(JsonOutput.toJson(schema)), 'UTF-8')
-        assertEquals([total: 5, updated: 1], service.sync(root))
+        assertEquals([total: 5, updated: 1], service.sync(root, fixtureSchemas(root)))
         assertTrue(new File(
                 root, 'project-build/skeleton/quiz/quiz.yml'
         ).getText('UTF-8').contains('Updated authoring description'))
@@ -75,7 +85,7 @@ class ContractSkeletonSyncServiceTest {
         File human = new File(root, 'project-build/skeleton/quiz/quiz.yml')
         human.setText('questions: []\n# authored manually\n', 'UTF-8')
         try {
-            service.sync(root)
+            service.sync(root, fixtureSchemas(root))
             fail('Expected overwrite protection')
         } catch (GradleException expected) {
             assertTrue(expected.message.contains('Refusing to overwrite'))
@@ -96,7 +106,7 @@ class ContractSkeletonSyncServiceTest {
                 '\n# language: en\nquestions: []\n', 'UTF-8')
         oldVietnamese.setText('questions: []\n# manually maintained\n', 'UTF-8')
         try {
-            service.sync(root)
+            service.sync(root, fixtureSchemas(root))
             fail('Expected protection of old manually maintained content')
         } catch (GradleException expected) {
             assertTrue(expected.message.contains('Refusing to remove non-generated'))
@@ -106,13 +116,13 @@ class ContractSkeletonSyncServiceTest {
 
         oldVietnamese.setText(ContractSkeletonSyncService.GENERATED_HEADER +
                 '\n# language: vi\nquestions: []\n', 'UTF-8')
-        assertEquals([total: 5, updated: 5], service.sync(root))
+        assertEquals([total: 5, updated: 5], service.sync(root, fixtureSchemas(root)))
         assertFalse(oldEnglish.exists())
         assertFalse(oldVietnamese.exists())
         assertFalse(oldEnglish.parentFile.exists())
         assertFalse(oldVietnamese.parentFile.exists())
         assertTrue(new File(root, 'project-build/skeleton/quiz/quiz.yml').isFile())
-        assertEquals([total: 5, updated: 0], service.sync(root))
+        assertEquals([total: 5, updated: 0], service.sync(root, fixtureSchemas(root)))
     }
 
     @Test
@@ -128,7 +138,7 @@ class ContractSkeletonSyncServiceTest {
                 '\nquestions: []\n', 'UTF-8')
         oldInterview.setText('questions: []\n# human owned\n', 'UTF-8')
         try {
-            service.sync(root)
+            service.sync(root, fixtureSchemas(root))
             fail('Expected legacy manual-file protection')
         } catch (GradleException expected) {
             assertTrue(expected.message.contains('Refusing to remove non-generated'))
@@ -139,12 +149,12 @@ class ContractSkeletonSyncServiceTest {
 
         oldInterview.setText(ContractSkeletonSyncService.GENERATED_HEADER +
                 '\nquestions: []\n', 'UTF-8')
-        assertEquals([total: 5, updated: 5], service.sync(root))
+        assertEquals([total: 5, updated: 5], service.sync(root, fixtureSchemas(root)))
         assertFalse(oldQuiz.exists())
         assertFalse(oldInterview.exists())
         assertTrue(new File(root, 'project-build/skeleton/quiz/quiz.yml').isFile())
         assertTrue(new File(root, 'project-build/skeleton/interview/interview.yml').isFile())
-        assertEquals([total: 5, updated: 0], service.sync(root))
+        assertEquals([total: 5, updated: 0], service.sync(root, fixtureSchemas(root)))
     }
 
     @Test
@@ -157,7 +167,7 @@ class ContractSkeletonSyncServiceTest {
         String manuallyAuthored = 'references:\n  - title: Human\n    url: https://example.org\n'
         oldReference.setText(manuallyAuthored, 'UTF-8')
         try {
-            service.sync(root)
+            service.sync(root, fixtureSchemas(root))
             fail('Expected manual reference protection')
         } catch (GradleException expected) {
             assertTrue(expected.message.contains('Refusing to remove non-generated'))
@@ -167,20 +177,15 @@ class ContractSkeletonSyncServiceTest {
 
         oldReference.setText(ContractSkeletonSyncService.GENERATED_HEADER +
                 '\n# language: shared\nreferences: []\n', 'UTF-8')
-        assertEquals([total: 5, updated: 5], service.sync(root))
+        assertEquals([total: 5, updated: 5], service.sync(root, fixtureSchemas(root)))
         assertFalse(oldReference.exists())
         assertTrue(new File(root, 'project-build/skeleton/reference/vi/references.yml').isFile())
         assertTrue(new File(root, 'project-build/skeleton/reference/en/references.yml').isFile())
     }
 
     private static void prepareContract(File root) {
-        File schemas = new File(root, 'learning-contract/schemas')
+        File schemas = fixtureSchemas(root)
         assertTrue(schemas.mkdirs())
-        Map docs = [:]
-        ['quiz', 'interview', 'roadmap', 'reference'].each { String name ->
-            docs[name] = "schemas/${name}.schema.json"
-        }
-        write(new File(root, 'learning-contract/contract.json'), [documents: docs])
         write(new File(schemas, 'common.schema.json'), ['$defs': [:]])
         for (String name in ['quiz', 'interview', 'roadmap']) {
             String key = name == 'roadmap' ? 'roadmap' : 'questions'
@@ -210,6 +215,10 @@ class ContractSkeletonSyncServiceTest {
                                 ]]
                 ]]
         ])
+    }
+
+    private static File fixtureSchemas(File root) {
+        return new File(root, 'test-fixtures/schemas')
     }
 
     private static void write(File file, Map json) {

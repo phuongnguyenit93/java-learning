@@ -4,7 +4,7 @@ import com.example.learning.utils.schema.ContractSchemaLoaderUtils
 import org.gradle.api.GradleException
 
 /**
- * Adapts the pinned, bundled learning-contract JSON Schema to the internal
+ * Adapts the versioned, bundled JSON Schema to the internal
  * descriptors used by the existing Quiz/Interview authoring services.
  * No schema is maintained in gradle-runtime/src/main/resources anymore.
  *

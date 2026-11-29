@@ -1,7 +1,3 @@
-[submodule "learning-contract"]
-	path = learning-contract
-	url = https://github.com/phuongnguyenit93/learning-contract.git
-	branch = main
 [submodule "learning-platform-data"]
 	path = learning-platform-data
 	url = https://github.com/phuongnguyenit93/learning-platform-data.git
