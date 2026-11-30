@@ -1,4 +1,0 @@
-[submodule "learning-platform-data"]
-	path = learning-platform-data
-	url = https://github.com/phuongnguyenit93/learning-platform-data.git
-	branch = main
